@@ -1,34 +1,32 @@
 :root {
-  --bg: #0b0f14;
-  --card: rgba(26, 31, 38, 0.7);
-  --card-border: rgba(255, 255, 255, 0.08);
-  --text: #f1f5f9;
-  --muted: #94a3b8;
-  --accent: #00e676;
-  --accent-glow: rgba(0, 230, 118, 0.4);
-  --border: rgba(255, 255, 255, 0.1);
+  --bg: #0a0a0a;
+  --card: #141414;
+  --text: #ffffff;
+  --muted: #a0a0a0;
+  --accent: #e10600;          /* Barstool-style red */
+  --accent-hover: #ff1a1a;
+  --border: #2a2a2a;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
   font-family: "Inter", system-ui, -apple-system, sans-serif;
-  background: radial-gradient(ellipse at top, #1a2332 0%, #0b0f14 70%);
+  background: var(--bg);
   color: var(--text);
-  line-height: 1.6;
-  min-height: 100vh;
+  line-height: 1.5;
 }
 
 .container {
-  max-width: 1120px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 1.25rem;
 }
 
+/* Header */
 header {
-  background: rgba(15, 20, 25, 0.8);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
+  background: #000;
+  border-bottom: 3px solid var(--accent);
   position: sticky;
   top: 0;
   z-index: 100;
@@ -38,153 +36,157 @@ header .container {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem 1.5rem;
+  padding: 0.9rem 1.25rem;
 }
 
 header h1 {
-  font-size: 1.6rem;
-  font-weight: 700;
-  background: linear-gradient(90deg, var(--accent), #4ade80);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  font-size: 1.8rem;
+  font-weight: 900;
   letter-spacing: -0.5px;
+  text-transform: uppercase;
 }
 
+header h1 span { color: var(--accent); }
+
 nav a {
-  color: var(--text);
+  color: #fff;
   text-decoration: none;
-  margin-left: 1.75rem;
-  font-weight: 500;
+  margin-left: 1.5rem;
+  font-weight: 700;
   font-size: 0.95rem;
-  transition: color 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 nav a:hover { color: var(--accent); }
 
+/* Hero */
 .hero {
-  background: linear-gradient(135deg, rgba(0, 230, 118, 0.12), rgba(15, 23, 42, 0.6));
-  border: 1px solid var(--border);
-  padding: 5rem 2rem;
-  margin: 2rem 0 3rem;
-  border-radius: 20px;
+  background: linear-gradient(90deg, #e10600 0%, #8b0000 100%);
+  padding: 4.5rem 1.5rem;
+  margin: 0 0 2.5rem;
   text-align: center;
-  backdrop-filter: blur(8px);
-  position: relative;
-  overflow: hidden;
-}
-
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 30% 20%, rgba(0, 230, 118, 0.15), transparent 50%);
-  pointer-events: none;
+  color: white;
 }
 
 .hero h2 {
-  font-size: 3rem;
-  font-weight: 800;
-  margin-bottom: 0.75rem;
+  font-size: 3.2rem;
+  font-weight: 900;
+  text-transform: uppercase;
   letter-spacing: -1px;
+  margin-bottom: 0.5rem;
 }
 
-.hero p { color: var(--muted); font-size: 1.1rem; }
+.hero p { font-size: 1.15rem; opacity: 0.95; }
 
-section { margin: 3.5rem 0; }
+/* Sections */
+section { margin: 3rem 0; }
 
 h2 {
-  margin-bottom: 1.5rem;
-  font-size: 1.9rem;
-  font-weight: 700;
+  font-size: 1.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
   letter-spacing: -0.5px;
+  margin-bottom: 1.25rem;
+  border-bottom: 3px solid var(--accent);
+  display: inline-block;
+  padding-bottom: 0.25rem;
 }
 
+/* Cards */
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
 }
 
 .card {
   background: var(--card);
-  backdrop-filter: blur(10px);
-  border: 1px solid var(--card-border);
-  border-radius: 16px;
-  padding: 1.5rem;
-  transition: all 0.25s ease;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.25rem;
+  transition: transform 0.15s, border-color 0.15s;
 }
 
 .card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-4px);
   border-color: var(--accent);
-  box-shadow: 0 12px 40px var(--accent-glow);
 }
 
-.card h3 { margin-bottom: 0.5rem; font-size: 1.15rem; }
-.card .meta { color: var(--muted); font-size: 0.85rem; margin-bottom: 0.75rem; }
+.card h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+  line-height: 1.3;
+}
 
-.standings-tabs { margin-bottom: 1.25rem; display: flex; gap: 0.5rem; }
+.card .meta {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-bottom: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Tabs */
+.standings-tabs { margin-bottom: 1rem; }
 
 .tab {
-  background: rgba(255, 255, 255, 0.05);
+  background: #1a1a1a;
   border: 1px solid var(--border);
-  color: var(--text);
-  padding: 0.6rem 1.4rem;
-  border-radius: 999px;
+  color: white;
+  padding: 0.55rem 1.4rem;
+  margin-right: 0.5rem;
+  border-radius: 4px;
+  font-weight: 700;
+  text-transform: uppercase;
   cursor: pointer;
-  font-weight: 500;
-  transition: all 0.2s;
 }
 
-.tab:hover { background: rgba(255, 255, 255, 0.1); }
 .tab.active {
   background: var(--accent);
-  color: #000;
   border-color: var(--accent);
-  box-shadow: 0 0 20px var(--accent-glow);
 }
 
+/* Standings table */
 .standings-table {
   width: 100%;
   border-collapse: collapse;
   background: var(--card);
-  backdrop-filter: blur(10px);
-  border-radius: 16px;
+  border-radius: 8px;
   overflow: hidden;
-  border: 1px solid var(--card-border);
 }
 
 .standings-table th,
 .standings-table td {
-  padding: 0.9rem 1.25rem;
+  padding: 0.85rem 1rem;
   text-align: left;
   border-bottom: 1px solid var(--border);
 }
 
 .standings-table th {
-  background: rgba(0, 0, 0, 0.3);
-  font-weight: 600;
-  font-size: 0.85rem;
+  background: #000;
+  font-weight: 700;
   text-transform: uppercase;
+  font-size: 0.8rem;
   letter-spacing: 0.5px;
   color: var(--muted);
 }
 
-.standings-table tr:hover td { background: rgba(255, 255, 255, 0.03); }
+.standings-table tr:hover td { background: #1a1a1a; }
 
 footer {
   border-top: 1px solid var(--border);
-  padding: 2.5rem 0;
+  padding: 2rem 0;
   text-align: center;
   color: var(--muted);
-  margin-top: 5rem;
-  font-size: 0.9rem;
+  margin-top: 4rem;
+  font-size: 0.85rem;
 }
 
 @media (max-width: 640px) {
-  header .container { flex-direction: column; gap: 0.75rem; }
-  nav a { margin: 0 0.6rem; }
+  header .container { flex-direction: column; gap: 0.5rem; }
+  nav a { margin: 0 0.6rem; font-size: 0.85rem; }
   .hero h2 { font-size: 2.2rem; }
-  .hero { padding: 3.5rem 1.5rem; }
+  .hero { padding: 3rem 1rem; }
 }
