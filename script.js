@@ -36,7 +36,7 @@ function renderScores() {
 
 function renderNews() {
   const container = document.getElementById("news-container");
-  container.innerHTML = news.map(n => `
+  container.innerHTML = news.map((n, index) => `
     <div class="card">
       <div class="meta">${n.date} • ${n.source}</div>
       <h3>${n.title}</h3>
