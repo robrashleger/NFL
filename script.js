@@ -96,6 +96,37 @@ async function fetchNews() {
   }
 }
 
+// Fetch betting lines for current week
+async function fetchBettingLines() {
+  try {
+    // Week 17 is a reasonable default around this time of year — adjust if needed
+    const res = await fetch("https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=17");
+    const data = await res.json();
+
+    const lines = (data.events || []).map(event => {
+      const comp = event.competitions[0];
+      const odds = comp.odds?.[0];
+      const away = comp.competitors.find(c => c.homeAway === "away");
+      const home = comp.competitors.find(c => c.homeAway === "home");
+
+      return {
+        matchup: `${away.team.displayName} @ ${home.team.displayName}`,
+        status: event.status.type.shortDetail || "Scheduled",
+        spread: odds?.details || "—",
+        total: odds?.overUnder ? `O/U ${odds.overUnder}` : "—",
+        moneyline: odds 
+          ? `${away.team.abbreviation} ${odds.awayTeamOdds?.moneyLine || "—"} / ${home.team.abbreviation} ${odds.homeTeamOdds?.moneyLine || "—"}` 
+          : "—"
+      };
+    }).filter(g => g.spread !== "—");
+
+    renderBetting(lines);
+  } catch (err) {
+    console.warn("Betting lines unavailable:", err);
+    document.getElementById("betting-container").innerHTML = "<p>Betting lines unavailable right now.</p>";
+  }
+}
+
 function renderScores(scores) {
   const container = document.getElementById("scores-container");
   container.innerHTML = scores.map(g => `
@@ -113,6 +144,23 @@ function renderNews(news) {
     <div class="card">
       <div class="meta">${n.date} • ${n.source}</div>
       <h3>${n.url && n.url !== "#" ? `<a href="${n.url}" target="_blank" style="color:inherit; text-decoration:none;">${n.title}</a>` : n.title}</h3>
+    </div>
+  `).join("");
+}
+
+function renderBetting(lines) {
+  const container = document.getElementById("betting-container");
+  if (!lines.length) {
+    container.innerHTML = "<p>No betting lines available for this week.</p>";
+    return;
+  }
+  container.innerHTML = lines.map(g => `
+    <div class="card">
+      <div class="meta">${g.status}</div>
+      <h3>${g.matchup}</h3>
+      <p><strong>Spread:</strong> ${g.spread}</p>
+      <p><strong>Total:</strong> ${g.total}</p>
+      <p><strong>Moneyline:</strong> ${g.moneyline}</p>
     </div>
   `).join("");
 }
@@ -145,50 +193,6 @@ function renderStats() {
     </div>
   `).join("");
 }
-async function fetchBettingLines() {
-  try {
-    // Current week scoreboard (adjust week number as needed)
-    const res = await fetch("https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=17");
-    const data = await res.json();
-
-    const lines = (data.events || []).map(event => {
-      const comp = event.competitions[0];
-      const odds = comp.odds?.[0]; // first odds provider
-      const away = comp.competitors.find(c => c.homeAway === "away");
-      const home = comp.competitors.find(c => c.homeAway === "home");
-
-      return {
-        matchup: `${away.team.displayName} @ ${home.team.displayName}`,
-        status: event.status.type.shortDetail || "Scheduled",
-        spread: odds?.details || "—",
-        total: odds?.overUnder ? `O/U ${odds.overUnder}` : "—",
-        moneyline: odds ? `${away.team.abbreviation} ${odds.awayTeamOdds?.moneyLine || "—"} / ${home.team.abbreviation} ${odds.homeTeamOdds?.moneyLine || "—"}` : "—"
-      };
-    }).filter(g => g.spread !== "—"); // only games with lines
-
-    renderBetting(lines);
-  } catch (err) {
-    console.warn("Betting lines unavailable:", err);
-    document.getElementById("betting-container").innerHTML = "<p>Betting lines unavailable right now.</p>";
-  }
-}
-
-function renderBetting(lines) {
-  const container = document.getElementById("betting-container");
-  if (!lines.length) {
-    container.innerHTML = "<p>No betting lines available for this week.</p>";
-    return;
-  }
-  container.innerHTML = lines.map(g => `
-    <div class="card">
-      <div class="meta">${g.status}</div>
-      <h3>${g.matchup}</h3>
-      <p><strong>Spread:</strong> ${g.spread}</p>
-      <p><strong>Total:</strong> ${g.total}</p>
-      <p><strong>Moneyline:</strong> ${g.moneyline}</p>
-    </div>
-  `).join("");
-}
 
 document.querySelectorAll(".tab").forEach(tab => {
   tab.addEventListener("click", () => {
@@ -201,6 +205,14 @@ document.querySelectorAll(".tab").forEach(tab => {
 // Init
 fetchScores();
 fetchNews();
+fetchBettingLines();
 renderStandings();
 renderStats();
-fetchBettingLines();
+Also add this to your index.html (wherever you want the betting section):
+html
+<section id="betting">
+  <h2>Betting Lines</h2>
+  <div class="card-grid" id="betting-container">
+    <!-- Filled by JS -->
+  </div>
+</section>
