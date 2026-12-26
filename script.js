@@ -1,5 +1,5 @@
-// Sample data
-const scores = [
+// Fallback sample data
+const fallbackScores = [
   { away: "Packers", home: "Bears", awayScore: 28, homeScore: 21, status: "Final" },
   { away: "Chiefs", home: "Raiders", awayScore: 24, homeScore: 17, status: "Final" },
   { away: "Eagles", home: "Cowboys", awayScore: 31, homeScore: 27, status: "Final" },
@@ -35,7 +35,34 @@ const leaders = [
   { category: "Sacks", player: "Myles Garrett", team: "Browns", value: "15.5" },
 ];
 
-function renderScores() {
+// Fetch real scores from ESPN
+async function fetchScores() {
+  try {
+    const res = await fetch("https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard");
+    if (!res.ok) throw new Error("API error");
+    const data = await res.json();
+
+    const scores = data.events.map(event => {
+      const comp = event.competitions[0];
+      const away = comp.competitors.find(c => c.homeAway === "away");
+      const home = comp.competitors.find(c => c.homeAway === "home");
+      return {
+        away: away.team.displayName,
+        home: home.team.displayName,
+        awayScore: away.score,
+        homeScore: home.score,
+        status: event.status.type.shortDetail || event.status.type.description
+      };
+    });
+
+    renderScores(scores);
+  } catch (err) {
+    console.warn("Using fallback scores:", err);
+    renderScores(fallbackScores);
+  }
+}
+
+function renderScores(scores) {
   const container = document.getElementById("scores-container");
   container.innerHTML = scores.map(g => `
     <div class="card">
@@ -93,7 +120,8 @@ document.querySelectorAll(".tab").forEach(tab => {
   });
 });
 
-renderScores();
+// Init
+fetchScores();
 renderNews();
 renderStandings();
 renderStats();
