@@ -89,6 +89,34 @@ async function fetchScores() {
   }
 }
 
+    // Remove duplicates and map to our format
+    const seen = new Set();
+    const scores = allEvents
+      .filter(event => {
+        if (seen.has(event.id)) return false;
+        seen.add(event.id);
+        return true;
+      })
+      .map(event => {
+        const comp = event.competitions[0];
+        const away = comp.competitors.find(c => c.homeAway === "away");
+        const home = comp.competitors.find(c => c.homeAway === "home");
+        return {
+          away: away.team.displayName,
+          home: home.team.displayName,
+          awayScore: away.score,
+          homeScore: home.score,
+          status: event.status.type.shortDetail || event.status.type.description
+        };
+      });
+
+    renderScores(scores.length ? scores : fallbackScores);
+  } catch (err) {
+    console.warn("Using fallback scores:", err);
+    renderScores(fallbackScores);
+  }
+}
+
 function renderScores(scores) {
   const container = document.getElementById("scores-container");
   container.innerHTML = scores.map(g => `
