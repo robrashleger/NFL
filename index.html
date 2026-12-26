@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NFL Hub | News, Stats & Scores</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>NFL Hub</h1>
+      <nav>
+        <a href="#news">News</a>
+        <a href="#scores">Scores</a>
+        <a href="#standings">Standings</a>
+        <a href="#stats">Stats</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero / Featured -->
+    <section class="hero">
+      <div class="hero-content">
+        <h2>Week in the NFL</h2>
+        <p>Latest scores, standings, and top stories — updated regularly.</p>
+      </div>
+    </section>
+
+    <!-- Latest Scores -->
+    <section id="scores">
+      <h2>Recent Scores</h2>
+      <div class="card-grid" id="scores-container">
+        <!-- Filled by JS -->
+      </div>
+    </section>
+
+    <!-- News -->
+    <section id="news">
+      <h2>Latest News</h2>
+      <div class="card-grid" id="news-container">
+        <!-- Filled by JS -->
+      </div>
+    </section>
+
+    <!-- Standings -->
+    <section id="standings">
+      <h2>Standings</h2>
+      <div class="standings-tabs">
+        <button class="tab active" data-conference="AFC">AFC</button>
+        <button class="tab" data-conference="NFC">NFC</button>
+      </div>
+      <div id="standings-container"></div>
+    </section>
+
+    <!-- Key Stats -->
+    <section id="stats">
+      <h2>League Leaders</h2>
+      <div class="card-grid" id="stats-container">
+        <!-- Filled by JS -->
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>NFL Hub • Data is sample / illustrative. Update with real sources as needed.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
