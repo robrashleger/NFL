@@ -1,4 +1,4 @@
-// Fallback sample data
+// Fallback data
 const fallbackScores = [
   { away: "Packers", home: "Bears", awayScore: 28, homeScore: 21, status: "Final" },
   { away: "Chiefs", home: "Raiders", awayScore: 24, homeScore: 17, status: "Final" },
@@ -6,7 +6,7 @@ const fallbackScores = [
   { away: "Bills", home: "Jets", awayScore: 35, homeScore: 20, status: "Final" },
 ];
 
-const news = [
+const fallbackNews = [
   { title: "Quarterback trade rumors heat up ahead of deadline", date: "Dec 26, 2026", source: "NFL.com" },
   { title: "Injury report: Key offensive linemen questionable", date: "Dec 25, 2026", source: "ESPN" },
   { title: "Playoff picture: Who controls their destiny?", date: "Dec 25, 2026", source: "The Athletic" },
@@ -35,40 +35,26 @@ const leaders = [
   { category: "Sacks", player: "Myles Garrett", team: "Browns", value: "15.5" },
 ];
 
-// Fetch real scores from ESPN
+// Fetch real scores (today + yesterday)
 async function fetchScores() {
   try {
-    // Get today and yesterday in YYYYMMDD format
     const today = new Date();
     const yesterday = new Date(today);
     yesterday.setDate(today.getDate() - 1);
-
     const formatDate = (d) => d.toISOString().slice(0, 10).replace(/-/g, "");
-    const todayStr = formatDate(today);
-    const yesterdayStr = formatDate(yesterday);
 
-    // Fetch both days
     const [todayRes, yesterdayRes] = await Promise.all([
-      fetch(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=${todayStr}`),
-      fetch(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=${yesterdayStr}`)
+      fetch(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=${formatDate(today)}`),
+      fetch(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=${formatDate(yesterday)}`)
     ]);
 
     const todayData = await todayRes.json();
     const yesterdayData = await yesterdayRes.json();
+    const allEvents = [...(todayData.events || []), ...(yesterdayData.events || [])];
 
-    const allEvents = [
-      ...(todayData.events || []),
-      ...(yesterdayData.events || [])
-    ];
-
-    // Remove duplicates and map to our format
     const seen = new Set();
     const scores = allEvents
-      .filter(event => {
-        if (seen.has(event.id)) return false;
-        seen.add(event.id);
-        return true;
-      })
+      .filter(e => { if (seen.has(e.id)) return false; seen.add(e.id); return true; })
       .map(event => {
         const comp = event.competitions[0];
         const away = comp.competitors.find(c => c.homeAway === "away");
@@ -84,36 +70,29 @@ async function fetchScores() {
 
     renderScores(scores.length ? scores : fallbackScores);
   } catch (err) {
-    console.warn("Using fallback scores:", err);
+    console.warn("Scores fallback:", err);
     renderScores(fallbackScores);
   }
 }
 
-    // Remove duplicates and map to our format
-    const seen = new Set();
-    const scores = allEvents
-      .filter(event => {
-        if (seen.has(event.id)) return false;
-        seen.add(event.id);
-        return true;
-      })
-      .map(event => {
-        const comp = event.competitions[0];
-        const away = comp.competitors.find(c => c.homeAway === "away");
-        const home = comp.competitors.find(c => c.homeAway === "home");
-        return {
-          away: away.team.displayName,
-          home: home.team.displayName,
-          awayScore: away.score,
-          homeScore: home.score,
-          status: event.status.type.shortDetail || event.status.type.description
-        };
-      });
+// Fetch real news
+async function fetchNews() {
+  try {
+    const res = await fetch("https://site.api.espn.com/apis/site/v2/sports/football/nfl/news?limit=8");
+    if (!res.ok) throw new Error("News API error");
+    const data = await res.json();
 
-    renderScores(scores.length ? scores : fallbackScores);
+    const news = (data.articles || []).slice(0, 8).map(article => ({
+      title: article.headline,
+      date: new Date(article.published).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
+      source: "ESPN",
+      url: article.links?.web?.href || "#"
+    }));
+
+    renderNews(news.length ? news : fallbackNews);
   } catch (err) {
-    console.warn("Using fallback scores:", err);
-    renderScores(fallbackScores);
+    console.warn("News fallback:", err);
+    renderNews(fallbackNews);
   }
 }
 
@@ -128,12 +107,12 @@ function renderScores(scores) {
   `).join("");
 }
 
-function renderNews() {
+function renderNews(news) {
   const container = document.getElementById("news-container");
   container.innerHTML = news.map(n => `
     <div class="card">
       <div class="meta">${n.date} • ${n.source}</div>
-      <h3>${n.title}</h3>
+      <h3>${n.url && n.url !== "#" ? `<a href="${n.url}" target="_blank" style="color:inherit; text-decoration:none;">${n.title}</a>` : n.title}</h3>
     </div>
   `).join("");
 }
@@ -177,6 +156,6 @@ document.querySelectorAll(".tab").forEach(tab => {
 
 // Init
 fetchScores();
-renderNews();
+fetchNews();
 renderStandings();
 renderStats();
