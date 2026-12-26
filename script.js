@@ -208,11 +208,3 @@ fetchNews();
 fetchBettingLines();
 renderStandings();
 renderStats();
-Also add this to your index.html (wherever you want the betting section):
-html
-<section id="betting">
-  <h2>Betting Lines</h2>
-  <div class="card-grid" id="betting-container">
-    <!-- Filled by JS -->
-  </div>
-</section>
