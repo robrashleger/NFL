@@ -1,3 +1,16 @@
+// Sample data
+const scores = [
+  { away: "Packers", home: "Bears", awayScore: 28, homeScore: 21, status: "Final" },
+  { away: "Chiefs", home: "Raiders", awayScore: 24, homeScore: 17, status: "Final" },
+  { away: "Eagles", home: "Cowboys", awayScore: 31, homeScore: 27, status: "Final" },
+  { away: "Bills", home: "Jets", awayScore: 35, homeScore: 20, status: "Final" },
+];
+
+const news = [
+  { title: "Quarterback trade rumors heat up ahead of deadline", date: "Dec 26, 2026", source: "NFL.com" },
+  { title: "Injury report: Key offensive linemen questionable", date: "Dec 25, 2026", source: "ESPN" },
+  { title: "Playoff picture: Who controls their destiny?", date: "Dec 25, 2026", source: "The Athletic" },
+  { title: "Rookie standout continues historic season", date: "Dec 24, 2026", source: "PFF" },
 ];
 
 const standings = {
@@ -22,7 +35,6 @@ const leaders = [
   { category: "Sacks", player: "Myles Garrett", team: "Browns", value: "15.5" },
 ];
 
-// Render functions
 function renderScores() {
   const container = document.getElementById("scores-container");
   container.innerHTML = scores.map(g => `
@@ -36,7 +48,7 @@ function renderScores() {
 
 function renderNews() {
   const container = document.getElementById("news-container");
-  container.innerHTML = news.map((n, index) => `
+  container.innerHTML = news.map(n => `
     <div class="card">
       <div class="meta">${n.date} • ${n.source}</div>
       <h3>${n.title}</h3>
@@ -73,7 +85,6 @@ function renderStats() {
   `).join("");
 }
 
-// Tabs
 document.querySelectorAll(".tab").forEach(tab => {
   tab.addEventListener("click", () => {
     document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
@@ -82,7 +93,6 @@ document.querySelectorAll(".tab").forEach(tab => {
   });
 });
 
-// Init
 renderScores();
 renderNews();
 renderStandings();
