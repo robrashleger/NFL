@@ -201,6 +201,52 @@ document.querySelectorAll(".tab").forEach(tab => {
     renderStandings(tab.dataset.conference);
   });
 });
+// Fetch betting lines for current week
+async function fetchBettingLines() {
+  try {
+    const res = await fetch("https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=17");
+    const data = await res.json();
+
+    const lines = (data.events || []).map(event => {
+      const comp = event.competitions[0];
+      const odds = comp.odds?.[0];
+      const away = comp.competitors.find(c => c.homeAway === "away");
+      const home = comp.competitors.find(c => c.homeAway === "home");
+
+      return {
+        matchup: `${away.team.displayName} @ ${home.team.displayName}`,
+        status: event.status.type.shortDetail || "Scheduled",
+        spread: odds?.details || "—",
+        total: odds?.overUnder ? `O/U ${odds.overUnder}` : "—",
+        moneyline: odds 
+          ? `${away.team.abbreviation} ${odds.awayTeamOdds?.moneyLine || "—"} / ${home.team.abbreviation} ${odds.homeTeamOdds?.moneyLine || "—"}` 
+          : "—"
+      };
+    }).filter(g => g.spread !== "—");
+
+    renderBetting(lines);
+  } catch (err) {
+    console.warn("Betting lines unavailable:", err);
+    document.getElementById("betting-container").innerHTML = "<p>Betting lines unavailable right now.</p>";
+  }
+}
+
+function renderBetting(lines) {
+  const container = document.getElementById("betting-container");
+  if (!lines.length) {
+    container.innerHTML = "<p>No betting lines available for this week.</p>";
+    return;
+  }
+  container.innerHTML = lines.map(g => `
+    <div class="card">
+      <div class="meta">${g.status}</div>
+      <h3>${g.matchup}</h3>
+      <p><strong>Spread:</strong> ${g.spread}</p>
+      <p><strong>Total:</strong> ${g.total}</p>
+      <p><strong>Moneyline:</strong> ${g.moneyline}</p>
+    </div>
+  `).join("");
+}
 
 // Init
 fetchScores();
