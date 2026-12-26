@@ -38,24 +38,51 @@ const leaders = [
 // Fetch real scores from ESPN
 async function fetchScores() {
   try {
-    const res = await fetch("https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard");
-    if (!res.ok) throw new Error("API error");
-    const data = await res.json();
+    // Get today and yesterday in YYYYMMDD format
+    const today = new Date();
+    const yesterday = new Date(today);
+    yesterday.setDate(today.getDate() - 1);
 
-    const scores = data.events.map(event => {
-      const comp = event.competitions[0];
-      const away = comp.competitors.find(c => c.homeAway === "away");
-      const home = comp.competitors.find(c => c.homeAway === "home");
-      return {
-        away: away.team.displayName,
-        home: home.team.displayName,
-        awayScore: away.score,
-        homeScore: home.score,
-        status: event.status.type.shortDetail || event.status.type.description
-      };
-    });
+    const formatDate = (d) => d.toISOString().slice(0, 10).replace(/-/g, "");
+    const todayStr = formatDate(today);
+    const yesterdayStr = formatDate(yesterday);
 
-    renderScores(scores);
+    // Fetch both days
+    const [todayRes, yesterdayRes] = await Promise.all([
+      fetch(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=${todayStr}`),
+      fetch(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=${yesterdayStr}`)
+    ]);
+
+    const todayData = await todayRes.json();
+    const yesterdayData = await yesterdayRes.json();
+
+    const allEvents = [
+      ...(todayData.events || []),
+      ...(yesterdayData.events || [])
+    ];
+
+    // Remove duplicates and map to our format
+    const seen = new Set();
+    const scores = allEvents
+      .filter(event => {
+        if (seen.has(event.id)) return false;
+        seen.add(event.id);
+        return true;
+      })
+      .map(event => {
+        const comp = event.competitions[0];
+        const away = comp.competitors.find(c => c.homeAway === "away");
+        const home = comp.competitors.find(c => c.homeAway === "home");
+        return {
+          away: away.team.displayName,
+          home: home.team.displayName,
+          awayScore: away.score,
+          homeScore: home.score,
+          status: event.status.type.shortDetail || event.status.type.description
+        };
+      });
+
+    renderScores(scores.length ? scores : fallbackScores);
   } catch (err) {
     console.warn("Using fallback scores:", err);
     renderScores(fallbackScores);
