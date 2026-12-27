@@ -259,21 +259,21 @@
       </div>
     </section>
 
-    <!-- Standings -->
+    <!-- Playoff Picture -->
     <section id="standings">
-      <h2>Standings</h2>
-      <div class="standings-tabs">
-        <button class="tab active" data-conference="AFC">AFC</button>
-        <button class="tab" data-conference="NFC">NFC</button>
+      <h2>Playoff Picture</h2>
+      <p class="section-subtitle">Live AFC &amp; NFC seeds and teams still in the hunt</p>
+      <div id="standings-container" aria-live="polite">
+        <p class="data-status">Loading playoff picture…</p>
       </div>
-      <div id="standings-container"></div>
     </section>
 
     <!-- Key Stats -->
     <section id="stats">
       <h2>League Leaders</h2>
-      <div class="card-grid" id="stats-container">
-        <!-- Filled by JS -->
+      <p class="section-subtitle">Live 2026 regular-season leaders</p>
+      <div class="card-grid" id="stats-container" aria-live="polite">
+        <p class="data-status">Loading league leaders…</p>
       </div>
     </section>
   </main>

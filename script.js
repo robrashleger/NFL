@@ -29,28 +29,6 @@ const recentXPosts = [
   { author: "NFL", handle: "NFL", date: "Dec 26, 2026", text: "FINAL: @Bengals improve to 10-5!", url: "https://x.com/NFL/status/2136984951119856012" },
 ];
 
-const standings = {
-  AFC: [
-    { team: "Chiefs", w: 12, l: 3, t: 0 },
-    { team: "Bills", w: 11, l: 4, t: 0 },
-    { team: "Ravens", w: 10, l: 5, t: 0 },
-    { team: "Steelers", w: 9, l: 6, t: 0 },
-  ],
-  NFC: [
-    { team: "Eagles", w: 12, l: 3, t: 0 },
-    { team: "Lions", w: 11, l: 4, t: 0 },
-    { team: "49ers", w: 10, l: 5, t: 0 },
-    { team: "Packers", w: 9, l: 6, t: 0 },
-  ]
-};
-
-const leaders = [
-  { category: "Passing Yards", player: "Josh Allen", team: "Bills", value: "4,128" },
-  { category: "Rushing Yards", player: "Derrick Henry", team: "Ravens", value: "1,412" },
-  { category: "Receiving Yards", player: "Ja'Marr Chase", team: "Bengals", value: "1,356" },
-  { category: "Sacks", player: "Myles Garrett", team: "Browns", value: "15.5" },
-];
-
 // Scores: only games in progress, or games that finished within the last 24 hours.
 // ESPN's scoreboard has no explicit end timestamp (event.date / competition.startDate
 // are kickoff). For completed games, estimate the finish time as the highlight
@@ -522,44 +500,256 @@ function renderBetting(lines) {
     </article>`;
   }).join("");
 }
-function renderStandings(conference = "AFC") {
-  const container = document.getElementById("standings-container");
-  const teams = standings[conference];
-  container.innerHTML = `
-    <table class="standings-table">
+const STANDINGS_URL = "https://site.api.espn.com/apis/v2/sports/football/nfl/standings?level=2";
+const LEADERS_URL = "https://site.api.espn.com/apis/site/v3/sports/football/nfl/leaders";
+
+const LEADER_CATEGORIES = [
+  { name: "passingYards", label: "Passing Yards" },
+  { name: "rushingYards", label: "Rushing Yards" },
+  { name: "receivingYards", label: "Receiving Yards" },
+  { name: "passingTouchdowns", label: "Passing Touchdowns" },
+  { name: "sacks", label: "Sacks" },
+  { name: "interceptions", label: "Interceptions" },
+];
+
+function statLookup(entry) {
+  const map = {};
+  for (const stat of entry.stats || []) {
+    if (stat && stat.name) map[stat.name] = stat;
+  }
+  return map;
+}
+
+function statDisplay(map, name, fallback = "") {
+  const stat = map[name];
+  if (!stat) return fallback;
+  if (stat.displayValue != null && stat.displayValue !== "") return String(stat.displayValue);
+  if (stat.value != null) return String(stat.value);
+  return fallback;
+}
+
+function teamRecord(map) {
+  const overall = statDisplay(map, "overall");
+  if (overall) return overall;
+  const wins = statDisplay(map, "wins", "0");
+  const losses = statDisplay(map, "losses", "0");
+  const ties = Number((map.ties && map.ties.value) || 0);
+  return ties ? `${wins}-${losses}-${ties}` : `${wins}-${losses}`;
+}
+
+function clincherCode(map) {
+  const stat = map.clincher;
+  if (!stat || stat.displayValue == null || stat.displayValue === "") return "";
+  return String(stat.displayValue).trim().toLowerCase();
+}
+
+function clincherLabel(code, description) {
+  if (code === "z") return "Division";
+  if (code === "y") return "Bye";
+  if (code === "x") return "Clinched";
+  if (code === "e") return "Eliminated";
+  return description || "";
+}
+
+function parseConference(conf) {
+  const entries = (conf.standings && conf.standings.entries) || [];
+  const teams = entries.map((entry) => {
+    const map = statLookup(entry);
+    const seed = Number((map.playoffSeed && map.playoffSeed.value) || statDisplay(map, "playoffSeed", "99"));
+    const team = entry.team || {};
+    const code = clincherCode(map);
+    const description = (map.clincher && map.clincher.description) || "";
+    return {
+      seed: Number.isFinite(seed) ? seed : 99,
+      name: team.shortDisplayName || team.name || team.displayName || "Team",
+      abbr: team.abbreviation || "",
+      record: teamRecord(map),
+      pct: statDisplay(map, "winPercent", "—"),
+      diff: statDisplay(map, "differential", statDisplay(map, "pointDifferential", "—")),
+      streak: statDisplay(map, "streak", "—"),
+      clincher: code,
+      clincherText: clincherLabel(code, description),
+      clincherTitle: description,
+    };
+  });
+  teams.sort((a, b) => a.seed - b.seed || a.name.localeCompare(b.name));
+  return {
+    abbr: conf.abbreviation || conf.shortName || "",
+    name: conf.name || conf.abbreviation || "Conference",
+    teams,
+  };
+}
+
+function seedKind(seed) {
+  if (seed === 1) return { cls: "seed-bye", label: "Bye" };
+  if (seed >= 2 && seed <= 4) return { cls: "seed-div", label: "Division" };
+  if (seed >= 5 && seed <= 7) return { cls: "seed-wc", label: "Wild card" };
+  return { cls: "seed-hunt", label: "Hunt" };
+}
+
+function playoffRow(team, hunt) {
+  const kind = seedKind(team.seed);
+  const tag = team.clincher && team.clincher !== "e"
+    ? `<span class="clinch-tag clinch-${escapeHtml(team.clincher)}" title="${escapeHtml(team.clincherTitle || team.clincherText)}">${escapeHtml(team.clincherText)}</span>`
+    : "";
+  const role = !hunt && team.seed === 1 ? `<span class="seed-role">Bye</span>` : "";
+  return `<tr class="${hunt ? "hunt-row" : ""}">
+    <td class="seed-cell"><span class="seed-badge ${kind.cls}" aria-label="Seed ${team.seed}">${escapeHtml(String(team.seed))}</span></td>
+    <td class="team-cell">
+      <span class="team-name">${escapeHtml(team.name)}</span>
+      <span class="team-abbr">${escapeHtml(team.abbr)}</span>
+      ${role}
+      ${tag}
+    </td>
+    <td>${escapeHtml(team.record)}</td>
+    <td>${escapeHtml(team.pct)}</td>
+    <td>${escapeHtml(team.diff)}</td>
+    <td class="streak-cell">${escapeHtml(team.streak)}</td>
+  </tr>`;
+}
+
+function playoffTable(teams, hunt, caption) {
+  if (!teams.length) {
+    return `<p class="hunt-empty">${hunt ? "No teams outside the top 7 are still alive." : "No seeded teams returned."}</p>`;
+  }
+  return `<div class="playoff-table-wrap">
+    <table class="standings-table playoff-table">
+      <caption class="visually-hidden">${escapeHtml(caption)}</caption>
       <thead>
-        <tr><th>Team</th><th>W</th><th>L</th><th>T</th><th>PCT</th></tr>
+        <tr>
+          <th scope="col">Seed</th>
+          <th scope="col">Team</th>
+          <th scope="col">Record</th>
+          <th scope="col">PCT</th>
+          <th scope="col">Diff</th>
+          <th scope="col" class="streak-cell">Strk</th>
+        </tr>
       </thead>
       <tbody>
-        ${teams.map(t => {
-          const pct = (t.w / (t.w + t.l + t.t)).toFixed(3);
-          return `<tr><td>${t.team}</td><td>${t.w}</td><td>${t.l}</td><td>${t.t}</td><td>${pct}</td></tr>`;
-        }).join("")}
+        ${teams.map((team) => playoffRow(team, hunt)).join("")}
       </tbody>
     </table>
+  </div>`;
+}
+
+function conferenceCard(conf) {
+  const inPlayoffs = conf.teams.filter((team) => team.seed >= 1 && team.seed <= 7);
+  const hunt = conf.teams.filter((team) => team.seed >= 8 && team.clincher !== "e");
+  const eliminated = conf.teams.filter((team) => team.clincher === "e").length;
+  const huntNote = hunt.length
+    ? `${hunt.length} team${hunt.length === 1 ? "" : "s"} still alive outside the top 7`
+    : "No teams outside the top 7 are still alive";
+  return `<article class="playoff-card playoff-${escapeHtml((conf.abbr || "").toLowerCase())}">
+    <header class="playoff-card-head">
+      <h3>${escapeHtml(conf.abbr || conf.name)}</h3>
+      <p>${escapeHtml(conf.name)}</p>
+    </header>
+    <h4 class="playoff-subhead">In the Playoffs <span>Seeds 1–7</span></h4>
+    ${playoffTable(inPlayoffs, false, `${conf.abbr} seeds 1 through 7`)}
+    <h4 class="playoff-subhead hunt-head">In the Hunt <span>Still alive, outside the top 7</span></h4>
+    <p class="hunt-note">${escapeHtml(huntNote)}</p>
+    ${playoffTable(hunt, true, `${conf.abbr} teams still in the hunt`)}
+    ${eliminated ? `<p class="elim-note">${eliminated} ${escapeHtml(conf.abbr)} team${eliminated === 1 ? " is" : "s are"} eliminated from playoff contention.</p>` : ""}
+  </article>`;
+}
+
+function renderPlayoffPicture(data) {
+  const container = document.getElementById("standings-container");
+  if (!container) return;
+  const conferences = (data.children || [])
+    .filter((conf) => conf && (conf.standings || conf.abbreviation))
+    .map(parseConference)
+    .filter((conf) => conf.teams.length);
+  if (!conferences.length) throw new Error("No conference standings");
+  const order = { AFC: 0, NFC: 1 };
+  conferences.sort((a, b) => (order[a.abbr] ?? 9) - (order[b.abbr] ?? 9));
+  const codes = new Set();
+  conferences.forEach((conf) => conf.teams.forEach((team) => {
+    if (team.clincher && team.clincher !== "e") codes.add(team.clincher);
+  }));
+  const legendBits = [];
+  if (codes.has("z")) legendBits.push("<strong>Division</strong> = clinched division");
+  if (codes.has("x")) legendBits.push("<strong>Clinched</strong> = clinched a playoff berth");
+  if (codes.has("y")) legendBits.push("<strong>Bye</strong> = clinched first-round bye");
+  legendBits.push("Seeds 1–4 are division leaders; seeds 5–7 are wild cards; the No. 1 seed earns the bye");
+  container.innerHTML = `
+    <div class="playoff-grid">
+      ${conferences.map(conferenceCard).join("")}
+    </div>
+    <p class="playoff-legend">${legendBits.join(" · ")}. Source: ESPN.</p>
   `;
 }
 
-function renderStats() {
+async function fetchStandings() {
+  const container = document.getElementById("standings-container");
+  if (!container) return;
+  try {
+    const res = await fetch(STANDINGS_URL);
+    if (!res.ok) throw new Error(`Standings ${res.status}`);
+    const data = await res.json();
+    renderPlayoffPicture(data);
+  } catch (err) {
+    container.innerHTML = `<p class="data-status data-error">Playoff picture is unavailable right now. Please refresh to try again.</p>`;
+  }
+}
+
+function formatLeaderValue(value) {
+  if (value == null || value === "") return "—";
+  const text = String(value);
+  if (text.includes(",")) return text;
+  const num = Number(text);
+  if (!Number.isFinite(num)) return text;
+  if (Math.abs(num) >= 1000 && Number.isInteger(num)) return num.toLocaleString("en-US");
+  return text;
+}
+
+function renderLeagueLeaders(data) {
   const container = document.getElementById("stats-container");
-  container.innerHTML = leaders.map(l => `
-    <div class="card">
-      <div class="meta">${l.category}</div>
-      <h3>${l.player}</h3>
-      <p>${l.team} • <strong>${l.value}</strong></p>
-    </div>
-  `).join("");
+  if (!container) return;
+  const categories = (((data.leaders || {}).categories) || []);
+  const byName = new Map(categories.map((cat) => [cat.name, cat]));
+  const cards = LEADER_CATEGORIES.map((wanted) => {
+    const cat = byName.get(wanted.name);
+    const leaders = ((cat && cat.leaders) || []).slice(0, 5);
+    if (!leaders.length) return "";
+    const rows = leaders.map((leader, index) => {
+      const athlete = leader.athlete || {};
+      const team = leader.team || {};
+      const name = athlete.displayName || athlete.fullName || athlete.shortName || "Player";
+      const abbr = team.abbreviation || "";
+      const pos = (athlete.position && athlete.position.abbreviation) || "";
+      return `<li>
+        <span class="leader-rank">${index + 1}</span>
+        <span class="leader-player">${escapeHtml(name)}${pos ? `<span class="leader-pos">${escapeHtml(pos)}</span>` : ""}</span>
+        <span class="leader-team">${escapeHtml(abbr)}</span>
+        <strong class="leader-value">${escapeHtml(formatLeaderValue(leader.displayValue ?? leader.value))}</strong>
+      </li>`;
+    }).join("");
+    return `<article class="card leader-card">
+      <h3 class="leader-cat">${escapeHtml(wanted.label)}</h3>
+      <ol class="leader-list">${rows}</ol>
+    </article>`;
+  }).filter(Boolean);
+  if (!cards.length) throw new Error("No leader categories");
+  container.innerHTML = cards.join("");
+}
+
+async function fetchStats() {
+  const container = document.getElementById("stats-container");
+  if (!container) return;
+  try {
+    const res = await fetch(LEADERS_URL);
+    if (!res.ok) throw new Error(`Leaders ${res.status}`);
+    const data = await res.json();
+    renderLeagueLeaders(data);
+  } catch (err) {
+    container.innerHTML = `<p class="data-status data-error">League leaders are unavailable right now. Please refresh to try again.</p>`;
+  }
 }
 
 // Home-page-only pieces are skipped on betting.html, which has no scores,
 // news, standings, or stats containers.
-document.querySelectorAll(".tab").forEach(tab => {
-  tab.addEventListener("click", () => {
-    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-    tab.classList.add("active");
-    renderStandings(tab.dataset.conference);
-  });
-});
+
 
 // Previous NFL week scores page (scores.html).
 // Uses the current scoreboard's season type and week, then requests week - 1.
@@ -810,7 +1000,7 @@ if (document.getElementById("scores-container")) fetchScores();
 if (document.getElementById("previous-scores-container")) fetchPreviousWeekScores();
 if (document.getElementById("news-container") || document.getElementById("hero")) fetchNews();
 if (document.getElementById("betting-container")) fetchBettingLines();
-if (document.getElementById("standings-container")) renderStandings();
-if (document.getElementById("stats-container")) renderStats();
+if (document.getElementById("standings-container")) fetchStandings();
+if (document.getElementById("stats-container")) fetchStats();
 if (document.getElementById("whats-up-container")) renderWhatsUp(whatsUpStories);
 if (document.getElementById("highlights-container") || document.getElementById("press-container")) renderVideos();
