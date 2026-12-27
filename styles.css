@@ -635,3 +635,34 @@ nav a[aria-current="page"] {
   font-size: 1.2rem;
   font-weight: 800;
 }
+
+/* Keep What's Up the same full width as #news, and close the gap between them.
+   section { margin: 3rem 0 } leaves 3rem between sections because vertical margins collapse.
+   On desktop the On X column is taller than Top Stories, which leaves empty space
+   under Top Stories inside #news. Pin On X to the Top Stories height and let it scroll
+   so #news ends with the Top Stories list. Mobile stays stacked and fully visible. */
+#news { margin-bottom: 1rem; }
+#whats-up { margin-top: 0; }
+
+#whats-up .whats-up-list {
+  width: 100%;
+  max-width: none;
+}
+
+@media (min-width: 769px) {
+  .news-layout {
+    position: relative;
+    display: block;
+  }
+  .news-layout .news-main {
+    width: calc((100% - 1.25rem) * 2 / 3);
+  }
+  .news-layout .news-side {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: calc((100% - 1.25rem) / 3);
+    overflow-y: auto;
+  }
+}
