@@ -4,15 +4,37 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Previous Week NFL Scores | PFH</title>
+  <meta name="description" content="Final scores from the previous NFL week, listed with the most recent game first, from Pro Football Hub." />
+  <link rel="canonical" href="https://robrashleger.github.io/NFL/scores.html" />
+  <meta name="theme-color" content="#0b1f3a" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta property="og:site_name" content="Pro Football Hub" />
+  <meta property="og:title" content="Previous Week NFL Scores | PFH" />
+  <meta property="og:description" content="Final scores from the previous NFL week, listed with the most recent game first, from Pro Football Hub." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://robrashleger.github.io/NFL/scores.html" />
+  <meta property="og:image" content="https://robrashleger.github.io/NFL/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="PFH - Pro Football Hub" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Previous Week NFL Scores | PFH" />
+  <meta name="twitter:description" content="Final scores from the previous NFL week, listed with the most recent game first, from Pro Football Hub." />
+  <meta name="twitter:image" content="https://robrashleger.github.io/NFL/og-image.jpg" />
+  <link rel="preconnect" href="https://site.api.espn.com" crossorigin />
+  <link rel="dns-prefetch" href="https://site.api.espn.com" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="scores-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 <header>
   <div class="container">
     <a href="index.html" class="logo">
-      <img src="PFHLogo.png" alt="PFH - Pro Football Hub" height="50">
+      <picture><source srcset="PFHLogo.webp" type="image/webp" /><img src="PFHLogo.png" alt="PFH - Pro Football Hub" width="292" height="196" decoding="async" fetchpriority="high" /></picture>
     </a>
-    <nav>
+    <nav aria-label="Primary">
       <a href="scores.html" aria-current="page">Scores</a>
       <a href="betting.html">Betting</a>
       <a href="index.html#news">News</a>
@@ -22,7 +44,8 @@
   </div>
 </header>
 
-  <main class="container">
+  <main class="container" id="main-content">
+    <h1 class="visually-hidden">Previous Week NFL Scores</h1>
     <section id="previous-scores" class="betting-full">
       <a class="back-home" href="index.html">&larr; Back to Pro Football Hub</a>
       <h2>Previous Week NFL Scores</h2>
@@ -40,6 +63,6 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>

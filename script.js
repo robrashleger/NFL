@@ -115,10 +115,7 @@ async function fetchScores() {
       }),
     ];
 
-    const responses = await Promise.allSettled(urls.map((url) => fetch(url).then((res) => {
-      if (!res.ok) throw new Error("Scoreboard request failed: " + res.status);
-      return res.json();
-    })));
+    const responses = await Promise.allSettled(urls.map((url) => fetchScoreboardJson(url)));
 
     const payloads = responses.filter((r) => r.status === "fulfilled").map((r) => r.value);
     if (!payloads.length) throw new Error("No scoreboard responses");
@@ -307,10 +304,22 @@ function moneylineLabel(odds, away, home) {
   return away.team.abbreviation + " " + (awayMl ?? "—") + " / " + home.team.abbreviation + " " + (homeMl ?? "—");
 }
 
-async function fetchScoreboardJson(url) {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error("Scoreboard request failed: " + res.status);
-  return res.json();
+// Share one in-flight (or completed) request per scoreboard URL so index.html
+// does not download the base ESPN scoreboard twice (scores + betting lines).
+const scoreboardJsonCache = new Map();
+
+function fetchScoreboardJson(url) {
+  if (!scoreboardJsonCache.has(url)) {
+    const pending = fetch(url).then((res) => {
+      if (!res.ok) throw new Error("Scoreboard request failed: " + res.status);
+      return res.json();
+    }).catch((err) => {
+      scoreboardJsonCache.delete(url);
+      throw err;
+    });
+    scoreboardJsonCache.set(url, pending);
+  }
+  return scoreboardJsonCache.get(url);
 }
 
 function upcomingBettingEvents(events, now) {

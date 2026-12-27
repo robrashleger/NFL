@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://robrashleger.github.io/NFL/sitemap.xml
