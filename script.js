@@ -42,14 +42,65 @@ const ESTIMATED_GAME_MS = 3.5 * 60 * 60 * 1000;
 
 function espnEasternDate(date) {
   // ESPN's dates= parameter is the US Eastern calendar date, not the UTC date.
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: "America/New_York",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).formatToParts(date);
-  const get = (type) => parts.find((p) => p.type === type).value;
-  return get("year") + get("month") + get("day");
+  try {
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/New_York",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).formatToParts(date);
+    const get = (type) => parts.find((p) => p.type === type).value;
+    return get("year") + get("month") + get("day");
+  } catch (err) {
+    // Local calendar date if the runtime cannot format America/New_York.
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, "0");
+    const d = String(date.getDate()).padStart(2, "0");
+    return String(y) + m + d;
+  }
+}
+
+function scoreboardEventStatus(event) {
+  if (event?.status?.type) return event.status;
+  return event?.competitions?.[0]?.status || event?.status || {};
+}
+
+function scoreboardEventState(event) {
+  return scoreboardEventStatus(event).type?.state;
+}
+
+// Higher means further along: live beats final beats scheduled. Within the same
+// state, a later period, then less time left on the clock, is fresher.
+function scoreboardFreshness(event) {
+  const state = scoreboardEventState(event);
+  const rank = state === "in" ? 3 : state === "post" ? 2 : state === "pre" ? 1 : 0;
+  const status = scoreboardEventStatus(event);
+  const period = Number(status.period) || 0;
+  const clock = Number(status.clock);
+  return { rank, period, clockLeft: Number.isFinite(clock) ? clock : Number.POSITIVE_INFINITY };
+}
+
+function isFresherScoreboardEvent(candidate, existing) {
+  const a = scoreboardFreshness(candidate);
+  const b = scoreboardFreshness(existing);
+  if (a.rank !== b.rank) return a.rank > b.rank;
+  if (a.period !== b.period) return a.period > b.period;
+  if (a.clockLeft !== b.clockLeft) return a.clockLeft < b.clockLeft;
+  return false;
+}
+
+// Merge scoreboard payloads by event.id. If the same game appears more than once,
+// keep the live / further-along copy so a stale "pre" entry cannot hide a live game.
+function mergeScoreboardEvents(payloads) {
+  const byId = new Map();
+  for (const data of payloads) {
+    for (const event of data?.events || []) {
+      if (!event || event.id == null) continue;
+      const prev = byId.get(event.id);
+      if (!prev || isFresherScoreboardEvent(event, prev)) byId.set(event.id, event);
+    }
+  }
+  return [...byId.values()];
 }
 
 function estimatedFinishMs(event) {
@@ -84,34 +135,33 @@ async function fetchScores() {
   try {
     const now = new Date();
     const dayMs = 24 * 60 * 60 * 1000;
-    // Current week plus the last few Eastern dates, so a late game from two
-    // calendar days ago is still available if it finished inside the last 24 hours.
-    const urls = [
-      "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard",
-      ...[0, 1, 2, 3].map((daysAgo) => {
-        const d = new Date(now.getTime() - daysAgo * dayMs);
-        return "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=" + espnEasternDate(d);
-      }),
-    ];
+    const base = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard";
+    // Always request the default scoreboard and today's Eastern date, then the
+    // previous few Eastern dates so a late game from two calendar days ago is
+    // still available if it finished inside the last 24 hours.
+    const today = espnEasternDate(now);
+    const urls = [base, base + "?dates=" + today];
+    for (const daysAgo of [1, 2, 3]) {
+      const stamp = espnEasternDate(new Date(now.getTime() - daysAgo * dayMs));
+      const url = base + "?dates=" + stamp;
+      if (!urls.includes(url)) urls.push(url);
+    }
 
     const responses = await Promise.allSettled(urls.map((url) => fetchScoreboardJson(url)));
-
     const payloads = responses.filter((r) => r.status === "fulfilled").map((r) => r.value);
+    // If either the default scoreboard or today's dated scoreboard fails, the
+    // other successful responses are still used.
     if (!payloads.length) throw new Error("No scoreboard responses");
 
-    const seen = new Set();
-    const scores = payloads
-      .flatMap((data) => data.events || [])
-      .filter((event) => {
-        if (seen.has(event.id)) return false;
-        seen.add(event.id);
-        return isLiveOrRecentlyFinished(event, now.getTime());
-      })
+    const scores = mergeScoreboardEvents(payloads)
+      .filter((event) => isLiveOrRecentlyFinished(event, now.getTime()))
       .map((event) => {
         const comp = event.competitions[0];
         const away = comp.competitors.find((c) => c.homeAway === "away");
         const home = comp.competitors.find((c) => c.homeAway === "home");
-        const live = (event.status?.type || {}).state === "in";
+        const status = scoreboardEventStatus(event);
+        const live = scoreboardEventState(event) === "in";
+        const kickoff = Date.parse(event.date || comp.startDate || comp.date);
         return {
           away: away.team.displayName,
           home: home.team.displayName,
@@ -123,12 +173,26 @@ async function fetchScores() {
           homeWinner: !live && home.winner === true,
           awayScore: away.score,
           homeScore: home.score,
-          status: event.status.type.shortDetail || event.status.type.description,
+          status: status.type?.shortDetail || status.type?.description,
           live,
+          period: Number(status.period) || 0,
+          clock: Number(status.clock),
+          kickoff: Number.isFinite(kickoff) ? kickoff : 0,
           finished: live ? now.getTime() : estimatedFinishMs(event),
         };
       })
-      .sort((a, b) => Number(b.live) - Number(a.live) || b.finished - a.finished);
+      .sort((a, b) => {
+        // All in-progress games first. Among live games, furthest along (later
+        // period, then less clock remaining), then earlier kickoff.
+        if (a.live !== b.live) return Number(b.live) - Number(a.live);
+        if (a.live && b.live) {
+          const aClock = Number.isFinite(a.clock) ? a.clock : Number.POSITIVE_INFINITY;
+          const bClock = Number.isFinite(b.clock) ? b.clock : Number.POSITIVE_INFINITY;
+          return b.period - a.period || aClock - bClock || a.kickoff - b.kickoff;
+        }
+        // Finished games: most recently finished first.
+        return b.finished - a.finished;
+      });
 
     // Do not use fallbackScores here: those sample finals have no timestamps and
     // may be older than 24 hours or otherwise not live/recent.
