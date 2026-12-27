@@ -9,7 +9,7 @@ const fallbackScores = [
 // Latest News: curated from NFL stories trending on X, Dec 25-27, 2026 (Week 16).
 // Each item links to a verified article, with a different outlet for each story.
 const fallbackNews = [
-  { title: "Bengals rout Colts 41-23, take another step toward AFC North title", date: "Dec 26, 2026", source: "NBC Sports", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/bengals-rout-colts-41-23-take-another-step-toward-afc-north-title" },
+  { title: "Bengals rout Colts 41-23, take another step toward AFC North title", date: "Dec 26, 2026", source: "NBC Sports", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/bengals-rout-colts-41-23-take-another-step-toward-afc-north-title", image: "https://nbcsports.brightspotcdn.com/dims4/default/a3085ce/2147483647/strip/true/crop/7200x4050+0+375/resize/1440x810!/quality/90/?url=https%3A%2F%2Fnbc-sports-production-nbc-sports.s3.us-east-1.amazonaws.com%2Fbrightspot%2F55%2Feb%2F762f5d014afc9dffd6d90e6a8320%2F2310840043.jpg" },
   { title: "Refs appear to blow call before Pat Bryant’s critical fumble in gut-wrenching Broncos loss", date: "Dec 26, 2026", source: "New York Post", url: "https://nypost.com/2026/12/26/sports/broncos-pat-bryant-appears-down-by-contact-before-fumble/" },
   { title: "Agent Drew Rosenhaus comes to Zaire Franklin’s defense after 'dirty' hit on Kyle Monangai", date: "Dec 26, 2026", source: "USA Today", url: "https://www.usatoday.com/story/sports/nfl/packers/2026/12/26/zaire-franklin-statement-drew-rosenhaus-kyle-monangai-bears/93382822007/" },
   { title: "Swift scores 2 TDs as the Bears beat the Packers 21-19 to clinch playoff spot", date: "Dec 25, 2026", source: "AP News", url: "https://apnews.com/article/packers-bears-score-151c2c0269dd9bef257fbec25343907e" },
@@ -145,9 +145,70 @@ async function fetchScores() {
   }
 }
 
+
+function cssUrl(value) {
+  return String(value).replace(/\\/g, "\\\\").replace(/"/g, '\"').replace(/\n/g, "");
+}
+
+// Hero: feature the first story in fallbackNews. The cover photo comes from
+// story.image (the article's og:image). If that image is missing or fails to
+// load, the original red gradient stays in place.
+function renderHero(story) {
+  const hero = document.getElementById("hero") || document.querySelector(".hero");
+  if (!hero || !story) return;
+
+  const link = hero.querySelector(".hero-link") || hero;
+  const titleEl = hero.querySelector("#hero-title") || hero.querySelector("h2");
+  const metaEl = hero.querySelector("#hero-meta") || hero.querySelector(".hero-meta");
+
+  if (titleEl) titleEl.textContent = story.title || "Week in the NFL";
+
+  const meta = [story.source, story.date].filter(Boolean).join(" • ");
+  if (metaEl) metaEl.textContent = meta || "Latest scores, standings, and top stories — updated regularly.";
+
+  const url = story.url && story.url !== "#" ? story.url : "";
+  if (link.tagName === "A") {
+    if (url) {
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.setAttribute("aria-label", (story.title || "Top story") + " (opens in a new tab)");
+    } else {
+      link.removeAttribute("href");
+      link.removeAttribute("target");
+      link.removeAttribute("rel");
+      link.removeAttribute("aria-label");
+    }
+  }
+
+  hero.classList.remove("has-image");
+  hero.style.backgroundImage = "";
+
+  const image = typeof story.image === "string" ? story.image.trim() : "";
+  if (!image) return;
+
+  const probe = new Image();
+  probe.onload = () => {
+    if (!probe.naturalWidth) {
+      hero.classList.remove("has-image");
+      hero.style.backgroundImage = "";
+      return;
+    }
+    hero.style.backgroundImage = 'url("' + cssUrl(image) + '")';
+    hero.classList.add("has-image");
+  };
+  probe.onerror = () => {
+    hero.classList.remove("has-image");
+    hero.style.backgroundImage = "";
+  };
+  probe.referrerPolicy = "no-referrer-when-downgrade";
+  probe.src = image;
+}
+
 // Latest News: show the curated trending stories above.
 // (The live ESPN feed is intentionally not used here so these hand-picked stories stay on the page.)
 async function fetchNews() {
+  renderHero(fallbackNews[0]);
   renderNews(fallbackNews);
 }
 
