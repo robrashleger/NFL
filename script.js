@@ -19,13 +19,14 @@ const fallbackNews = [
 
 // Recent NFL posts on X, verified from X on Dec 27, 2026.
 // Refresh this array in daily updates. Each url is the post's exact status link.
+// @Tonymarkettips was not found on X; the closest live NFL account is @Tonysmarkettips (Tony Farmer).
 const recentXPosts = [
+  { author: "Breiden Fehoko", handle: "BreidenFehoko", date: "Dec 26, 2026", text: "Nobody said JSN was bad in the Ja'Marr Chase comparisons. JSN is elite. The point is he doesn’t face the same doubles or coverage as Ja'Marr. Bengals not having a run game as a lot to do with that.", url: "https://x.com/BreidenFehoko/status/2136873497787768920" },
+  { author: "Tony Farmer", handle: "Tonysmarkettips", date: "Dec 25, 2026", text: "Here is a clean look at Zaire Franklin pulling a similar dirty move on Lamar Jackson in 2023. Today Zaire Franklin did something similar to Bears RB Kyle Monangai who ended up on a cart with a serious knee injury. The refs in both instances threw no flags, they’re not protecting players. This is now a pattern.", url: "https://x.com/Tonysmarkettips/status/2136582764480864565" },
   { author: "Adam Schefter", handle: "AdamSchefter", date: "Dec 26, 2026", text: "Caleb Williams is now the first Bears QB since Rex Grossman to beat Green Bay in three straight starts.", url: "https://x.com/AdamSchefter/status/2136832200267977157" },
-  { author: "Adam Schefter", handle: "AdamSchefter", date: "Dec 25, 2026", text: "Jaxon Smith-Njigba now has tied Randy Moss for the second-most games with at least 100 receiving yards by a player in his first four NFL seasons with 23. Justin Jefferson had 29.", url: "https://x.com/AdamSchefter/status/2136674447646232718" },
   { author: "Ian Rapoport", handle: "RapSheet", date: "Dec 25, 2026", text: "Based on preliminary tests results, the belief is that #Bears RB Kyle Monangai’s ACL is intact, but there is concern about the meniscus and MCL, sources say. MRI tomorrow morning to determine the full extent of the injury. Three weeks until the first round of the playoffs.", url: "https://x.com/RapSheet/status/2136592997282463840" },
-  { author: "Adam Schefter", handle: "AdamSchefter", date: "Dec 26, 2026", text: "A photo appears to show Pat Bryant’s left knee was down during a critical play of the Broncos loss to the Bills. Story via @Jeff_Legwold:", url: "https://x.com/AdamSchefter/status/2136967663557480820" },
   { author: "NFL", handle: "NFL", date: "Dec 26, 2026", text: "WE GOT A KIRKO GRIDDY 😂", url: "https://x.com/NFL/status/2136997490062922009" },
-  { author: "Ian Rapoport", handle: "RapSheet", date: "Dec 26, 2026", text: "Samaje Perine caps a career day as the #Bengals roll.", url: "https://x.com/RapSheet/status/2136981682490409077" },
+  { author: "Adam Schefter", handle: "AdamSchefter", date: "Dec 26, 2026", text: "A photo appears to show Pat Bryant’s left knee was down during a critical play of the Broncos loss to the Bills. Story via @Jeff_Legwold:", url: "https://x.com/AdamSchefter/status/2136967663557480820" },
 ];
 
 const standings = {
