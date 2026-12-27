@@ -6,27 +6,28 @@ const fallbackScores = [
   { away: "Bills", home: "Jets", awayScore: 35, homeScore: 20, status: "Final" },
 ];
 
-// Latest News: curated from NFL stories trending on X, Dec 25-27, 2026 (Week 16).
+// Latest News: curated from NFL stories trending on X, Sunday morning Dec 27, 2026 (Week 16).
 // Each item links to a verified article, with a different outlet for each story.
 const fallbackNews = [
-  { title: "Bengals rout Colts 41-23, take another step toward AFC North title", date: "Dec 26, 2026", source: "NBC Sports", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/bengals-rout-colts-41-23-take-another-step-toward-afc-north-title", image: "https://nbcsports.brightspotcdn.com/dims4/default/a3085ce/2147483647/strip/true/crop/7200x4050+0+375/resize/1440x810!/quality/90/?url=https%3A%2F%2Fnbc-sports-production-nbc-sports.s3.us-east-1.amazonaws.com%2Fbrightspot%2F55%2Feb%2F762f5d014afc9dffd6d90e6a8320%2F2310840043.jpg" },
-  { title: "Refs appear to blow call before Pat Bryant’s critical fumble in gut-wrenching Broncos loss", date: "Dec 26, 2026", source: "New York Post", url: "https://nypost.com/2026/12/26/sports/broncos-pat-bryant-appears-down-by-contact-before-fumble/" },
-  { title: "Agent Drew Rosenhaus comes to Zaire Franklin’s defense after 'dirty' hit on Kyle Monangai", date: "Dec 26, 2026", source: "USA Today", url: "https://www.usatoday.com/story/sports/nfl/packers/2026/12/26/zaire-franklin-statement-drew-rosenhaus-kyle-monangai-bears/93382822007/" },
-  { title: "Swift scores 2 TDs as the Bears beat the Packers 21-19 to clinch playoff spot", date: "Dec 25, 2026", source: "AP News", url: "https://apnews.com/article/packers-bears-score-151c2c0269dd9bef257fbec25343907e" },
-  { title: "Josh Allen rallies Bills past Broncos to close in on AFC's top seed", date: "Dec 26, 2026", source: "CBS Sports", url: "https://www.cbssports.com/nfl/news/josh-allen-rallies-bills-past-broncos-to-close-in-on-afcs-top-seed/" },
-  { title: "Jaxon Smith-Njigba Says He 'Cannot Be Stopped' After Seahawks Beat Rams", date: "Dec 26, 2026", source: "FOX Sports", url: "https://www.foxsports.com/stories/nfl/jaxon-smith-njigba-says-he-cannot-stopped-after-seahawks-beat-rams" },
+  { title: "Report: Kyle Monangai has an MCL sprain, Bears hope for playoff return", date: "Dec 27, 2026", source: "NBC Sports", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/report-kyle-monangai-has-an-mcl-sprain-bears-hope-for-playoff-return", image: "https://nbcsports.brightspotcdn.com/dims4/default/410263d/2147483647/strip/true/crop/4870x2739+0+0/resize/1440x810!/quality/90/?url=https%3A%2F%2Fnbc-sports-production-nbc-sports.s3.us-east-1.amazonaws.com%2Fbrightspot%2Fab%2Fbf%2F6be824c04272a2387f8dd141f991%2F2311705905.jpg" },
+  { title: "Bucky Irving says he will not play for Buccaneers again: 'Nobody in this world can change how I feel'", date: "Dec 27, 2026", source: "CBS Sports", url: "https://www.cbssports.com/nfl/news/bucky-irving-says-he-will-not-play-for-buccaneers-again/" },
+  { title: "Chiefs-49ers: 5 Things to Watch in Super Bowl rematch", date: "Dec 27, 2026", source: "Yahoo Sports", url: "https://sports.yahoo.com/nfl/articles/chiefs-49ers-5-things-watch-150000685.html" },
+  { title: "Will Howard set to start for Steelers after Mason Rudolph's hamstring injury", date: "Dec 27, 2026", source: "FOX Sports", url: "https://www.foxsports.com/stories/nfl/will-howard-set-start-steelers-after-mason-rudolph-hamstring-injury" },
+  { title: "Week 16 Saturday doubleheader: What We Learned from Bengals-Colts, Commanders-Vikings", date: "Dec 26, 2026", source: "NFL.com", url: "https://www.nfl.com/news/week-16-saturday-doubleheader-what-we-learned-from-bengals-colts-commanders-vikings" },
+  { title: "NFL playoff picture: Updated AFC, NFC standings and clinching scenarios for Week 16", date: "Dec 27, 2026", source: "Sporting News", url: "https://www.sportingnews.com/us/nfl/news/nfl-playoff-picture-updated-afc-nfc-standings-clinching-scenarios/6f0619e60ea8a7776bfce7fc" },
 ];
 
-// Recent NFL posts on X, verified from X on Dec 26, 2026 (late Saturday night CST).
+// Recent NFL posts on X, verified from X on Sunday morning, Dec 27, 2026 (CST).
 // Refresh this array in daily updates. Each url is the post's exact status link.
 // @Tonymarkettips was not found on X; the closest live NFL account is @Tonysmarkettips (Tony Farmer).
+// @Tonysmarkettips had no new original NFL posts Sunday morning; his latest relevant NFL post (Saturday night) is kept.
 const recentXPosts = [
-  { author: "Breiden Fehoko", handle: "BreidenFehoko", date: "Dec 26, 2026", text: "Yeah I’m officially on the #FireKOC train. He needs to go spend a year under John Harbaugh.", url: "https://x.com/BreidenFehoko/status/2137026148613697585" },
+  { author: "Breiden Fehoko", handle: "BreidenFehoko", date: "Dec 27, 2026", text: "Yeah I’m sorry man but this dude is a drama queen bro. Had the whole world thinking he was going through a mental health crisis. When he just pulled an Antonio Brown. Performative.", url: "https://x.com/BreidenFehoko/status/2137198545513967744" },
   { author: "Tony Farmer", handle: "Tonysmarkettips", date: "Dec 26, 2026", text: "While others were optimistic Jalen Hurts would return this year, I predicted his season was over. My next prediction is that we will learn the Eagles knew or should have known about a Jalen Hurts blood clot in his calf BEFORE the initial trip to London.", url: "https://x.com/Tonysmarkettips/status/2137053827606208514" },
-  { author: "Adam Schefter", handle: "AdamSchefter", date: "Dec 26, 2026", text: "Minnesota no longer can win the NFC North. Washington stays alive in the NFC East.", url: "https://x.com/AdamSchefter/status/2137036981745885314" },
-  { author: "NFL", handle: "NFL", date: "Dec 26, 2026", text: "FINAL: @Commanders keep their playoff hopes alive!", url: "https://x.com/NFL/status/2137037149459677360" },
-  { author: "Adam Schefter", handle: "AdamSchefter", date: "Dec 26, 2026", text: "And the Rams — who would have been eliminated with a Vikings win over the Commanders — remain in contention for at least another week.", url: "https://x.com/AdamSchefter/status/2137037987645153558" },
-  { author: "NFL", handle: "NFL", date: "Dec 26, 2026", text: "FINAL: @Bengals improve to 10-5!", url: "https://x.com/NFL/status/2136984951119856012" },
+  { author: "Ian Rapoport", handle: "RapSheet", date: "Dec 27, 2026", text: "Sources: #Bears RB Kyle Monangai’s ACL is intact and there is no meniscus damage. The MRI and additional opinions revealed an MCL sprain. Best-case scenario for Chicago. The injury was a result of #Packers LB Zaire Franklin grabbing his ankle after the play.", url: "https://x.com/RapSheet/status/2137192583315206317" },
+  { author: "Adam Schefter", handle: "AdamSchefter", date: "Dec 27, 2026", text: "Steelers QB Will Howard will make not only his first NFL start today, but he also will play his first NFL regular-season snap. The Steelers are hoping that Howard will be hoping to upgrade an offense that, since Week 12, has only three offensive touchdowns, the fewest in the NFL", url: "https://x.com/AdamSchefter/status/2137189930266661364" },
+  { author: "Adam Schefter", handle: "AdamSchefter", date: "Dec 27, 2026", text: "The latest message from Bucky Irving came Sunday morning, when he posted to Instagram that he “will not be playing for Tampa Bay again” and that “nobody in this world can change how I feel.”", url: "https://x.com/AdamSchefter/status/2137164639897342312" },
+  { author: "Adam Schefter", handle: "AdamSchefter", date: "Dec 27, 2026", text: "With three games remaining and Baltimore eliminated from the playoffs, sources around the league do not expect the Ravens to play Lamar Jackson again this season.", url: "https://x.com/AdamSchefter/status/2137169603881206023" },
 ];
 
 // Scores: only games in progress, or games that finished within the last 24 hours.
@@ -206,15 +207,15 @@ async function fetchNews() {
   renderXPosts(recentXPosts);
 }
 
-// What's Up: recent NFL opinion, analysis, and column pieces, verified Dec 27, 2026.
+// What's Up: recent NFL opinion, analysis, and column pieces, verified Sunday morning Dec 27, 2026.
 // One reputable outlet per piece.
 const whatsUpStories = [
-  { title: "Conor Orr’s Week 16 NFL Power Rankings: Lions Peaking at the Right Time", author: "Conor Orr", source: "Sports Illustrated", date: "Dec 22, 2026", label: "Power Rankings", url: "https://www.si.com/nfl/conor-orr-week-16-nfl-power-rankings-lions-peaking" },
-  { title: "Everyone Knows the Steelers Have a Mike McCarthy Problem—Except the Steelers", author: "Lindsay Jones", source: "The Ringer", date: "Dec 22, 2026", label: "Column", url: "https://www.theringer.com/2026/12/22/nfl/pittsburgh-steelers-mike-mccarthy-problem-coaching-change" },
-  { title: "PFT's Week 16 2026 NFL power rankings", author: "Mike Florio", source: "NBC Sports", date: "Dec 22, 2026", label: "Power Rankings", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/pfts-week-16-2026-nfl-power-rankings" },
-  { title: "Prisco's NFL Week 16 Power Rankings: Lions could make noise in playoffs thanks to improved defense", author: "Pete Prisco", source: "CBS Sports", date: "Dec 22, 2026", label: "Power Rankings", url: "https://www.cbssports.com/nfl/powerrankings/" },
-  { title: "NFL Power Rankings, Week 16: Panthers, Giants enter top 10; Steelers in free fall", author: "Nick Shook", source: "NFL.com", date: "Dec 22, 2026", label: "Power Rankings", url: "https://www.nfl.com/news/nfl-power-rankings-week-16-2026-nfl-season" },
-  { title: "Green Bay Packers: Matt LaFleur postgame comments do him no favors after loss to Chicago Bears", author: "Robin M Adams", source: "Yahoo Sports", date: "Dec 26, 2026", label: "Analysis", url: "https://sports.yahoo.com/nfl/articles/green-bay-packers-matt-lafleur-135729441.html" },
+  { title: "The Steelers' effort to explain last week's overtime debacle is too little, too late", author: "Mike Florio", source: "NBC Sports", date: "Dec 27, 2026", label: "Column", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/the-steelers-effort-to-explain-last-weeks-overtime-debacle-is-too-little-too-late" },
+  { title: "Breaking down wild play design to Antonio Williams that helped Commanders beat Vikings", author: "Scott Bair", source: "Yahoo Sports", date: "Dec 27, 2026", label: "Analysis", url: "https://sports.yahoo.com/nfl/articles/breaking-down-wild-play-design-145206177.html" },
+  { title: "Bears Put Matt LaFleur's Packers Tenure Under a Microscope", author: "Andrew Hughes", source: "Sports Illustrated", date: "Dec 27, 2026", label: "Analysis", url: "https://www.si.com/nfl/bears/onsi/bears-put-matt-lafleur-s-packers-tenure-under-a-microscope" },
+  { title: "Prisco's Week 16 NFL picks: Chargers edge Dolphins, Browns over Ravens", author: "Pete Prisco", source: "CBS Sports", date: "Dec 26, 2026", label: "Picks", url: "https://www.cbssports.com/nfl/news/priscos-week-16-nfl-picks-odds-predictions/" },
+  { title: "49ers wrestling with immediate needs, injuries and NFC’s top seed not yet earned", author: "Eric Branch", source: "San Francisco Chronicle", date: "Dec 25, 2026", label: "Column", url: "https://www.sfchronicle.com/sports/49ers/article/nfc-s-top-seed-not-earned-49ers-can-t-22596864.php" },
+  { title: "The failure to notice Pat Bryant II was down could resonate to the Super Bowl", author: "Mike Florio", source: "NBC Sports", date: "Dec 26, 2026", label: "Column", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/the-failure-to-notice-pat-bryant-ii-was-down-could-resonate-to-the-super-bowl" },
 ];
 
 function renderWhatsUp(stories) {
@@ -870,28 +871,28 @@ async function fetchPreviousWeekScores() {
 
 const highlightVideos = [
   {
-    id: "2136569971408777625",
-    handle: "NFL",
-    date: "December 25, 2026",
+    id: "2137206549374517260",
+    handle: "ChicagoBears",
+    date: "December 27, 2026",
     tag: "Bears vs. Packers",
-    title: "Chicago recovers the onside kick to seal the win",
-    caption: "Chicago recovers the onside kick to seal the win!"
+    title: "D. Jack saves Christmas",
+    caption: "D. Jack saves Christmas."
   },
   {
-    id: "2136529647009423673",
-    handle: "NFL",
-    date: "December 25, 2026",
-    tag: "Bears vs. Packers",
-    title: "Caleb, Rome, touchdown Chicago",
-    caption: "Caleb, Rome, touchdown Chicago."
-  },
-  {
-    id: "2137036436293697952",
+    id: "2137030396873408645",
     handle: "NFL",
     date: "December 26, 2026",
     tag: "Commanders vs. Vikings",
-    title: "Commanders pick it off",
-    caption: "Commanders pick it off."
+    title: "Antonio Williams scores from 12 yards behind the line",
+    caption: "Antonio Williams lined up 12 yards behind the line of scrimmage... and scored. Commanders lead."
+  },
+  {
+    id: "2137038543654629863",
+    handle: "NFL",
+    date: "December 26, 2026",
+    tag: "Commanders vs. Vikings",
+    title: "K'Lavon Chaisson's game-ending INT",
+    caption: "K'Lavon Chaisson's game-ending INT."
   },
   {
     id: "2136965100938617127",
@@ -905,20 +906,28 @@ const highlightVideos = [
 
 const pressVideos = [
   {
-    id: "2136584259884273782",
-    handle: "NFL",
-    date: "December 25, 2026",
-    tag: "Bears vs. Packers",
-    title: "Ben Johnson means the world to Caleb Williams",
-    caption: "Caleb Williams on what Ben Johnson means to him after the Christmas Day win."
+    id: "2137199852945567948",
+    handle: "RapSheet",
+    date: "December 27, 2026",
+    tag: "NFL GameDay Morning",
+    title: "Burrow's ribs and Bucky Irving's last down in Tampa",
+    caption: "From NFL GameDay Morning: Joe Burrow needs to play through his ribs injury, plus Bucky Irving has played his last down in Tampa."
   },
   {
-    id: "2136586903688282130",
-    handle: "ChicagoBears",
-    date: "December 25, 2026",
+    id: "2137205255431491753",
+    handle: "NFLonCBS",
+    date: "December 27, 2026",
     tag: "Bears vs. Packers",
-    title: "Gonna enjoy this one",
-    caption: "Ben Johnson and the Bears celebrate in the locker room after beating the Packers."
+    title: "Russell Wilson on the Zaire Franklin play",
+    caption: "Russell Wilson on the play involving Zaire Franklin and Kyle Monangai: \"The reality of that play is unacceptable.\""
+  },
+  {
+    id: "2137042555221020876",
+    handle: "nflnetwork",
+    date: "December 26, 2026",
+    tag: "Commanders vs. Vikings",
+    title: "Jayden Daniels on the Commanders defense",
+    caption: "Jayden Daniels on the Commanders defense after beating the Vikings."
   },
   {
     id: "2137045024919433687",
@@ -927,14 +936,6 @@ const pressVideos = [
     tag: "Commanders vs. Vikings",
     title: "Kevin O'Connell on the Vikings' Week 16 loss",
     caption: "Kevin O'Connell on the Vikings' Week 16 loss to the Commanders."
-  },
-  {
-    id: "2137054024801136784",
-    handle: "Commanders",
-    date: "December 26, 2026",
-    tag: "Commanders vs. Vikings",
-    title: "Commanders victory speech and game balls",
-    caption: "The Commanders hand out game balls after the road win over Minnesota."
   }
 ];
 
