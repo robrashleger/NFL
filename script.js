@@ -660,96 +660,149 @@ async function fetchPreviousWeekScores() {
 }
 
 
-const featuredVideos = [
+const highlightVideos = [
   {
-    id: "IkMmUm7PWJA",
-    title: "Bears hold on to beat Packers in Christmas win, Clinch back-to-back playoff berths",
-    channel: "CBS Sports",
+    id: "2136569971408777625",
+    handle: "NFL",
     date: "December 25, 2026",
-    tag: "Highlights"
+    tag: "Bears vs. Packers",
+    title: "Chicago recovers the onside kick to seal the win",
+    caption: "Chicago recovers the onside kick to seal the win!"
   },
   {
-    id: "rNNwQVJf80Q",
-    title: "RECAPPING Christmas Day Games + Fowler Files examines NFL injuries, coaching carousel | SportsCenter",
-    channel: "NFL on ESPN",
-    date: "December 26, 2026",
-    tag: "Analysis"
-  },
-  {
-    id: "bXXaffUj38Y",
-    title: "Sean McVay reacts to Rams' tough Christmas Day loss to Seahawks",
-    channel: "NFL on FOX",
+    id: "2136529647009423673",
+    handle: "NFL",
     date: "December 25, 2026",
-    tag: "Analysis"
+    tag: "Bears vs. Packers",
+    title: "Caleb, Rome, touchdown Chicago",
+    caption: "Caleb, Rome, touchdown Chicago."
   },
   {
-    id: "2DA9HIHW7Ds",
-    title: "Is Matt LaFleur on the hot seat after Packers' loss to Bears? | Pro Football Talk",
-    channel: "NFL on NBC",
+    id: "2137036436293697952",
+    handle: "NFL",
     date: "December 26, 2026",
-    tag: "Analysis"
+    tag: "Commanders vs. Vikings",
+    title: "Commanders pick it off",
+    caption: "Commanders pick it off."
   },
   {
-    id: "TCoxXzjNYGg",
-    title: "The Pat McAfee Show's Picks For NFL's Christmas Week 16 Weekend",
-    channel: "The Pat McAfee Show",
-    date: "December 23, 2026",
-    tag: "Analysis"
-  },
-  {
-    id: "JUqYqpalOdc",
-    title: "Bills-Broncos Battle for Bye, Bears-Packers Punch for Playoffs, Dolphins-Chargers Fight for First",
-    channel: "The Athletic Football Show",
-    date: "December 24, 2026",
-    tag: "Analysis"
+    id: "2136965100938617127",
+    handle: "NFL",
+    date: "December 26, 2026",
+    tag: "Bengals vs. Colts",
+    title: "Burrow to Chase. Like clockwork.",
+    caption: "Burrow to Chase. Like clockwork."
   }
 ];
 
-function renderVideos() {
-  const container = document.getElementById("videos-container");
-  if (!container) return;
-  container.innerHTML = featuredVideos.map((video) => {
-    const title = escapeHtml(video.title);
-    const channel = escapeHtml(video.channel);
-    const date = escapeHtml(video.date);
-    const tag = escapeHtml(video.tag);
-    const id = escapeHtml(video.id);
-    return [
-      '<article class="video-card">',
-      '  <div class="video-media">',
-      '    <button type="button" class="video-facade" data-video-id="' + id + '" aria-label="Play video: ' + title + '">',
-      '      <img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="' + title + '" width="480" height="360" loading="lazy" decoding="async" />',
-      '      <span class="video-play" aria-hidden="true"></span>',
-      '    </button>',
-      '  </div>',
-      '  <div class="video-body">',
-      '    <span class="video-tag">' + tag + '</span>',
-      '    <h3 class="video-title">' + title + '</h3>',
-      '    <p class="video-meta">' + channel + ' • ' + date + '</p>',
-      '    <a class="video-watch" href="https://www.youtube.com/watch?v=' + id + '" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>',
-      '  </div>',
-      '</article>'
-    ].join("");
-  }).join("");
+const pressVideos = [
+  {
+    id: "2136584259884273782",
+    handle: "NFL",
+    date: "December 25, 2026",
+    tag: "Bears vs. Packers",
+    title: "Ben Johnson means the world to Caleb Williams",
+    caption: "Caleb Williams on what Ben Johnson means to him after the Christmas Day win."
+  },
+  {
+    id: "2136586903688282130",
+    handle: "ChicagoBears",
+    date: "December 25, 2026",
+    tag: "Bears vs. Packers",
+    title: "Gonna enjoy this one",
+    caption: "Ben Johnson and the Bears celebrate in the locker room after beating the Packers."
+  },
+  {
+    id: "2137045024919433687",
+    handle: "Vikings",
+    date: "December 26, 2026",
+    tag: "Commanders vs. Vikings",
+    title: "Kevin O'Connell on the Vikings' Week 16 loss",
+    caption: "Kevin O'Connell on the Vikings' Week 16 loss to the Commanders."
+  },
+  {
+    id: "2137054024801136784",
+    handle: "Commanders",
+    date: "December 26, 2026",
+    tag: "Commanders vs. Vikings",
+    title: "Commanders victory speech and game balls",
+    caption: "The Commanders hand out game balls after the road win over Minnesota."
+  }
+];
 
-  container.addEventListener("click", (event) => {
-    const button = event.target.closest(".video-facade");
-    if (!button || !container.contains(button)) return;
-    const id = button.dataset.videoId;
-    if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) return;
-    const label = button.getAttribute("aria-label") || "";
-    const title = label.replace(/^Play video:\s*/, "") || "NFL video";
-    const iframe = document.createElement("iframe");
-    iframe.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
-    iframe.title = title;
-    iframe.loading = "lazy";
-    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-    iframe.referrerPolicy = "strict-origin-when-cross-origin";
-    iframe.allowFullscreen = true;
-    iframe.setAttribute("allowfullscreen", "");
-    button.replaceWith(iframe);
-    iframe.focus();
-  });
+function videoCardHtml(video) {
+  const title = escapeHtml(video.title);
+  const caption = escapeHtml(video.caption);
+  const handle = escapeHtml(video.handle);
+  const date = escapeHtml(video.date);
+  const tag = escapeHtml(video.tag);
+  const id = escapeHtml(video.id);
+  const href = "https://x.com/" + handle + "/status/" + id;
+  return [
+    '<article class="video-card x-video-card">',
+    '  <div class="video-body">',
+    '    <span class="video-tag">' + tag + '</span>',
+    '    <h4 class="video-title">' + title + '</h4>',
+    '    <p class="video-caption">' + caption + '</p>',
+    '    <p class="video-meta">@' + handle + ' • ' + date + '</p>',
+    '  </div>',
+    '  <div class="x-embed">',
+    '    <blockquote class="twitter-video" data-dnt="true">',
+    '      <p lang="en" dir="ltr">' + caption + '</p>',
+    '      <a href="' + href + '">Watch on X</a>',
+    '    </blockquote>',
+    '  </div>',
+    '  <a class="video-watch" href="' + href + '" target="_blank" rel="noopener noreferrer">Watch on X ↗</a>',
+    '</article>'
+  ].join("");
+}
+
+function renderVideos() {
+  const highlightsEl = document.getElementById("highlights-container");
+  const pressEl = document.getElementById("press-container");
+  if (!highlightsEl && !pressEl) return;
+  if (highlightsEl) highlightsEl.innerHTML = highlightVideos.map(videoCardHtml).join("");
+  if (pressEl) pressEl.innerHTML = pressVideos.map(videoCardHtml).join("");
+  observeVideosSection();
+}
+
+let xWidgetsRequested = false;
+
+function loadXWidgets() {
+  if (xWidgetsRequested) return;
+  xWidgetsRequested = true;
+  const section = document.getElementById("videos");
+  const existing = document.querySelector('script[src="https://platform.twitter.com/widgets.js"]');
+  if (existing) {
+    if (window.twttr && window.twttr.widgets) window.twttr.widgets.load(section);
+    return;
+  }
+  const script = document.createElement("script");
+  script.src = "https://platform.twitter.com/widgets.js";
+  script.async = true;
+  script.charset = "utf-8";
+  script.onload = () => {
+    if (window.twttr && window.twttr.widgets) {
+      window.twttr.widgets.load(section);
+    }
+  };
+  document.body.appendChild(script);
+}
+
+function observeVideosSection() {
+  const section = document.getElementById("videos");
+  if (!section) return;
+  if (!("IntersectionObserver" in window)) {
+    loadXWidgets();
+    return;
+  }
+  const observer = new IntersectionObserver((entries) => {
+    if (entries.some((entry) => entry.isIntersecting)) {
+      observer.disconnect();
+      loadXWidgets();
+    }
+  }, { rootMargin: "300px 0px" });
+  observer.observe(section);
 }
 
 // Init
@@ -760,4 +813,4 @@ if (document.getElementById("betting-container")) fetchBettingLines();
 if (document.getElementById("standings-container")) renderStandings();
 if (document.getElementById("stats-container")) renderStats();
 if (document.getElementById("whats-up-container")) renderWhatsUp(whatsUpStories);
-if (document.getElementById("videos-container")) renderVideos();
+if (document.getElementById("highlights-container") || document.getElementById("press-container")) renderVideos();
