@@ -225,10 +225,50 @@ async function fetchNews() {
   renderXPosts(recentXPosts);
 }
 
-// Betting Lines: only the next 4 upcoming (scheduled) games, soonest kickoff first.
-// Completed games and games already in progress are excluded. The current ESPN
-// scoreboard is used first; if it has fewer than 4 upcoming games with a line,
-// the next regular-season weeks (then the postseason) are checked as well.
+// What's Up: recent NFL opinion, analysis, and column pieces, verified Dec 27, 2026.
+// One reputable outlet per piece.
+const whatsUpStories = [
+  { title: "Conor Orr’s Week 16 NFL Power Rankings: Lions Peaking at the Right Time", author: "Conor Orr", source: "Sports Illustrated", date: "Dec 22, 2026", label: "Power Rankings", url: "https://www.si.com/nfl/conor-orr-week-16-nfl-power-rankings-lions-peaking" },
+  { title: "Everyone Knows the Steelers Have a Mike McCarthy Problem—Except the Steelers", author: "Lindsay Jones", source: "The Ringer", date: "Dec 22, 2026", label: "Column", url: "https://www.theringer.com/2026/12/22/nfl/pittsburgh-steelers-mike-mccarthy-problem-coaching-change" },
+  { title: "PFT's Week 16 2026 NFL power rankings", author: "Mike Florio", source: "NBC Sports", date: "Dec 22, 2026", label: "Power Rankings", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/pfts-week-16-2026-nfl-power-rankings" },
+  { title: "Prisco's NFL Week 16 Power Rankings: Lions could make noise in playoffs thanks to improved defense", author: "Pete Prisco", source: "CBS Sports", date: "Dec 22, 2026", label: "Power Rankings", url: "https://www.cbssports.com/nfl/powerrankings/" },
+  { title: "NFL Power Rankings, Week 16: Panthers, Giants enter top 10; Steelers in free fall", author: "Nick Shook", source: "NFL.com", date: "Dec 22, 2026", label: "Power Rankings", url: "https://www.nfl.com/news/nfl-power-rankings-week-16-2026-nfl-season" },
+  { title: "Green Bay Packers: Matt LaFleur postgame comments do him no favors after loss to Chicago Bears", author: "Robin M Adams", source: "Yahoo Sports", date: "Dec 26, 2026", label: "Analysis", url: "https://sports.yahoo.com/nfl/articles/green-bay-packers-matt-lafleur-135729441.html" },
+];
+
+function renderWhatsUp(stories) {
+  const container = document.getElementById("whats-up-container");
+  if (!container) return;
+  if (!stories.length) {
+    container.innerHTML = '<p class="meta">No opinion pieces right now.</p>';
+    return;
+  }
+  container.innerHTML = stories.map((s) => {
+    const meta = [s.author, s.source, s.date].filter(Boolean).map(escapeHtml).join(" • ");
+    const title = escapeHtml(s.title);
+    const linked = s.url && s.url !== "#";
+    const heading = linked
+      ? `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${title}</a>`
+      : title;
+    return `
+    <article class="whats-up-card">
+      <div class="whats-up-label">${escapeHtml(s.label || "Opinion")}</div>
+      <h3>${heading}</h3>
+      <div class="meta">${meta}</div>
+    </article>`;
+  }).join("");
+}
+
+// Betting Lines: upcoming (scheduled) games with a line, soonest kickoff first.
+// Completed games and games already in progress are excluded.
+// The limit comes from #betting-container data-limit: "4" on index.html (preview),
+// "all" on betting.html (every upcoming game of the upcoming week).
+// index.html: the current ESPN scoreboard is used first; if it has fewer than 4
+// upcoming games with a line, the next regular-season weeks (then the postseason)
+// are checked as well.
+// betting.html: every upcoming game on the current scoreboard is shown. If the
+// current scoreboard has no upcoming games left, later weeks are checked one at a
+// time and the first week that has upcoming games is shown in full.
 const BETTING_LIMIT = 4;
 // Swap this placeholder for the real affiliate link when it is ready.
 const BETTING_AFFILIATE_URL = "https://example.com/affiliate";
@@ -302,16 +342,45 @@ function laterScoreboardUrls(data) {
   return urls;
 }
 
+// Returns a positive number, or Infinity when the container asks for every game.
+function bettingLimitFor(container) {
+  const raw = String(container?.dataset?.limit ?? "").trim().toLowerCase();
+  if (raw === "all") return Infinity;
+  const n = Number(raw);
+  return Number.isFinite(n) && n > 0 ? n : BETTING_LIMIT;
+}
+
 async function fetchBettingLines() {
+  const container = document.getElementById("betting-container");
+  if (!container) return;
+  const limit = bettingLimitFor(container);
+  const showAll = !Number.isFinite(limit);
   try {
     const now = Date.now();
     const current = await fetchScoreboardJson(NFL_SCOREBOARD);
     const events = [...(current.events || [])];
     let upcoming = upcomingBettingEvents(events, now);
 
-    if (upcoming.length < BETTING_LIMIT) {
+    if (showAll) {
+      // Keep the current week when it still has upcoming games; otherwise roll
+      // forward to the next week that does, without mixing weeks together.
+      if (upcoming.length === 0) {
+        for (const url of laterScoreboardUrls(current)) {
+          try {
+            const data = await fetchScoreboardJson(url);
+            const weekUpcoming = upcomingBettingEvents(data.events || [], now);
+            if (weekUpcoming.length) {
+              upcoming = weekUpcoming;
+              break;
+            }
+          } catch (err) {
+            console.warn("Later scoreboard unavailable:", err);
+          }
+        }
+      }
+    } else if (upcoming.length < limit) {
       for (const url of laterScoreboardUrls(current)) {
-        if (upcoming.length >= BETTING_LIMIT) break;
+        if (upcoming.length >= limit) break;
         try {
           const data = await fetchScoreboardJson(url);
           events.push(...(data.events || []));
@@ -322,7 +391,8 @@ async function fetchBettingLines() {
       }
     }
 
-    const lines = upcoming.slice(0, BETTING_LIMIT).map((event) => {
+    const chosen = showAll ? upcoming : upcoming.slice(0, limit);
+    const lines = chosen.map((event) => {
       const comp = event.competitions[0];
       const odds = bettingOdds(event);
       const away = comp.competitors.find((c) => c.homeAway === "away");
@@ -410,12 +480,15 @@ function renderXPosts(posts) {
 
 function renderBetting(lines) {
   const container = document.getElementById("betting-container");
+  if (!container) return;
   if (!lines.length) {
     container.innerHTML = '<p class="meta">No upcoming betting lines available right now.</p>';
     return;
   }
   const affiliate = escapeHtml(BETTING_AFFILIATE_URL);
-  container.innerHTML = lines.slice(0, 4).map(g => {
+  const limit = bettingLimitFor(container);
+  const shown = Number.isFinite(limit) ? lines.slice(0, limit) : lines;
+  container.innerHTML = shown.map(g => {
     const total = String(g.total || "—").replace(/^O\/U\s+/i, "");
     return `
     <article class="card betting-card">
@@ -468,6 +541,8 @@ function renderStats() {
   `).join("");
 }
 
+// Home-page-only pieces are skipped on betting.html, which has no scores,
+// news, standings, or stats containers.
 document.querySelectorAll(".tab").forEach(tab => {
   tab.addEventListener("click", () => {
     document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
@@ -476,8 +551,9 @@ document.querySelectorAll(".tab").forEach(tab => {
   });
 });
 // Init
-fetchScores();
-fetchNews();
-fetchBettingLines();
-renderStandings();
-renderStats();
+if (document.getElementById("scores-container")) fetchScores();
+if (document.getElementById("news-container") || document.getElementById("hero")) fetchNews();
+if (document.getElementById("betting-container")) fetchBettingLines();
+if (document.getElementById("standings-container")) renderStandings();
+if (document.getElementById("stats-container")) renderStats();
+if (document.getElementById("whats-up-container")) renderWhatsUp(whatsUpStories);
