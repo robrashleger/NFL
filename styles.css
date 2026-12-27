@@ -1,11 +1,14 @@
 :root {
-  --bg: #0a0a0a;
-  --card: #141414;
-  --text: #ffffff;
-  --muted: #a0a0a0;
-  --accent: #e10600;          /* Barstool-style red */
-  --accent-hover: #ff1a1a;
-  --border: #2a2a2a;
+  --bg: #f3f6fb;
+  --card: #ffffff;
+  --text: #0b1f3a;
+  --muted: #3e5270;
+  --accent: #c8102e;
+  --accent-hover: #a50d26;
+  --border: #d3dcea;
+  --navy: #0b1f3a;
+  --navy-deep: #071628;
+  --navy-mid: #14325c;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -25,7 +28,7 @@ body {
 
 /* Header */
 header {
-  background: #000;
+  background: var(--navy);
   border-bottom: 3px solid var(--accent);
   position: sticky;
   top: 0;
@@ -41,6 +44,9 @@ header .container {
 .logo img {
   height: 50px;
   width: auto;
+  /* The logo file has an opaque near-black backdrop; screen blending
+     drops that black into the navy header while keeping the white mark. */
+  mix-blend-mode: screen;
 }
 
 header h1 {
@@ -62,15 +68,21 @@ nav a {
   letter-spacing: 0.5px;
 }
 
-nav a:hover { color: var(--accent); }
+nav a:hover,
+nav a:focus-visible { color: #ffb3be; }
+
+nav a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
 
 /* Hero */
 .hero {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background-color: #8b0000;
-  background-image: linear-gradient(90deg, #e10600 0%, #8b0000 100%);
+  background-color: var(--navy);
+  background-image: linear-gradient(120deg, #071628 0%, #0b1f3a 55%, #14325c 100%);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -85,7 +97,7 @@ nav a:hover { color: var(--accent); }
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0.42) 42%, rgba(0, 0, 0, 0.82) 100%);
+  background: linear-gradient(180deg, rgba(7, 22, 40, 0.28) 0%, rgba(7, 22, 40, 0.55) 42%, rgba(7, 22, 40, 0.88) 100%);
   opacity: 0;
   transition: opacity 0.2s ease;
 }
@@ -124,6 +136,7 @@ nav a:hover { color: var(--accent); }
 }
 
 .hero h2 {
+  color: #fff;
   font-size: clamp(1.7rem, 4.2vw, 3.1rem);
   font-weight: 900;
   text-transform: uppercase;
@@ -149,6 +162,7 @@ h2 {
   text-transform: uppercase;
   letter-spacing: -0.5px;
   margin-bottom: 1.25rem;
+  color: var(--navy);
   border-bottom: 3px solid var(--accent);
   display: inline-block;
   padding-bottom: 0.25rem;
@@ -164,14 +178,18 @@ h2 {
 .card {
   background: var(--card);
   border: 1px solid var(--border);
+  border-top: 3px solid var(--navy);
   border-radius: 8px;
   padding: 1.25rem;
-  transition: transform 0.15s, border-color 0.15s;
+  color: var(--text);
+  box-shadow: 0 1px 2px rgba(11, 31, 58, 0.06);
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
 }
 
 .card:hover {
   transform: translateY(-4px);
   border-color: var(--accent);
+  box-shadow: 0 8px 18px rgba(11, 31, 58, 0.10);
 }
 
 .card h3 {
@@ -193,9 +211,9 @@ h2 {
 .standings-tabs { margin-bottom: 1rem; }
 
 .tab {
-  background: #1a1a1a;
-  border: 1px solid var(--border);
-  color: white;
+  background: #fff;
+  border: 1px solid var(--navy);
+  color: var(--navy);
   padding: 0.55rem 1.4rem;
   margin-right: 0.5rem;
   border-radius: 4px;
@@ -207,6 +225,12 @@ h2 {
 .tab.active {
   background: var(--accent);
   border-color: var(--accent);
+  color: #fff;
+}
+
+.tab:hover:not(.active) {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 /* Standings table */
@@ -226,21 +250,24 @@ h2 {
 }
 
 .standings-table th {
-  background: #000;
+  background: var(--navy);
   font-weight: 700;
   text-transform: uppercase;
   font-size: 0.8rem;
   letter-spacing: 0.5px;
-  color: var(--muted);
+  color: #fff;
 }
 
-.standings-table tr:hover td { background: #1a1a1a; }
+.standings-table td { color: var(--text); }
+
+.standings-table tr:hover td { background: #e7eef8; }
 
 footer {
-  border-top: 1px solid var(--border);
+  background: var(--navy);
+  border-top: 3px solid var(--accent);
   padding: 2rem 0;
   text-align: center;
-  color: var(--muted);
+  color: #f4f7fb;
   margin-top: 4rem;
   font-size: 0.85rem;
 }
@@ -261,8 +288,9 @@ footer {
 
 .featured-grid .card:first-child {
   grid-row: span 3;
-  background: linear-gradient(180deg, #1a1a1a 0%, #0f0f0f 100%);
-  border: 1px solid #333;
+  background: linear-gradient(180deg, #ffffff 0%, #eef3fa 100%);
+  border: 1px solid #c5d2e4;
+  border-top: 4px solid var(--accent);
   padding: 1.75rem;
 }
 
@@ -295,8 +323,9 @@ footer {
 
 .featured-grid .card:first-child {
   grid-row: span 3;
-  background: linear-gradient(180deg, #1a1a1a 0%, #0f0f0f 100%);
-  border: 1px solid #333;
+  background: linear-gradient(180deg, #ffffff 0%, #eef3fa 100%);
+  border: 1px solid #c5d2e4;
+  border-top: 4px solid var(--accent);
   padding: 1.75rem;
 }
 
