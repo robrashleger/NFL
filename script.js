@@ -414,6 +414,7 @@ async function fetchBettingLines() {
 }
 function renderScores(scores) {
   const container = document.getElementById("scores-container");
+  if (!container) return;
   if (!scores.length) {
     container.innerHTML = '<p class="meta">No live games or final scores from the past 24 hours.</p>';
     return;
@@ -550,8 +551,108 @@ document.querySelectorAll(".tab").forEach(tab => {
     renderStandings(tab.dataset.conference);
   });
 });
+
+// Previous NFL week scores page (scores.html).
+// Uses the current scoreboard's season type and week, then requests week - 1.
+// Week 1 of the regular season falls back to the last preseason week.
+// Week 1 of the postseason falls back to regular-season week 18.
+function previousWeekTarget(seasonType, week) {
+  if (!Number.isFinite(seasonType) || !Number.isFinite(week)) return null;
+  if (week > 1) return { seasontype: seasonType, week: week - 1 };
+  if (seasonType === 2) return { seasontype: 1, week: 4 };
+  if (seasonType === 3) return { seasontype: 2, week: 18 };
+  return null;
+}
+
+function scoreboardWeekLabel(data, fallbackWeek) {
+  const week = data?.week?.number ?? fallbackWeek;
+  const type = data?.season?.type;
+  const seasonName = type === 1 ? "Preseason" : type === 3 ? "Postseason" : "Week";
+  if (!Number.isFinite(week)) return "Previous NFL week";
+  if (type === 1 || type === 3) return seasonName + " Week " + week;
+  return "Week " + week;
+}
+
+function formatScoreDate(iso) {
+  const ms = Date.parse(iso);
+  if (!Number.isFinite(ms)) return "";
+  return new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York",
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+  }).format(new Date(ms));
+}
+
+function renderPreviousWeekScores(games) {
+  const container = document.getElementById("previous-scores-container");
+  if (!container) return;
+  if (!games.length) {
+    container.innerHTML = '<p class="meta">No scores from the previous NFL week are available right now.</p>';
+    return;
+  }
+  container.innerHTML = games.map((g) => `
+    <article class="card">
+      <div class="meta">${escapeHtml(g.status)}${g.date ? " • " + escapeHtml(g.date) : ""}</div>
+      <div class="score-lines">
+        <div class="score-line">
+          <span>${escapeHtml(g.away)}<span class="score-abbr">${escapeHtml(g.awayAbbr)}</span></span>
+          <span class="score-points">${escapeHtml(g.awayScore)}</span>
+        </div>
+        <div class="score-line">
+          <span>${escapeHtml(g.home)}<span class="score-abbr">${escapeHtml(g.homeAbbr)}</span></span>
+          <span class="score-points">${escapeHtml(g.homeScore)}</span>
+        </div>
+      </div>
+    </article>`).join("");
+}
+
+async function fetchPreviousWeekScores() {
+  const container = document.getElementById("previous-scores-container");
+  if (!container) return;
+  const label = document.getElementById("previous-week-label");
+  try {
+    const current = await fetchScoreboardJson(NFL_SCOREBOARD);
+    const seasonType = Number(current?.season?.type);
+    const week = Number(current?.week?.number);
+    const target = previousWeekTarget(seasonType, week);
+    if (!target) {
+      if (label) label.textContent = "No previous NFL week is available yet.";
+      renderPreviousWeekScores([]);
+      return;
+    }
+    const url = NFL_SCOREBOARD + "?seasontype=" + target.seasontype + "&week=" + target.week;
+    const data = await fetchScoreboardJson(url);
+    if (label) label.textContent = scoreboardWeekLabel(data, target.week) + " final scores.";
+    const games = [...(data.events || [])]
+      .sort((a, b) => Date.parse(a.date) - Date.parse(b.date))
+      .map((event) => {
+        const comp = event.competitions?.[0] || {};
+        const away = (comp.competitors || []).find((c) => c.homeAway === "away") || {};
+        const home = (comp.competitors || []).find((c) => c.homeAway === "home") || {};
+        const state = (event.status?.type || comp.status?.type || {}).state;
+        const detail = event.status?.type?.shortDetail || event.status?.type?.description || "Scheduled";
+        return {
+          away: away.team?.displayName || "Away",
+          home: home.team?.displayName || "Home",
+          awayAbbr: away.team?.abbreviation || "",
+          homeAbbr: home.team?.abbreviation || "",
+          awayScore: state === "pre" ? "—" : (away.score ?? "—"),
+          homeScore: state === "pre" ? "—" : (home.score ?? "—"),
+          status: detail,
+          date: formatScoreDate(event.date || comp.date),
+        };
+      });
+    renderPreviousWeekScores(games);
+  } catch (err) {
+    console.warn("Previous week scores unavailable:", err);
+    renderPreviousWeekScores([]);
+  }
+}
+
 // Init
 if (document.getElementById("scores-container")) fetchScores();
+if (document.getElementById("previous-scores-container")) fetchPreviousWeekScores();
 if (document.getElementById("news-container") || document.getElementById("hero")) fetchNews();
 if (document.getElementById("betting-container")) fetchBettingLines();
 if (document.getElementById("standings-container")) renderStandings();

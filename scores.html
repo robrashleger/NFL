@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Previous Week NFL Scores | PFH</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="scores-page">
+<header>
+  <div class="container">
+    <a href="index.html" class="logo">
+      <img src="PFHLogo.png" alt="PFH - Pro Football Hub" height="50">
+    </a>
+    <nav>
+      <a href="scores.html" aria-current="page">Scores</a>
+      <a href="betting.html">Betting</a>
+      <a href="index.html#news">News</a>
+      <a href="index.html#standings">Standings</a>
+      <a href="index.html#stats">Stats</a>
+    </nav>
+  </div>
+</header>
+
+  <main class="container">
+    <section id="previous-scores" class="betting-full">
+      <a class="back-home" href="index.html">&larr; Back to Pro Football Hub</a>
+      <h2>Previous Week NFL Scores</h2>
+      <p class="scores-week-label" id="previous-week-label">Final scores from the previous NFL week.</p>
+      <div class="card-grid" id="previous-scores-container">
+        <!-- Filled by JS with the previous NFL week's games -->
+      </div>
+      <p class="betting-back-bottom"><a class="back-home" href="index.html">&larr; Back to Pro Football Hub</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>PFH • Pro Football Hub</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
