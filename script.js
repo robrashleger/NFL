@@ -230,6 +230,8 @@ async function fetchNews() {
 // scoreboard is used first; if it has fewer than 4 upcoming games with a line,
 // the next regular-season weeks (then the postseason) are checked as well.
 const BETTING_LIMIT = 4;
+// Swap this placeholder for the real affiliate link when it is ready.
+const BETTING_AFFILIATE_URL = "https://example.com/affiliate";
 const NFL_SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard";
 
 function bettingEventState(event) {
@@ -412,15 +414,30 @@ function renderBetting(lines) {
     container.innerHTML = '<p class="meta">No upcoming betting lines available right now.</p>';
     return;
   }
-  container.innerHTML = lines.slice(0, 4).map(g => `
-    <div class="card">
-      <div class="meta">${g.status}</div>
-      <h3>${g.matchup}</h3>
-      <p><strong>Spread:</strong> ${g.spread}</p>
-      <p><strong>Total:</strong> ${g.total}</p>
-      <p><strong>Moneyline:</strong> ${g.moneyline}</p>
-    </div>
-  `).join("");
+  const affiliate = escapeHtml(BETTING_AFFILIATE_URL);
+  container.innerHTML = lines.slice(0, 4).map(g => {
+    const total = String(g.total || "—").replace(/^O\/U\s+/i, "");
+    return `
+    <article class="card betting-card">
+      <div class="meta betting-kickoff">${escapeHtml(g.status)}</div>
+      <h3 class="betting-matchup">${escapeHtml(g.matchup)}</h3>
+      <dl class="betting-odds">
+        <div class="betting-odds-row">
+          <dt>Spread</dt>
+          <dd>${escapeHtml(g.spread)}</dd>
+        </div>
+        <div class="betting-odds-row">
+          <dt>Over/Under</dt>
+          <dd>${escapeHtml(total)}</dd>
+        </div>
+        <div class="betting-odds-row">
+          <dt>Moneyline</dt>
+          <dd>${escapeHtml(g.moneyline)}</dd>
+        </div>
+      </dl>
+      <a class="betting-cta" href="${affiliate}" target="_blank" rel="noopener noreferrer sponsored">Get the Odds</a>
+    </article>`;
+  }).join("");
 }
 function renderStandings(conference = "AFC") {
   const container = document.getElementById("standings-container");

@@ -425,3 +425,98 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+
+/* Betting Lines: affiliate disclosure + actionable odds cards */
+.betting-disclosure {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: -0.7rem 0 1.15rem;
+}
+
+#betting .betting-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.15rem 1.15rem 1.2rem;
+}
+
+#betting .betting-kickoff {
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.35rem;
+}
+
+#betting .betting-matchup {
+  color: var(--navy);
+  font-size: 1.12rem;
+  font-weight: 800;
+  line-height: 1.3;
+  margin-bottom: 0.85rem;
+}
+
+#betting .betting-odds {
+  margin: 0 0 1rem;
+  background: #f4f7fc;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+#betting .betting-odds-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+#betting .betting-odds-row:last-child { border-bottom: none; }
+
+#betting .betting-odds-row dt {
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  flex: 0 0 auto;
+}
+
+#betting .betting-odds-row dd {
+  margin: 0;
+  color: var(--navy);
+  font-weight: 800;
+  font-size: 0.95rem;
+  text-align: right;
+}
+
+#betting .betting-cta {
+  display: block;
+  margin-top: auto;
+  padding: 0.7rem 1rem;
+  background: #c8102e;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 6px;
+  border: 1px solid #c8102e;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#betting .betting-cta:hover,
+#betting .betting-cta:focus-visible {
+  background: #a50d26;
+  border-color: #a50d26;
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(200, 16, 46, 0.28);
+}
+
+#betting .betting-cta:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}
