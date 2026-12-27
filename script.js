@@ -114,6 +114,12 @@ async function fetchScores() {
         return {
           away: away.team.displayName,
           home: home.team.displayName,
+          awayAbbr: away.team.abbreviation || "",
+          homeAbbr: home.team.abbreviation || "",
+          awayShort: away.team.shortDisplayName || away.team.name || away.team.displayName,
+          homeShort: home.team.shortDisplayName || home.team.name || home.team.displayName,
+          awayWinner: !live && away.winner === true,
+          homeWinner: !live && home.winner === true,
           awayScore: away.score,
           homeScore: home.score,
           status: event.status.type.shortDetail || event.status.type.description,
@@ -407,11 +413,19 @@ function renderScores(scores) {
     return;
   }
   container.innerHTML = scores.map(g => `
-    <div class="card">
-      <div class="meta">${g.status}</div>
-      <h3>${g.away} @ ${g.home}</h3>
-      <p style="font-size:1.25rem; font-weight:600;">${g.awayScore} - ${g.homeScore}</p>
-    </div>
+    <article class="card score-card${g.live ? " score-live" : ""}">
+      <div class="meta score-status">${escapeHtml(g.status)}</div>
+      <div class="score-lines">
+        <div class="score-line${g.awayWinner ? " score-winner" : ""}">
+          <span class="score-team" title="${escapeHtml(g.away)}"><span class="score-abbr">${escapeHtml(g.awayAbbr)}</span><span class="score-name">${escapeHtml(g.awayShort)}</span></span>
+          <span class="score-points">${escapeHtml(g.awayScore)}</span>
+        </div>
+        <div class="score-line${g.homeWinner ? " score-winner" : ""}">
+          <span class="score-team" title="${escapeHtml(g.home)}"><span class="score-abbr">${escapeHtml(g.homeAbbr)}</span><span class="score-name">${escapeHtml(g.homeShort)}</span></span>
+          <span class="score-points">${escapeHtml(g.homeScore)}</span>
+        </div>
+      </div>
+    </article>
   `).join("");
 }
 
@@ -791,15 +805,15 @@ function renderPreviousWeekScores(games) {
     return;
   }
   container.innerHTML = games.map((g) => `
-    <article class="card">
-      <div class="meta">${escapeHtml(g.status)}${g.date ? " • " + escapeHtml(g.date) : ""}</div>
+    <article class="card score-card">
+      <div class="meta score-status">${escapeHtml(g.status)}${g.date ? " • " + escapeHtml(g.date) : ""}</div>
       <div class="score-lines">
-        <div class="score-line">
-          <span>${escapeHtml(g.away)}<span class="score-abbr">${escapeHtml(g.awayAbbr)}</span></span>
+        <div class="score-line${g.awayWinner ? " score-winner" : ""}">
+          <span class="score-team" title="${escapeHtml(g.away)}"><span class="score-abbr">${escapeHtml(g.awayAbbr)}</span><span class="score-name">${escapeHtml(g.awayShort)}</span></span>
           <span class="score-points">${escapeHtml(g.awayScore)}</span>
         </div>
-        <div class="score-line">
-          <span>${escapeHtml(g.home)}<span class="score-abbr">${escapeHtml(g.homeAbbr)}</span></span>
+        <div class="score-line${g.homeWinner ? " score-winner" : ""}">
+          <span class="score-team" title="${escapeHtml(g.home)}"><span class="score-abbr">${escapeHtml(g.homeAbbr)}</span><span class="score-name">${escapeHtml(g.homeShort)}</span></span>
           <span class="score-points">${escapeHtml(g.homeScore)}</span>
         </div>
       </div>
@@ -836,6 +850,10 @@ async function fetchPreviousWeekScores() {
           home: home.team?.displayName || "Home",
           awayAbbr: away.team?.abbreviation || "",
           homeAbbr: home.team?.abbreviation || "",
+          awayShort: away.team?.shortDisplayName || away.team?.name || away.team?.displayName || "Away",
+          homeShort: home.team?.shortDisplayName || home.team?.name || home.team?.displayName || "Home",
+          awayWinner: state === "post" && away.winner === true,
+          homeWinner: state === "post" && home.winner === true,
           awayScore: state === "pre" ? "—" : (away.score ?? "—"),
           homeScore: state === "pre" ? "—" : (home.score ?? "—"),
           status: detail,

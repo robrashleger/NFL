@@ -1422,3 +1422,110 @@ nav a[aria-current="page"] {
     gap: 0.1rem;
   }
 }
+
+/* Compact score tiles: Recent Scores (#scores on index.html) and the
+   previous-week grid on scores.html. Scoped so betting/leader cards keep
+   the standard .card-grid sizing. */
+.score-grid {
+  grid-template-columns: repeat(auto-fill, minmax(172px, 1fr));
+  gap: 0.6rem;
+}
+
+.score-grid .score-card {
+  padding: 0.5rem 0.65rem 0.55rem;
+  border-radius: 6px;
+  border-top-width: 2px;
+  min-width: 0;
+}
+
+.score-grid .score-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(11, 31, 58, 0.10);
+}
+
+.score-grid .score-status {
+  display: inline-block;
+  max-width: 100%;
+  margin-bottom: 0.35rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 3px;
+  background: #e7eef8;
+  color: var(--navy);
+  font-size: 0.64rem;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.score-grid .score-card.score-live .score-status {
+  background: var(--accent);
+  color: #fff;
+}
+
+.score-grid .score-lines {
+  gap: 0.15rem;
+  margin-top: 0;
+}
+
+.score-grid .score-line {
+  gap: 0.4rem;
+  align-items: center;
+  font-size: 0.84rem;
+  line-height: 1.35;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.score-grid .score-team {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.score-grid .score-abbr {
+  margin-left: 0;
+  flex: 0 0 auto;
+  min-width: 2.1em;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: inherit;
+}
+
+.score-grid .score-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.78rem;
+}
+
+.score-grid .score-points {
+  flex: 0 0 auto;
+  font-size: 1rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: inherit;
+}
+
+.score-grid .score-line.score-winner {
+  color: var(--navy);
+  font-weight: 800;
+}
+
+.score-grid .score-line.score-winner .score-points { color: var(--accent); }
+
+@media (max-width: 480px) {
+  .score-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .score-grid .score-card { padding: 0.45rem 0.5rem 0.5rem; }
+  .score-grid .score-team { gap: 0.3rem; }
+  .score-grid .score-abbr { min-width: 1.9em; }
+  .score-grid .score-name { font-size: 0.74rem; }
+}
