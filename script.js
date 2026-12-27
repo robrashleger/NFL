@@ -6,11 +6,15 @@ const fallbackScores = [
   { away: "Bills", home: "Jets", awayScore: 35, homeScore: 20, status: "Final" },
 ];
 
+// Latest News: curated from NFL stories trending on X, Dec 25-27, 2026 (Week 16).
+// Each item links to a verified article from an established outlet.
 const fallbackNews = [
-  { title: "Quarterback trade rumors heat up ahead of deadline", date: "Dec 26, 2026", source: "NFL.com" },
-  { title: "Injury report: Key offensive linemen questionable", date: "Dec 25, 2026", source: "ESPN" },
-  { title: "Playoff picture: Who controls their destiny?", date: "Dec 25, 2026", source: "The Athletic" },
-  { title: "Rookie standout continues historic season", date: "Dec 24, 2026", source: "PFF" },
+  { title: "Bengals rout Colts 41-23, take another step toward AFC North title", date: "Dec 26, 2026", source: "NBC Sports", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/bengals-rout-colts-41-23-take-another-step-toward-afc-north-title" },
+  { title: "Photo appears to show Bryant's left knee down in critical play of Broncos' loss", date: "Dec 26, 2026", source: "ESPN", url: "https://www.espn.com/nfl/story/_/id/50887067/photo-shows-bryant-knee-fumble-broncos-loss" },
+  { title: "Bears, Lions clinch playoff berths after Chicago's Christmas win over Packers", date: "Dec 25, 2026", source: "NFL.com", url: "https://www.nfl.com/news/bears-lions-clinch-playoff-berths-packers-loss" },
+  { title: "Josh Allen rallies Bills past Broncos to close in on AFC's top seed", date: "Dec 25, 2026", source: "CBS Sports", url: "https://www.cbssports.com/nfl/news/josh-allen-rallies-bills-past-broncos-to-close-in-on-afcs-top-seed/" },
+  { title: "Packers' Zaire Franklin adamant he did not try to injure Kyle Monangai", date: "Dec 25, 2026", source: "ESPN", url: "https://www.espn.com/nfl/story/_/id/50880467/packers-franklin-adamant-did-not-try-injure-monangai" },
+  { title: "Seahawks capitalize on Rams' costly fourth-down gamble to strengthen playoff position", date: "Dec 25, 2026", source: "ESPN", url: "https://www.espn.com/nfl/recap?gameId=401873143" },
 ];
 
 const standings = {
@@ -75,25 +79,10 @@ async function fetchScores() {
   }
 }
 
-// Fetch real news
+// Latest News: show the curated trending stories above.
+// (The live ESPN feed is intentionally not used here so these hand-picked stories stay on the page.)
 async function fetchNews() {
-  try {
-    const res = await fetch("https://site.api.espn.com/apis/site/v2/sports/football/nfl/news?limit=8");
-    if (!res.ok) throw new Error("News API error");
-    const data = await res.json();
-
-    const news = (data.articles || []).slice(0, 8).map(article => ({
-      title: article.headline,
-      date: new Date(article.published).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
-      source: "ESPN",
-      url: article.links?.web?.href || "#"
-    }));
-
-    renderNews(news.length ? news : fallbackNews);
-  } catch (err) {
-    console.warn("News fallback:", err);
-    renderNews(fallbackNews);
-  }
+  renderNews(fallbackNews);
 }
 
 // Fetch betting lines for current week
