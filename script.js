@@ -244,17 +244,17 @@ function renderWhatsUp(stories) {
     return;
   }
   container.innerHTML = stories.map((s) => {
-    const meta = [s.author, s.source, s.date].filter(Boolean).map(escapeHtml).join(" • ");
+    // Same stacked item as Top Stories: date • source metadata, then the linked headline.
+    const meta = [s.date, s.source, s.author].filter(Boolean).map(escapeHtml).join(" • ");
     const title = escapeHtml(s.title);
     const linked = s.url && s.url !== "#";
     const heading = linked
       ? `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${title}</a>`
       : title;
     return `
-    <article class="whats-up-card">
-      <div class="whats-up-label">${escapeHtml(s.label || "Opinion")}</div>
-      <h3>${heading}</h3>
+    <article class="news-item">
       <div class="meta">${meta}</div>
+      <h3>${heading}</h3>
     </article>`;
   }).join("");
 }
