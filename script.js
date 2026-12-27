@@ -17,6 +17,17 @@ const fallbackNews = [
   { title: "Jaxon Smith-Njigba Says He 'Cannot Be Stopped' After Seahawks Beat Rams", date: "Dec 26, 2026", source: "FOX Sports", url: "https://www.foxsports.com/stories/nfl/jaxon-smith-njigba-says-he-cannot-stopped-after-seahawks-beat-rams" },
 ];
 
+// Recent NFL posts on X, verified from X on Dec 27, 2026.
+// Refresh this array in daily updates. Each url is the post's exact status link.
+const recentXPosts = [
+  { author: "Adam Schefter", handle: "AdamSchefter", date: "Dec 26, 2026", text: "Caleb Williams is now the first Bears QB since Rex Grossman to beat Green Bay in three straight starts.", url: "https://x.com/AdamSchefter/status/2136832200267977157" },
+  { author: "Adam Schefter", handle: "AdamSchefter", date: "Dec 25, 2026", text: "Jaxon Smith-Njigba now has tied Randy Moss for the second-most games with at least 100 receiving yards by a player in his first four NFL seasons with 23. Justin Jefferson had 29.", url: "https://x.com/AdamSchefter/status/2136674447646232718" },
+  { author: "Ian Rapoport", handle: "RapSheet", date: "Dec 25, 2026", text: "Based on preliminary tests results, the belief is that #Bears RB Kyle Monangai’s ACL is intact, but there is concern about the meniscus and MCL, sources say. MRI tomorrow morning to determine the full extent of the injury. Three weeks until the first round of the playoffs.", url: "https://x.com/RapSheet/status/2136592997282463840" },
+  { author: "Adam Schefter", handle: "AdamSchefter", date: "Dec 26, 2026", text: "A photo appears to show Pat Bryant’s left knee was down during a critical play of the Broncos loss to the Bills. Story via @Jeff_Legwold:", url: "https://x.com/AdamSchefter/status/2136967663557480820" },
+  { author: "NFL", handle: "NFL", date: "Dec 26, 2026", text: "WE GOT A KIRKO GRIDDY 😂", url: "https://x.com/NFL/status/2136997490062922009" },
+  { author: "Ian Rapoport", handle: "RapSheet", date: "Dec 26, 2026", text: "Samaje Perine caps a career day as the #Bengals roll.", url: "https://x.com/RapSheet/status/2136981682490409077" },
+];
+
 const standings = {
   AFC: [
     { team: "Chiefs", w: 12, l: 3, t: 0 },
@@ -210,6 +221,7 @@ function renderHero(story) {
 async function fetchNews() {
   renderHero(fallbackNews[0]);
   renderNews(fallbackNews);
+  renderXPosts(recentXPosts);
 }
 
 // Betting Lines: only the next 4 upcoming (scheduled) games, soonest kickoff first.
@@ -342,14 +354,55 @@ function renderScores(scores) {
   `).join("");
 }
 
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
 function renderNews(news) {
   const container = document.getElementById("news-container");
-  container.innerHTML = news.map(n => `
-    <div class="card">
-      <div class="meta">${n.date} • ${n.source}</div>
-      <h3>${n.url && n.url !== "#" ? `<a href="${n.url}" target="_blank" style="color:inherit; text-decoration:none;">${n.title}</a>` : n.title}</h3>
-    </div>
-  `).join("");
+  if (!container) return;
+  if (!news.length) {
+    container.innerHTML = '<p class="meta">No top stories right now.</p>';
+    return;
+  }
+  container.innerHTML = news.map((n) => {
+    const meta = [n.date, n.source].filter(Boolean).map(escapeHtml).join(" • ");
+    const title = escapeHtml(n.title);
+    const linked = n.url && n.url !== "#";
+    const heading = linked
+      ? `<a href="${escapeHtml(n.url)}" target="_blank" rel="noopener noreferrer">${title}</a>`
+      : title;
+    return `
+    <article class="news-item">
+      <div class="meta">${meta}</div>
+      <h3>${heading}</h3>
+    </article>`;
+  }).join("");
+}
+
+function renderXPosts(posts) {
+  const container = document.getElementById("x-posts-container");
+  if (!container) return;
+  if (!posts.length) {
+    container.innerHTML = '<p class="meta">No recent posts on X right now.</p>';
+    return;
+  }
+  container.innerHTML = posts.map((p) => {
+    const handle = String(p.handle || "").replace(/^@/, "");
+    return `
+    <a class="x-post" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">
+      <div class="x-post-author">
+        <span class="x-post-name">${escapeHtml(p.author)}</span>
+        <span class="x-post-handle">@${escapeHtml(handle)}</span>
+      </div>
+      <p class="x-post-text">${escapeHtml(p.text)}</p>
+      <div class="meta">${escapeHtml(p.date)} • View on X</div>
+    </a>`;
+  }).join("");
 }
 
 function renderBetting(lines) {

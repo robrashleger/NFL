@@ -42,11 +42,22 @@
       </div>
     </section>
 
-    <!-- News -->
+    <!-- News: stacked top stories + recent posts on X -->
     <section id="news">
       <h2>Latest News</h2>
-      <div class="featured-grid" id="news-container">
-        <!-- Filled by JS -->
+      <div class="news-layout">
+        <div class="news-main">
+          <h3 class="news-col-title">Top Stories</h3>
+          <div class="news-list" id="news-container">
+            <!-- Filled by JS from fallbackNews -->
+          </div>
+        </div>
+        <aside class="news-side" aria-labelledby="x-posts-heading">
+          <h3 class="news-col-title" id="x-posts-heading">Around the NFL on X</h3>
+          <div class="x-posts" id="x-posts-container">
+            <!-- Filled by JS from recentXPosts -->
+          </div>
+        </aside>
       </div>
     </section>
 
