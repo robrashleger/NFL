@@ -39,43 +39,109 @@ const leaders = [
   { category: "Sacks", player: "Myles Garrett", team: "Browns", value: "15.5" },
 ];
 
-// Fetch real scores (today + yesterday)
+// Scores: only games in progress, or games that finished within the last 24 hours.
+// ESPN's scoreboard has no explicit end timestamp (event.date / competition.startDate
+// are kickoff). For completed games, estimate the finish time as the highlight
+// originalPublishDate when ESPN includes one after kickoff (those clips are posted
+// shortly after the final whistle); otherwise kickoff plus 3.5 hours, a typical NFL
+// game length including overtime. A completed game is kept only when that estimated
+// finish is within the last 24 hours. Scheduled games (state "pre") are excluded.
+const SCORE_WINDOW_MS = 24 * 60 * 60 * 1000;
+const ESTIMATED_GAME_MS = 3.5 * 60 * 60 * 1000;
+
+function espnEasternDate(date) {
+  // ESPN's dates= parameter is the US Eastern calendar date, not the UTC date.
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(date);
+  const get = (type) => parts.find((p) => p.type === type).value;
+  return get("year") + get("month") + get("day");
+}
+
+function estimatedFinishMs(event) {
+  const comp = event.competitions?.[0] || {};
+  const kickoff = Date.parse(event.date || comp.startDate || comp.date);
+  if (!Number.isFinite(kickoff)) return NaN;
+
+  const published = (comp.highlights || [])
+    .map((h) => Date.parse(h.originalPublishDate))
+    .filter((t) => Number.isFinite(t) && t >= kickoff && t - kickoff <= 8 * 60 * 60 * 1000);
+  if (published.length) return Math.min(...published);
+
+  return kickoff + ESTIMATED_GAME_MS;
+}
+
+function isLiveOrRecentlyFinished(event, now = Date.now()) {
+  const type = event.status?.type || event.competitions?.[0]?.status?.type || {};
+  const state = type.state;
+
+  if (state === "in") return true;
+  if (state === "pre") return false;
+
+  const completed = state === "post" || type.completed === true;
+  if (!completed) return false;
+
+  const finished = estimatedFinishMs(event);
+  if (!Number.isFinite(finished)) return false;
+  return finished <= now && now - finished <= SCORE_WINDOW_MS;
+}
+
 async function fetchScores() {
   try {
-    const today = new Date();
-    const yesterday = new Date(today);
-    yesterday.setDate(today.getDate() - 1);
-    const formatDate = (d) => d.toISOString().slice(0, 10).replace(/-/g, "");
+    const now = new Date();
+    const dayMs = 24 * 60 * 60 * 1000;
+    // Current week plus the last few Eastern dates, so a late game from two
+    // calendar days ago is still available if it finished inside the last 24 hours.
+    const urls = [
+      "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard",
+      ...[0, 1, 2, 3].map((daysAgo) => {
+        const d = new Date(now.getTime() - daysAgo * dayMs);
+        return "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=" + espnEasternDate(d);
+      }),
+    ];
 
-    const [todayRes, yesterdayRes] = await Promise.all([
-      fetch(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=${formatDate(today)}`),
-      fetch(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=${formatDate(yesterday)}`)
-    ]);
+    const responses = await Promise.allSettled(urls.map((url) => fetch(url).then((res) => {
+      if (!res.ok) throw new Error("Scoreboard request failed: " + res.status);
+      return res.json();
+    })));
 
-    const todayData = await todayRes.json();
-    const yesterdayData = await yesterdayRes.json();
-    const allEvents = [...(todayData.events || []), ...(yesterdayData.events || [])];
+    const payloads = responses.filter((r) => r.status === "fulfilled").map((r) => r.value);
+    if (!payloads.length) throw new Error("No scoreboard responses");
 
     const seen = new Set();
-    const scores = allEvents
-      .filter(e => { if (seen.has(e.id)) return false; seen.add(e.id); return true; })
-      .map(event => {
+    const scores = payloads
+      .flatMap((data) => data.events || [])
+      .filter((event) => {
+        if (seen.has(event.id)) return false;
+        seen.add(event.id);
+        return isLiveOrRecentlyFinished(event, now.getTime());
+      })
+      .map((event) => {
         const comp = event.competitions[0];
-        const away = comp.competitors.find(c => c.homeAway === "away");
-        const home = comp.competitors.find(c => c.homeAway === "home");
+        const away = comp.competitors.find((c) => c.homeAway === "away");
+        const home = comp.competitors.find((c) => c.homeAway === "home");
+        const live = (event.status?.type || {}).state === "in";
         return {
           away: away.team.displayName,
           home: home.team.displayName,
           awayScore: away.score,
           homeScore: home.score,
-          status: event.status.type.shortDetail || event.status.type.description
+          status: event.status.type.shortDetail || event.status.type.description,
+          live,
+          finished: live ? now.getTime() : estimatedFinishMs(event),
         };
-      });
+      })
+      .sort((a, b) => Number(b.live) - Number(a.live) || b.finished - a.finished);
 
-    renderScores(scores.length ? scores : fallbackScores);
+    // Do not use fallbackScores here: those sample finals have no timestamps and
+    // may be older than 24 hours or otherwise not live/recent.
+    renderScores(scores);
   } catch (err) {
-    console.warn("Scores fallback:", err);
-    renderScores(fallbackScores);
+    console.warn("Scores unavailable:", err);
+    renderScores([]);
   }
 }
 
@@ -118,6 +184,10 @@ async function fetchBettingLines() {
 
 function renderScores(scores) {
   const container = document.getElementById("scores-container");
+  if (!scores.length) {
+    container.innerHTML = '<p class="meta">No live games or final scores from the past 24 hours.</p>';
+    return;
+  }
   container.innerHTML = scores.map(g => `
     <div class="card">
       <div class="meta">${g.status}</div>
