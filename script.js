@@ -17,16 +17,16 @@ const fallbackNews = [
   { title: "Jaxon Smith-Njigba Says He 'Cannot Be Stopped' After Seahawks Beat Rams", date: "Dec 26, 2026", source: "FOX Sports", url: "https://www.foxsports.com/stories/nfl/jaxon-smith-njigba-says-he-cannot-stopped-after-seahawks-beat-rams" },
 ];
 
-// Recent NFL posts on X, verified from X on Dec 27, 2026.
+// Recent NFL posts on X, verified from X on Dec 26, 2026 (late Saturday night CST).
 // Refresh this array in daily updates. Each url is the post's exact status link.
 // @Tonymarkettips was not found on X; the closest live NFL account is @Tonysmarkettips (Tony Farmer).
 const recentXPosts = [
-  { author: "Breiden Fehoko", handle: "BreidenFehoko", date: "Dec 26, 2026", text: "Nobody said JSN was bad in the Ja'Marr Chase comparisons. JSN is elite. The point is he doesn’t face the same doubles or coverage as Ja'Marr. Bengals not having a run game as a lot to do with that.", url: "https://x.com/BreidenFehoko/status/2136873497787768920" },
-  { author: "Tony Farmer", handle: "Tonysmarkettips", date: "Dec 25, 2026", text: "Here is a clean look at Zaire Franklin pulling a similar dirty move on Lamar Jackson in 2023. Today Zaire Franklin did something similar to Bears RB Kyle Monangai who ended up on a cart with a serious knee injury. The refs in both instances threw no flags, they’re not protecting players. This is now a pattern.", url: "https://x.com/Tonysmarkettips/status/2136582764480864565" },
-  { author: "Adam Schefter", handle: "AdamSchefter", date: "Dec 26, 2026", text: "Caleb Williams is now the first Bears QB since Rex Grossman to beat Green Bay in three straight starts.", url: "https://x.com/AdamSchefter/status/2136832200267977157" },
-  { author: "Ian Rapoport", handle: "RapSheet", date: "Dec 25, 2026", text: "Based on preliminary tests results, the belief is that #Bears RB Kyle Monangai’s ACL is intact, but there is concern about the meniscus and MCL, sources say. MRI tomorrow morning to determine the full extent of the injury. Three weeks until the first round of the playoffs.", url: "https://x.com/RapSheet/status/2136592997282463840" },
-  { author: "NFL", handle: "NFL", date: "Dec 26, 2026", text: "WE GOT A KIRKO GRIDDY 😂", url: "https://x.com/NFL/status/2136997490062922009" },
-  { author: "Adam Schefter", handle: "AdamSchefter", date: "Dec 26, 2026", text: "A photo appears to show Pat Bryant’s left knee was down during a critical play of the Broncos loss to the Bills. Story via @Jeff_Legwold:", url: "https://x.com/AdamSchefter/status/2136967663557480820" },
+  { author: "Breiden Fehoko", handle: "BreidenFehoko", date: "Dec 26, 2026", text: "Yeah I’m officially on the #FireKOC train. He needs to go spend a year under John Harbaugh.", url: "https://x.com/BreidenFehoko/status/2137026148613697585" },
+  { author: "Tony Farmer", handle: "Tonysmarkettips", date: "Dec 26, 2026", text: "While others were optimistic Jalen Hurts would return this year, I predicted his season was over. My next prediction is that we will learn the Eagles knew or should have known about a Jalen Hurts blood clot in his calf BEFORE the initial trip to London.", url: "https://x.com/Tonysmarkettips/status/2137053827606208514" },
+  { author: "Adam Schefter", handle: "AdamSchefter", date: "Dec 26, 2026", text: "Minnesota no longer can win the NFC North. Washington stays alive in the NFC East.", url: "https://x.com/AdamSchefter/status/2137036981745885314" },
+  { author: "NFL", handle: "NFL", date: "Dec 26, 2026", text: "FINAL: @Commanders keep their playoff hopes alive!", url: "https://x.com/NFL/status/2137037149459677360" },
+  { author: "Adam Schefter", handle: "AdamSchefter", date: "Dec 26, 2026", text: "And the Rams — who would have been eliminated with a Vikings win over the Commanders — remain in contention for at least another week.", url: "https://x.com/AdamSchefter/status/2137037987645153558" },
+  { author: "NFL", handle: "NFL", date: "Dec 26, 2026", text: "FINAL: @Bengals improve to 10-5!", url: "https://x.com/NFL/status/2136984951119856012" },
 ];
 
 const standings = {
