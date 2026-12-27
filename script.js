@@ -659,6 +659,99 @@ async function fetchPreviousWeekScores() {
   }
 }
 
+
+const featuredVideos = [
+  {
+    id: "IkMmUm7PWJA",
+    title: "Bears hold on to beat Packers in Christmas win, Clinch back-to-back playoff berths",
+    channel: "CBS Sports",
+    date: "December 25, 2026",
+    tag: "Highlights"
+  },
+  {
+    id: "rNNwQVJf80Q",
+    title: "RECAPPING Christmas Day Games + Fowler Files examines NFL injuries, coaching carousel | SportsCenter",
+    channel: "NFL on ESPN",
+    date: "December 26, 2026",
+    tag: "Analysis"
+  },
+  {
+    id: "bXXaffUj38Y",
+    title: "Sean McVay reacts to Rams' tough Christmas Day loss to Seahawks",
+    channel: "NFL on FOX",
+    date: "December 25, 2026",
+    tag: "Analysis"
+  },
+  {
+    id: "2DA9HIHW7Ds",
+    title: "Is Matt LaFleur on the hot seat after Packers' loss to Bears? | Pro Football Talk",
+    channel: "NFL on NBC",
+    date: "December 26, 2026",
+    tag: "Analysis"
+  },
+  {
+    id: "TCoxXzjNYGg",
+    title: "The Pat McAfee Show's Picks For NFL's Christmas Week 16 Weekend",
+    channel: "The Pat McAfee Show",
+    date: "December 23, 2026",
+    tag: "Analysis"
+  },
+  {
+    id: "JUqYqpalOdc",
+    title: "Bills-Broncos Battle for Bye, Bears-Packers Punch for Playoffs, Dolphins-Chargers Fight for First",
+    channel: "The Athletic Football Show",
+    date: "December 24, 2026",
+    tag: "Analysis"
+  }
+];
+
+function renderVideos() {
+  const container = document.getElementById("videos-container");
+  if (!container) return;
+  container.innerHTML = featuredVideos.map((video) => {
+    const title = escapeHtml(video.title);
+    const channel = escapeHtml(video.channel);
+    const date = escapeHtml(video.date);
+    const tag = escapeHtml(video.tag);
+    const id = escapeHtml(video.id);
+    return [
+      '<article class="video-card">',
+      '  <div class="video-media">',
+      '    <button type="button" class="video-facade" data-video-id="' + id + '" aria-label="Play video: ' + title + '">',
+      '      <img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="' + title + '" width="480" height="360" loading="lazy" decoding="async" />',
+      '      <span class="video-play" aria-hidden="true"></span>',
+      '    </button>',
+      '  </div>',
+      '  <div class="video-body">',
+      '    <span class="video-tag">' + tag + '</span>',
+      '    <h3 class="video-title">' + title + '</h3>',
+      '    <p class="video-meta">' + channel + ' • ' + date + '</p>',
+      '    <a class="video-watch" href="https://www.youtube.com/watch?v=' + id + '" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>',
+      '  </div>',
+      '</article>'
+    ].join("");
+  }).join("");
+
+  container.addEventListener("click", (event) => {
+    const button = event.target.closest(".video-facade");
+    if (!button || !container.contains(button)) return;
+    const id = button.dataset.videoId;
+    if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+    const label = button.getAttribute("aria-label") || "";
+    const title = label.replace(/^Play video:\s*/, "") || "NFL video";
+    const iframe = document.createElement("iframe");
+    iframe.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
+    iframe.title = title;
+    iframe.loading = "lazy";
+    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+    iframe.allowFullscreen = true;
+    iframe.setAttribute("allowfullscreen", "");
+    button.replaceWith(iframe);
+    iframe.focus();
+  });
+}
+
 // Init
 if (document.getElementById("scores-container")) fetchScores();
 if (document.getElementById("previous-scores-container")) fetchPreviousWeekScores();
@@ -667,3 +760,4 @@ if (document.getElementById("betting-container")) fetchBettingLines();
 if (document.getElementById("standings-container")) renderStandings();
 if (document.getElementById("stats-container")) renderStats();
 if (document.getElementById("whats-up-container")) renderWhatsUp(whatsUpStories);
+if (document.getElementById("videos-container")) renderVideos();
