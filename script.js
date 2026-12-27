@@ -625,7 +625,7 @@ async function fetchPreviousWeekScores() {
     const data = await fetchScoreboardJson(url);
     if (label) label.textContent = scoreboardWeekLabel(data, target.week) + " final scores.";
     const games = [...(data.events || [])]
-      .sort((a, b) => Date.parse(a.date) - Date.parse(b.date))
+      .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
       .map((event) => {
         const comp = event.competitions?.[0] || {};
         const away = (comp.competitors || []).find((c) => c.homeAway === "away") || {};
