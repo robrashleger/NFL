@@ -151,37 +151,121 @@ async function fetchNews() {
   renderNews(fallbackNews);
 }
 
-// Fetch betting lines for current week
+// Betting Lines: only the next 4 upcoming (scheduled) games, soonest kickoff first.
+// Completed games and games already in progress are excluded. The current ESPN
+// scoreboard is used first; if it has fewer than 4 upcoming games with a line,
+// the next regular-season weeks (then the postseason) are checked as well.
+const BETTING_LIMIT = 4;
+const NFL_SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard";
+
+function bettingEventState(event) {
+  return (event.status?.type || event.competitions?.[0]?.status?.type || {}).state;
+}
+
+function bettingKickoffMs(event) {
+  const comp = event.competitions?.[0] || {};
+  return Date.parse(event.date || comp.startDate || comp.date);
+}
+
+function bettingOdds(event) {
+  return event.competitions?.[0]?.odds?.[0] || null;
+}
+
+function hasBettingLine(event) {
+  const odds = bettingOdds(event);
+  if (!odds) return false;
+  return Boolean(odds.details) || odds.overUnder != null || odds.spread != null;
+}
+
+function isUpcomingScheduled(event, now) {
+  if (bettingEventState(event) !== "pre") return false;
+  const kickoff = bettingKickoffMs(event);
+  return Number.isFinite(kickoff) && kickoff > now;
+}
+
+function moneylineLabel(odds, away, home) {
+  if (!odds) return "—";
+  const awayMl = odds.awayTeamOdds?.moneyLine ?? odds.moneyline?.away?.close?.odds ?? odds.moneyline?.away?.open?.odds;
+  const homeMl = odds.homeTeamOdds?.moneyLine ?? odds.moneyline?.home?.close?.odds ?? odds.moneyline?.home?.open?.odds;
+  if (awayMl == null && homeMl == null) return "—";
+  return away.team.abbreviation + " " + (awayMl ?? "—") + " / " + home.team.abbreviation + " " + (homeMl ?? "—");
+}
+
+async function fetchScoreboardJson(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error("Scoreboard request failed: " + res.status);
+  return res.json();
+}
+
+function upcomingBettingEvents(events, now) {
+  const seen = new Set();
+  return events
+    .map((event, index) => ({ event, index }))
+    .filter(({ event }) => {
+      if (!event || seen.has(event.id)) return false;
+      seen.add(event.id);
+      return isUpcomingScheduled(event, now) && hasBettingLine(event);
+    })
+    .sort((a, b) => bettingKickoffMs(a.event) - bettingKickoffMs(b.event) || a.index - b.index)
+    .map(({ event }) => event);
+}
+
+function laterScoreboardUrls(data) {
+  const seasonType = data?.season?.type;
+  const week = data?.week?.number;
+  const urls = [];
+  if (!Number.isFinite(seasonType) || !Number.isFinite(week)) return urls;
+  const lastWeek = seasonType === 2 ? 18 : seasonType === 3 ? 5 : week;
+  for (let w = week + 1; w <= Math.min(week + 3, lastWeek); w++) {
+    urls.push(NFL_SCOREBOARD + "?seasontype=" + seasonType + "&week=" + w);
+  }
+  if (seasonType === 2) {
+    urls.push(NFL_SCOREBOARD + "?seasontype=3&week=1");
+    urls.push(NFL_SCOREBOARD + "?seasontype=3&week=2");
+  }
+  return urls;
+}
+
 async function fetchBettingLines() {
   try {
-    // Week 17 is a reasonable default around this time of year — adjust if needed
-    const res = await fetch("https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=17");
-    const data = await res.json();
+    const now = Date.now();
+    const current = await fetchScoreboardJson(NFL_SCOREBOARD);
+    const events = [...(current.events || [])];
+    let upcoming = upcomingBettingEvents(events, now);
 
-    const lines = (data.events || []).map(event => {
+    if (upcoming.length < BETTING_LIMIT) {
+      for (const url of laterScoreboardUrls(current)) {
+        if (upcoming.length >= BETTING_LIMIT) break;
+        try {
+          const data = await fetchScoreboardJson(url);
+          events.push(...(data.events || []));
+          upcoming = upcomingBettingEvents(events, now);
+        } catch (err) {
+          console.warn("Later scoreboard unavailable:", err);
+        }
+      }
+    }
+
+    const lines = upcoming.slice(0, BETTING_LIMIT).map((event) => {
       const comp = event.competitions[0];
-      const odds = comp.odds?.[0];
-      const away = comp.competitors.find(c => c.homeAway === "away");
-      const home = comp.competitors.find(c => c.homeAway === "home");
-
+      const odds = bettingOdds(event);
+      const away = comp.competitors.find((c) => c.homeAway === "away");
+      const home = comp.competitors.find((c) => c.homeAway === "home");
       return {
-        matchup: `${away.team.displayName} @ ${home.team.displayName}`,
-        status: event.status.type.shortDetail || "Scheduled",
+        matchup: away.team.displayName + " @ " + home.team.displayName,
+        status: event.status?.type?.shortDetail || "Scheduled",
         spread: odds?.details || "—",
-        total: odds?.overUnder ? `O/U ${odds.overUnder}` : "—",
-        moneyline: odds 
-          ? `${away.team.abbreviation} ${odds.awayTeamOdds?.moneyLine || "—"} / ${home.team.abbreviation} ${odds.homeTeamOdds?.moneyLine || "—"}` 
-          : "—"
+        total: odds?.overUnder != null ? "O/U " + odds.overUnder : "—",
+        moneyline: moneylineLabel(odds, away, home),
       };
-    }).filter(g => g.spread !== "—");
+    });
 
     renderBetting(lines);
   } catch (err) {
     console.warn("Betting lines unavailable:", err);
-    document.getElementById("betting-container").innerHTML = "<p>Betting lines unavailable right now.</p>";
+    renderBetting([]);
   }
 }
-
 function renderScores(scores) {
   const container = document.getElementById("scores-container");
   if (!scores.length) {
@@ -210,10 +294,10 @@ function renderNews(news) {
 function renderBetting(lines) {
   const container = document.getElementById("betting-container");
   if (!lines.length) {
-    container.innerHTML = "<p>No betting lines available for this week.</p>";
+    container.innerHTML = '<p class="meta">No upcoming betting lines available right now.</p>';
     return;
   }
-  container.innerHTML = lines.map(g => `
+  container.innerHTML = lines.slice(0, 4).map(g => `
     <div class="card">
       <div class="meta">${g.status}</div>
       <h3>${g.matchup}</h3>
@@ -223,7 +307,6 @@ function renderBetting(lines) {
     </div>
   `).join("");
 }
-
 function renderStandings(conference = "AFC") {
   const container = document.getElementById("standings-container");
   const teams = standings[conference];
@@ -260,53 +343,6 @@ document.querySelectorAll(".tab").forEach(tab => {
     renderStandings(tab.dataset.conference);
   });
 });
-// Fetch betting lines for current week
-async function fetchBettingLines() {
-  try {
-    const res = await fetch("https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=17");
-    const data = await res.json();
-
-    const lines = (data.events || []).map(event => {
-      const comp = event.competitions[0];
-      const odds = comp.odds?.[0];
-      const away = comp.competitors.find(c => c.homeAway === "away");
-      const home = comp.competitors.find(c => c.homeAway === "home");
-
-      return {
-        matchup: `${away.team.displayName} @ ${home.team.displayName}`,
-        status: event.status.type.shortDetail || "Scheduled",
-        spread: odds?.details || "—",
-        total: odds?.overUnder ? `O/U ${odds.overUnder}` : "—",
-        moneyline: odds 
-          ? `${away.team.abbreviation} ${odds.awayTeamOdds?.moneyLine || "—"} / ${home.team.abbreviation} ${odds.homeTeamOdds?.moneyLine || "—"}` 
-          : "—"
-      };
-    }).filter(g => g.spread !== "—");
-
-    renderBetting(lines);
-  } catch (err) {
-    console.warn("Betting lines unavailable:", err);
-    document.getElementById("betting-container").innerHTML = "<p>Betting lines unavailable right now.</p>";
-  }
-}
-
-function renderBetting(lines) {
-  const container = document.getElementById("betting-container");
-  if (!lines.length) {
-    container.innerHTML = "<p>No betting lines available for this week.</p>";
-    return;
-  }
-  container.innerHTML = lines.map(g => `
-    <div class="card">
-      <div class="meta">${g.status}</div>
-      <h3>${g.matchup}</h3>
-      <p><strong>Spread:</strong> ${g.spread}</p>
-      <p><strong>Total:</strong> ${g.total}</p>
-      <p><strong>Moneyline:</strong> ${g.moneyline}</p>
-    </div>
-  `).join("");
-}
-
 // Init
 fetchScores();
 fetchNews();
