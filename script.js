@@ -7,14 +7,14 @@ const fallbackScores = [
 ];
 
 // Latest News: curated from NFL stories trending on X, Dec 25-27, 2026 (Week 16).
-// Each item links to a verified article from an established outlet.
+// Each item links to a verified article, with a different outlet for each story.
 const fallbackNews = [
   { title: "Bengals rout Colts 41-23, take another step toward AFC North title", date: "Dec 26, 2026", source: "NBC Sports", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/bengals-rout-colts-41-23-take-another-step-toward-afc-north-title" },
-  { title: "Photo appears to show Bryant's left knee down in critical play of Broncos' loss", date: "Dec 26, 2026", source: "ESPN", url: "https://www.espn.com/nfl/story/_/id/50887067/photo-shows-bryant-knee-fumble-broncos-loss" },
-  { title: "Bears, Lions clinch playoff berths after Chicago's Christmas win over Packers", date: "Dec 25, 2026", source: "NFL.com", url: "https://www.nfl.com/news/bears-lions-clinch-playoff-berths-packers-loss" },
-  { title: "Josh Allen rallies Bills past Broncos to close in on AFC's top seed", date: "Dec 25, 2026", source: "CBS Sports", url: "https://www.cbssports.com/nfl/news/josh-allen-rallies-bills-past-broncos-to-close-in-on-afcs-top-seed/" },
-  { title: "Packers' Zaire Franklin adamant he did not try to injure Kyle Monangai", date: "Dec 25, 2026", source: "ESPN", url: "https://www.espn.com/nfl/story/_/id/50880467/packers-franklin-adamant-did-not-try-injure-monangai" },
-  { title: "Seahawks capitalize on Rams' costly fourth-down gamble to strengthen playoff position", date: "Dec 25, 2026", source: "ESPN", url: "https://www.espn.com/nfl/recap?gameId=401873143" },
+  { title: "Refs appear to blow call before Pat Bryant’s critical fumble in gut-wrenching Broncos loss", date: "Dec 26, 2026", source: "New York Post", url: "https://nypost.com/2026/12/26/sports/broncos-pat-bryant-appears-down-by-contact-before-fumble/" },
+  { title: "Agent Drew Rosenhaus comes to Zaire Franklin’s defense after 'dirty' hit on Kyle Monangai", date: "Dec 26, 2026", source: "USA Today", url: "https://www.usatoday.com/story/sports/nfl/packers/2026/12/26/zaire-franklin-statement-drew-rosenhaus-kyle-monangai-bears/93382822007/" },
+  { title: "Swift scores 2 TDs as the Bears beat the Packers 21-19 to clinch playoff spot", date: "Dec 25, 2026", source: "AP News", url: "https://apnews.com/article/packers-bears-score-151c2c0269dd9bef257fbec25343907e" },
+  { title: "Josh Allen rallies Bills past Broncos to close in on AFC's top seed", date: "Dec 26, 2026", source: "CBS Sports", url: "https://www.cbssports.com/nfl/news/josh-allen-rallies-bills-past-broncos-to-close-in-on-afcs-top-seed/" },
+  { title: "Jaxon Smith-Njigba Says He 'Cannot Be Stopped' After Seahawks Beat Rams", date: "Dec 26, 2026", source: "FOX Sports", url: "https://www.foxsports.com/stories/nfl/jaxon-smith-njigba-says-he-cannot-stopped-after-seahawks-beat-rams" },
 ];
 
 const standings = {
