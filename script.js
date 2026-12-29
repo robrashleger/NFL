@@ -16,17 +16,16 @@ const fallbackNews = [
   { title: "JSN MVP case pushed by Seahawks HC amid race with Josh Allen, Brock Purdy, Jahmyr Gibbs", date: "Dec 28, 2026", source: "Bleacher Report", url: "https://bleacherreport.com/articles/25549885-jsn-mvp-case-pushed-seahawks-hc-amid-race-josh-allen-brock-purdy-jahmyr-gibbs" },
 ];
 
-// Recent NFL posts on X, verified from X on Sunday morning, Dec 27, 2026 (CST).
+// Recent NFL posts on X, verified from X on Tuesday morning, Dec 29, 2026 (CST).
 // Refresh this array in daily updates. Each url is the post's exact status link.
 // @Tonymarkettips was not found on X; the closest live NFL account is @Tonysmarkettips (Tony Farmer).
-// @Tonysmarkettips had no new original NFL posts Sunday morning; his latest relevant NFL post (Saturday night) is kept.
 const recentXPosts = [
-  { author: "Breiden Fehoko", handle: "BreidenFehoko", date: "Dec 27, 2026", text: "Yeah I’m sorry man but this dude is a drama queen bro. Had the whole world thinking he was going through a mental health crisis. When he just pulled an Antonio Brown. Performative.", url: "https://x.com/BreidenFehoko/status/2137198545513967744" },
-  { author: "Tony Farmer", handle: "Tonysmarkettips", date: "Dec 26, 2026", text: "While others were optimistic Jalen Hurts would return this year, I predicted his season was over. My next prediction is that we will learn the Eagles knew or should have known about a Jalen Hurts blood clot in his calf BEFORE the initial trip to London.", url: "https://x.com/Tonysmarkettips/status/2137053827606208514" },
-  { author: "Ian Rapoport", handle: "RapSheet", date: "Dec 27, 2026", text: "Sources: #Bears RB Kyle Monangai’s ACL is intact and there is no meniscus damage. The MRI and additional opinions revealed an MCL sprain. Best-case scenario for Chicago. The injury was a result of #Packers LB Zaire Franklin grabbing his ankle after the play.", url: "https://x.com/RapSheet/status/2137192583315206317" },
-  { author: "Adam Schefter", handle: "AdamSchefter", date: "Dec 27, 2026", text: "Steelers QB Will Howard will make not only his first NFL start today, but he also will play his first NFL regular-season snap. The Steelers are hoping that Howard will be hoping to upgrade an offense that, since Week 12, has only three offensive touchdowns, the fewest in the NFL", url: "https://x.com/AdamSchefter/status/2137189930266661364" },
-  { author: "Adam Schefter", handle: "AdamSchefter", date: "Dec 27, 2026", text: "The latest message from Bucky Irving came Sunday morning, when he posted to Instagram that he “will not be playing for Tampa Bay again” and that “nobody in this world can change how I feel.”", url: "https://x.com/AdamSchefter/status/2137164639897342312" },
-  { author: "Adam Schefter", handle: "AdamSchefter", date: "Dec 27, 2026", text: "With three games remaining and Baltimore eliminated from the playoffs, sources around the league do not expect the Ravens to play Lamar Jackson again this season.", url: "https://x.com/AdamSchefter/status/2137169603881206023" },
+  { author: "Breiden Fehoko", handle: "BreidenFehoko", date: "Dec 28, 2026", text: "I want Kevin O’Connell fired tomorrow solely for what I was forced to watch with Jj McCarthy tonight.", url: "https://x.com/BreidenFehoko/status/2137776495464460568" },
+  { author: "Tony Farmer", handle: "Tonysmarkettips", date: "Dec 28, 2026", text: "If the season ended today, the Browns and Jets would have 5 of the first 17 picks in the NFL Draft and the Jets would have 3 of the first 14. It’s still conceivable the Jets end up with 3 of the top 11 picks.", url: "https://x.com/Tonysmarkettips/status/2137570871460139085" },
+  { author: "Adam Schefter", handle: "AdamSchefter", date: "Dec 29, 2026", text: "Lions RB Jahmyr Gibbs suffered what was described as a hip contusion late during their MNF win.", url: "https://x.com/AdamSchefter/status/2137926278032294393" },
+  { author: "Mike Garafolo", handle: "MikeGarafolo", date: "Dec 29, 2026", text: "From @gmfb: #Giants QB JJ McCarthy to undergo further testing on his thumb after X-rays last night, the result of which he declined to divulge to reporters. And #Lions DB Brian Branch (back/concussion) faces an uphill battle to return in a short week.", url: "https://x.com/MikeGarafolo/status/2137916687408378126" },
+  { author: "Ian Rapoport", handle: "RapSheet", date: "Dec 29, 2026", text: "The full story on #Giants QB JJ McCarthy injuring his hand in last night’s loss, putting his status in doubt for Week 17.", url: "https://x.com/RapSheet/status/2137910529566163297" },
+  { author: "NFL", handle: "NFL", date: "Dec 29, 2026", text: "What's better than a divisional matchup for the last TNF of the season 😈 BALvsCIN – Thursday 8:15pm ET on Prime Video. Stream on @NFLPlus", url: "https://x.com/NFL/status/2137927722101825982" },
 ];
 
 // Scores: only games in progress, or games that finished within the last 24 hours.
@@ -270,15 +269,15 @@ async function fetchNews() {
   renderXPosts(recentXPosts);
 }
 
-// What's Up: recent NFL opinion, analysis, and column pieces, verified Sunday morning Dec 27, 2026.
+// What's Up: recent NFL opinion, analysis, and column pieces, verified Tuesday morning Dec 29, 2026.
 // One reputable outlet per piece.
 const whatsUpStories = [
-  { title: "The Steelers' effort to explain last week's overtime debacle is too little, too late", author: "Mike Florio", source: "NBC Sports", date: "Dec 27, 2026", label: "Column", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/the-steelers-effort-to-explain-last-weeks-overtime-debacle-is-too-little-too-late" },
-  { title: "Breaking down wild play design to Antonio Williams that helped Commanders beat Vikings", author: "Scott Bair", source: "Yahoo Sports", date: "Dec 27, 2026", label: "Analysis", url: "https://sports.yahoo.com/nfl/articles/breaking-down-wild-play-design-145206177.html" },
-  { title: "Bears Put Matt LaFleur's Packers Tenure Under a Microscope", author: "Andrew Hughes", source: "Sports Illustrated", date: "Dec 27, 2026", label: "Analysis", url: "https://www.si.com/nfl/bears/onsi/bears-put-matt-lafleur-s-packers-tenure-under-a-microscope" },
-  { title: "Prisco's Week 16 NFL picks: Chargers edge Dolphins, Browns over Ravens", author: "Pete Prisco", source: "CBS Sports", date: "Dec 26, 2026", label: "Picks", url: "https://www.cbssports.com/nfl/news/priscos-week-16-nfl-picks-odds-predictions/" },
-  { title: "49ers wrestling with immediate needs, injuries and NFC’s top seed not yet earned", author: "Eric Branch", source: "San Francisco Chronicle", date: "Dec 25, 2026", label: "Column", url: "https://www.sfchronicle.com/sports/49ers/article/nfc-s-top-seed-not-earned-49ers-can-t-22596864.php" },
-  { title: "The failure to notice Pat Bryant II was down could resonate to the Super Bowl", author: "Mike Florio", source: "NBC Sports", date: "Dec 26, 2026", label: "Column", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/the-failure-to-notice-pat-bryant-ii-was-down-could-resonate-to-the-super-bowl" },
+  { title: "Prisco's NFL Week 17 Power Rankings: Seahawks surge back, but can they challenge the 49ers?", author: "Pete Prisco", source: "CBS Sports", date: "Dec 29, 2026", label: "Analysis", url: "https://www.cbssports.com/nfl/news/priscos-nfl-week-17-power-rankings-seahawks-49ers-super-bowl/" },
+  { title: "NFL Playoff Picture Week 17: NFC North showdown looming and QB questions in the AFC", author: "Eric Edholm", source: "Yahoo Sports", date: "Dec 28, 2026", label: "Analysis", url: "https://sports.yahoo.com/nfl/article/nfl-playoff-picture-week-17-nfc-north-showdown-looming-and-qb-questions-in-the-afc-054746188.html" },
+  { title: "PFT's Week 17 2026 NFL power rankings", author: "Mike Florio", source: "NBC Sports", date: "Dec 29, 2026", label: "Analysis", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/pfts-week-17-2026-nfl-power-rankings" },
+  { title: "NFL picks, predictions for Week 17: Patriots upset Broncos; Steelers, Browns stay alive in AFC playoff race", author: "Bill Bender", source: "Sporting News", date: "Dec 29, 2026", label: "Picks", url: "https://www.sportingnews.com/uk/nfl/news/nfl-picks-predictions-week-17/cafa47cf9ea83e92b0e0a0b2" },
+  { title: "NFL Week 16 takeaways, fantasy spin off every weekend game", author: "NFL Nation", source: "ESPN", date: "Dec 27, 2026", label: "Analysis", url: "https://www.espn.com/nfl/story/_/id/50867730/week-16-games-takeaways-questions-2026" },
+  { title: "NFL Week 16 Sunday aftermath: Chiefs' blueprint for beating 49ers; AFC wild-card race stuck in mud", author: "Kevin Patra", source: "NFL.com", date: "Dec 28, 2026", label: "Analysis", url: "https://www.nfl.com/news/nfl-week-16-sunday-aftermath-chiefs-blueprint-for-beating-49ers-afc-wild-card-race-stuck-in-mud" },
 ];
 
 function renderWhatsUp(stories) {
@@ -934,71 +933,71 @@ async function fetchPreviousWeekScores() {
 
 const highlightVideos = [
   {
-    id: "2137206549374517260",
-    handle: "ChicagoBears",
+    id: "2137765249596235967",
+    handle: "NFL",
+    date: "December 28, 2026",
+    tag: "Giants vs. Lions",
+    title: "Jameis Winston converts on fourth and 18",
+    caption: "Jameis Winston enters for the injured J.J. McCarthy and the Giants convert on fourth and 18 against the Lions."
+  },
+  {
+    id: "2137767716450885935",
+    handle: "NFL",
+    date: "December 28, 2026",
+    tag: "Giants vs. Lions",
+    title: "Jameis Winston's 65-yard play",
+    caption: "Jameis Winston connects on a 65-yard play in the Giants' Monday Night Football game against the Lions."
+  },
+  {
+    id: "2137291530364924185",
+    handle: "NFL",
     date: "December 27, 2026",
-    tag: "Bears vs. Packers",
-    title: "D. Jack saves Christmas",
-    caption: "D. Jack saves Christmas."
+    tag: "Browns vs. Ravens",
+    title: "Denzel Ward returns a fumble for a touchdown",
+    caption: "Browns cornerback Denzel Ward returns a fumble for a touchdown against the Ravens in Week 16."
   },
   {
-    id: "2137030396873408645",
+    id: "2137336701282595149",
     handle: "NFL",
-    date: "December 26, 2026",
-    tag: "Commanders vs. Vikings",
-    title: "Antonio Williams scores from 12 yards behind the line",
-    caption: "Antonio Williams lined up 12 yards behind the line of scrimmage... and scored. Commanders lead."
-  },
-  {
-    id: "2137038543654629863",
-    handle: "NFL",
-    date: "December 26, 2026",
-    tag: "Commanders vs. Vikings",
-    title: "K'Lavon Chaisson's game-ending INT",
-    caption: "K'Lavon Chaisson's game-ending INT."
-  },
-  {
-    id: "2136965100938617127",
-    handle: "NFL",
-    date: "December 26, 2026",
-    tag: "Bengals vs. Colts",
-    title: "Burrow to Chase. Like clockwork.",
-    caption: "Burrow to Chase. Like clockwork."
+    date: "December 27, 2026",
+    tag: "49ers vs. Chiefs",
+    title: "Chiefs force an interception against the 49ers",
+    caption: "Karlaftis and Jones pressure the quarterback and Tranquill intercepts the ball in the Chiefs' Week 16 game against the 49ers."
   }
 ];
 
 const pressVideos = [
   {
-    id: "2137199852945567948",
-    handle: "RapSheet",
-    date: "December 27, 2026",
-    tag: "NFL GameDay Morning",
-    title: "Burrow's ribs and Bucky Irving's last down in Tampa",
-    caption: "From NFL GameDay Morning: Joe Burrow needs to play through his ribs injury, plus Bucky Irving has played his last down in Tampa."
+    id: "2137775423513661447",
+    handle: "Lions",
+    date: "December 28, 2026",
+    tag: "Giants vs. Lions",
+    title: "Dan Campbell on the Lions win",
+    caption: "Detroit Lions coach Dan Campbell speaks after the Lions' Monday Night Football win over the Giants."
   },
   {
-    id: "2137205255431491753",
-    handle: "NFLonCBS",
-    date: "December 27, 2026",
-    tag: "Bears vs. Packers",
-    title: "Russell Wilson on the Zaire Franklin play",
-    caption: "Russell Wilson on the play involving Zaire Franklin and Kyle Monangai: \"The reality of that play is unacceptable.\""
-  },
-  {
-    id: "2137042555221020876",
+    id: "2137778087274176978",
     handle: "nflnetwork",
-    date: "December 26, 2026",
-    tag: "Commanders vs. Vikings",
-    title: "Jayden Daniels on the Commanders defense",
-    caption: "Jayden Daniels on the Commanders defense after beating the Vikings."
+    date: "December 28, 2026",
+    tag: "Giants vs. Lions",
+    title: "John Harbaugh on his end-of-half decision",
+    caption: "John Harbaugh explains his decision to go for a touchdown instead of kicking a field goal to end the first half against the Lions."
   },
   {
-    id: "2137045024919433687",
-    handle: "Vikings",
-    date: "December 26, 2026",
-    tag: "Commanders vs. Vikings",
-    title: "Kevin O'Connell on the Vikings' Week 16 loss",
-    caption: "Kevin O'Connell on the Vikings' Week 16 loss to the Commanders."
+    id: "2137693640566677784",
+    handle: "ESPNNFL",
+    date: "December 28, 2026",
+    tag: "MVP race",
+    title: "Stephen A. Smith picks Jaxon Smith-Njigba for MVP",
+    caption: "Stephen A. Smith says Jaxon Smith-Njigba has replaced Brock Purdy as his leading NFL MVP candidate after the 49ers' loss to the Chiefs."
+  },
+  {
+    id: "2137358322965626936",
+    handle: "nflnetwork",
+    date: "December 27, 2026",
+    tag: "49ers vs. Chiefs",
+    title: "Patrick Mahomes after the Chiefs beat the 49ers",
+    caption: "Patrick Mahomes speaks after the Chiefs defeated the 49ers in Week 16."
   }
 ];
 
