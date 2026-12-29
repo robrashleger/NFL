@@ -9,12 +9,11 @@ const fallbackScores = [
 // Latest News: curated from NFL stories trending on X, Sunday morning Dec 27, 2026 (Week 16).
 // Each item links to a verified article, with a different outlet for each story.
 const fallbackNews = [
-  { title: "How Malik Willis' INT and a doinked kick likely landed the Dolphins the 2027 No. 1 pick", date: "Dec 27, 2026", source: "Sporting News", url: "https://www.sportingnews.com/uk/nfl/news/malik-willis-int-dolphins-missed-kick-miami-2027-no-1-pick/457c1fd6b05835e15b1cf727", image: "https://library.sportingnews.com/styles/crop_style_16_9_1280_webp/s3/2026-10/2026-10-25T203918Z_349904837_MT1USATODAY30185761_RTRMADP_3_MIAMI-DOLPHINS-QUARTERBACK-MALIK-WILLIS-2-THROWS-A-PASS.JPG.webp?itok=bn2DTwwW" },
-  { title: "Broncos clinch third straight playoff berth thanks to Patriots' loss to Jets", date: "Dec 27, 2026", source: "NFL.com", url: "https://www.nfl.com/news/broncos-clinch-playoff-berth" },
-  { title: "Steelers replace QB Will Howard with Drew Allar in loss to Panthers", date: "Dec 27, 2026", source: "Pro Football Rumors", url: "https://www.profootballrumors.com/2026/12/steelers-replace-qb-will-howard-with-drew-allar" },
-  { title: "Andy Reid matches Bill Belichick, Don Shula's NFL record as Chiefs beat 49ers", date: "Dec 27, 2026", source: "Bleacher Report", url: "https://bleacherreport.com/articles/25549670-andy-reid-matches-bill-belichick-don-shulas-nfl-record-chiefs-beat-49ers" },
-  { title: "Jets QB Geno Smith suffers MCL injury in win over Patriots, will undergo further testing", date: "Dec 27, 2026", source: "CBS Sports", url: "https://www.cbssports.com/nfl/news/jets-qb-geno-smith-heads-locker-room-questionable-return-knee-injury/" },
-  { title: "Sunday Night Football: Jaguars hold off Cowboys 30-24 to move to 11-4", date: "Dec 27, 2026", source: "NBC Sports", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/sunday-night-football-jaguars-hold-off-cowboys-30-24-to-move-to-11-4" },
+  { title: "Lions edge Giants 17-10 on Monday Night Football, setting up NFC North title showdown with Bears", date: "Dec 28, 2026", source: "NFL.com", url: "https://www.nfl.com/news/giants-lions-on-monday-night-football-what-we-learned-from-detroit-s-17-10-win", image: "https://static.www.nfl.com/image/upload/t_editorial_landscape_12_desktop/league/ff10cfkezetvbwfvy99j" },
+  { title: "Packers LB Zaire Franklin expected to be fined, not suspended, for Kyle Monangai play", date: "Dec 28, 2026", source: "ESPN", url: "https://www.espn.com/nfl/story/_/id/50904019/packers-not-expecting-franklin-suspension-monangai-injury" },
+  { title: "MNF booth shocked as Giants comeback falls short after missed PI call vs. Lions", date: "Dec 28, 2026", source: "The Big Lead", url: "https://www.thebiglead.com/giants-lions-missed-pass-inteferenced-dj-reed-troy-aikman-reaction/" },
+  { title: "Mike Vrabel provides update on Drake Maye as Patriots QB continues to recover from fibula injury", date: "Dec 28, 2026", source: "CBS Sports", url: "https://www.cbssports.com/nfl/news/mike-vrabel-update-drake-maye-patriots-qb-fibula-injury/" },
+  { title: "JSN MVP case pushed by Seahawks HC amid race with Josh Allen, Brock Purdy, Jahmyr Gibbs", date: "Dec 28, 2026", source: "Bleacher Report", url: "https://bleacherreport.com/articles/25549885-jsn-mvp-case-pushed-seahawks-hc-amid-race-josh-allen-brock-purdy-jahmyr-gibbs" },
 ];
 
 // Recent NFL posts on X, verified from X on Sunday morning, Dec 27, 2026 (CST).
