@@ -9,11 +9,12 @@ const fallbackScores = [
 // Latest News: curated from NFL stories trending on X, Sunday morning Dec 27, 2026 (Week 16).
 // Each item links to a verified article, with a different outlet for each story.
 const fallbackNews = [
-  { title: "Lions edge Giants 17-10 on Monday Night Football, setting up NFC North title showdown with Bears", date: "Dec 28, 2026", source: "NFL.com", url: "https://www.nfl.com/news/giants-lions-on-monday-night-football-what-we-learned-from-detroit-s-17-10-win", image: "https://static.www.nfl.com/image/upload/t_editorial_landscape_12_desktop/league/ff10cfkezetvbwfvy99j" },
-  { title: "Packers LB Zaire Franklin expected to be fined, not suspended, for Kyle Monangai play", date: "Dec 28, 2026", source: "ESPN", url: "https://www.espn.com/nfl/story/_/id/50904019/packers-not-expecting-franklin-suspension-monangai-injury" },
-  { title: "MNF booth shocked as Giants comeback falls short after missed PI call vs. Lions", date: "Dec 28, 2026", source: "The Big Lead", url: "https://www.thebiglead.com/giants-lions-missed-pass-inteferenced-dj-reed-troy-aikman-reaction/" },
-  { title: "Mike Vrabel provides update on Drake Maye as Patriots QB continues to recover from fibula injury", date: "Dec 28, 2026", source: "CBS Sports", url: "https://www.cbssports.com/nfl/news/mike-vrabel-update-drake-maye-patriots-qb-fibula-injury/" },
-  { title: "JSN MVP case pushed by Seahawks HC amid race with Josh Allen, Brock Purdy, Jahmyr Gibbs", date: "Dec 28, 2026", source: "Bleacher Report", url: "https://bleacherreport.com/articles/25549885-jsn-mvp-case-pushed-seahawks-hc-amid-race-josh-allen-brock-purdy-jahmyr-gibbs" },
+  { title: "Giants QB J.J. McCarthy suffers fractured thumb vs. Lions; Jameis Winston to start in Week 17", date: "Dec 29, 2026", source: "NFL.com", url: "https://www.nfl.com/news/nfl-network-giants-qb-j-j-mccarthy-suffered-broken-thumb-in-loss-to-lions", image: "https://static.www.nfl.com/image/upload/t_editorial_landscape_12_desktop/league/vxt5cgliaq8zh5qqrp5e" },
+  { title: "Cam Skattebo on heated sideline exchange with John Harbaugh: \"I'll keep that between us\"", date: "Dec 29, 2026", source: "NBC Sports", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/cam-skattebo-on-interaction-with-john-harbaugh-ill-keep-that-between-us" },
+  { title: "Brothers Jeremiah Trotter Jr. and Josiah Trotter both suffer torn ACLs in Week 16", date: "Dec 28, 2026", source: "USA Today", url: "https://www.usatoday.com/story/sports/nfl/2026/12/28/jeremiah-josiah-trotter-torn-acls-eagles-buccaneers/93403954007/" },
+  { title: "Roger Goodell cites 'character' of NFL teams in anti-tanking memo after Chargers-Dolphins", date: "Dec 29, 2026", source: "Front Office Sports", url: "https://frontofficesports.com/article/goodell-cites-character-of-nfl-teams-in-anti-tanking-memo/" },
+  { title: "Jerry Jones responds as Dak Prescott trade rumors heat up during Cowboys' 5-10 slide", date: "Dec 29, 2026", source: "Dallas Express", url: "https://dallasexpress.com/sports/cowboys-dak-prescott-trade-rumor-nfl-silly-season-begins/" },
+  { title: "Ben Roethlisberger questions Steelers culture under Mike McCarthy: 'Who wants to come here right now?'", date: "Dec 29, 2026", source: "EssentiallySports", url: "https://www.essentiallysports.com/nfl-active-news-steelers-i-dont-think-so-either-ben-roethlisberger-believes-no-one-in-the-steelers-locker-room-wants-to-play-for-mike-mccarthy/" },
 ];
 
 // Recent NFL posts on X, verified from X on Tuesday morning, Dec 29, 2026 (CST).
