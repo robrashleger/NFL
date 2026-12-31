@@ -194,6 +194,7 @@ async function loadScores(refresh) {
         const live = scoreboardEventState(event) === "in";
         const kickoff = Date.parse(event.date || comp.startDate || comp.date);
         return {
+          id: event.id,
           away: away.team.displayName,
           home: home.team.displayName,
           awayAbbr: away.team.abbreviation || "",
@@ -522,6 +523,26 @@ async function fetchBettingLines() {
     renderBetting([]);
   }
 }
+function validScoreTileId(g) {
+  return /^\d{1,15}$/.test(String(g.id ?? ""));
+}
+
+function scoreTileLink(g) {
+  if (!validScoreTileId(g)) return "";
+  const away = g.awayAbbr || g.away || "Away";
+  const home = g.homeAbbr || g.home || "Home";
+  const status = g.status ? " (" + g.status + ")" : "";
+  const label = "Box score: " + away + " " + (g.awayScore ?? "—") + ", " + home + " " + (g.homeScore ?? "—") + status;
+  return '<a class="score-tile-link" href="boxscore.html?id=' + encodeURIComponent(g.id) + '" data-score-id="' + escapeHtml(g.id) + '" aria-label="' + escapeHtml(label) + '"></a>';
+}
+
+// Homepage auto-refresh rebuilds the tiles; keep keyboard focus on the same game.
+function restoreScoreTileFocus(container, focusedId) {
+  if (!focusedId) return;
+  const next = Array.from(container.querySelectorAll(".score-tile-link")).find((a) => a.dataset.scoreId === focusedId);
+  if (next) next.focus({ preventScroll: true });
+}
+
 function renderScores(scores) {
   const container = document.getElementById("scores-container");
   if (!container) return;
@@ -535,8 +556,10 @@ function renderScores(scores) {
     container.innerHTML = '<p class="meta scores-empty">No live games or final scores from the past 24 hours. <a href="scores.html">See the full scoreboard</a></p>';
     return;
   }
+  const active = document.activeElement;
+  const focusedId = active && container.contains(active) ? active.dataset?.scoreId : null;
   container.innerHTML = scores.map(g => `
-    <article class="card score-card${g.live ? " score-live" : ""}">
+    <article class="card score-card${g.live ? " score-live" : ""}${validScoreTileId(g) ? " score-linked" : ""}">
       <div class="meta score-status">${escapeHtml(g.status)}</div>
       <div class="score-lines">
         <div class="score-line${g.awayWinner ? " score-winner" : ""}">
@@ -548,8 +571,10 @@ function renderScores(scores) {
           <span class="score-points">${escapeHtml(g.homeScore)}</span>
         </div>
       </div>
+      ${scoreTileLink(g)}
     </article>
   `).join("");
+  restoreScoreTileFocus(container, focusedId);
 }
 
 function escapeHtml(value) {
@@ -928,7 +953,7 @@ function renderPreviousWeekScores(games) {
     return;
   }
   container.innerHTML = games.map((g) => `
-    <article class="card score-card">
+    <article class="card score-card${validScoreTileId(g) ? " score-linked" : ""}">
       <div class="meta score-status">${escapeHtml(g.status)}${g.date ? " • " + escapeHtml(g.date) : ""}</div>
       <div class="score-lines">
         <div class="score-line${g.awayWinner ? " score-winner" : ""}">
@@ -940,6 +965,7 @@ function renderPreviousWeekScores(games) {
           <span class="score-points">${escapeHtml(g.homeScore)}</span>
         </div>
       </div>
+      ${scoreTileLink(g)}
     </article>`).join("");
 }
 
@@ -969,6 +995,7 @@ async function fetchPreviousWeekScores() {
         const state = (event.status?.type || comp.status?.type || {}).state;
         const detail = event.status?.type?.shortDetail || event.status?.type?.description || "Scheduled";
         return {
+          id: event.id,
           away: away.team?.displayName || "Away",
           home: home.team?.displayName || "Home",
           awayAbbr: away.team?.abbreviation || "",
