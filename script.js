@@ -6,15 +6,15 @@ const fallbackScores = [
   { away: "Bills", home: "Jets", awayScore: 35, homeScore: 20, status: "Final" },
 ];
 
-// Latest News: curated from NFL stories trending on X, Sunday morning Dec 27, 2026 (Week 16).
+// Latest News: curated from NFL stories trending on X, Thursday morning Dec 31, 2026 (Week 17).
 // Each item links to a verified article, with a different outlet for each story.
 const fallbackNews = [
-  { title: "Giants QB J.J. McCarthy suffers fractured thumb vs. Lions; Jameis Winston to start in Week 17", date: "Dec 29, 2026", source: "NFL.com", url: "https://www.nfl.com/news/nfl-network-giants-qb-j-j-mccarthy-suffered-broken-thumb-in-loss-to-lions", image: "https://static.www.nfl.com/image/upload/t_editorial_landscape_12_desktop/league/vxt5cgliaq8zh5qqrp5e" },
-  { title: "Cam Skattebo on heated sideline exchange with John Harbaugh: \"I'll keep that between us\"", date: "Dec 29, 2026", source: "NBC Sports", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/cam-skattebo-on-interaction-with-john-harbaugh-ill-keep-that-between-us" },
-  { title: "Brothers Jeremiah Trotter Jr. and Josiah Trotter both suffer torn ACLs in Week 16", date: "Dec 28, 2026", source: "USA Today", url: "https://www.usatoday.com/story/sports/nfl/2026/12/28/jeremiah-josiah-trotter-torn-acls-eagles-buccaneers/93403954007/" },
-  { title: "Roger Goodell cites 'character' of NFL teams in anti-tanking memo after Chargers-Dolphins", date: "Dec 29, 2026", source: "Front Office Sports", url: "https://frontofficesports.com/article/goodell-cites-character-of-nfl-teams-in-anti-tanking-memo/" },
-  { title: "Jerry Jones responds as Dak Prescott trade rumors heat up during Cowboys' 5-10 slide", date: "Dec 29, 2026", source: "Dallas Express", url: "https://dallasexpress.com/sports/cowboys-dak-prescott-trade-rumor-nfl-silly-season-begins/" },
-  { title: "Ben Roethlisberger questions Steelers culture under Mike McCarthy: 'Who wants to come here right now?'", date: "Dec 29, 2026", source: "EssentiallySports", url: "https://www.essentiallysports.com/nfl-active-news-steelers-i-dont-think-so-either-ben-roethlisberger-believes-no-one-in-the-steelers-locker-room-wants-to-play-for-mike-mccarthy/" },
+  { title: "Cardinals fire GM Monti Ossenfort after 19-47 run before season even ends", date: "Dec 29, 2026", source: "NFL.com", url: "https://www.nfl.com/news/cardinals-fire-gm-monti-ossenfort-after-three-plus-seasons-with-team", image: "https://static.www.nfl.com/image/upload/t_editorial_landscape_12_desktop/league/zqavmxitw7lrd6ik72u1" },
+  { title: "Bills-Broncos Christmas game draws 36 million viewers, the most-streamed NFL game ever on Netflix", date: "Dec 30, 2026", source: "Variety", url: "https://variety.com/2026/tv/news/bills-broncos-christmas-game-netflix-viewership-record-1236986544/" },
+  { title: "Packers LB Zaire Franklin fined $17,911, not suspended, for grabbing Kyle Monangai's leg after play", date: "Dec 30, 2026", source: "NBC Sports", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/zaire-franklin-fined-17-911-for-grabbing-kyle-monangais-leg-after-play" },
+  { title: "Ravens shut down Lamar Jackson for the season as questions about his Baltimore future grow", date: "Dec 28, 2026", source: "CBS Sports", url: "https://www.cbssports.com/nfl/news/ravens-shut-down-lamar-jackson-for-season-qb-2026/" },
+  { title: "Nick Sirianni gets zero votes in The Athletic's anonymous player poll on most desirable head coaches", date: "Dec 30, 2026", source: "SB Nation", url: "https://www.bleedinggreennation.com/news/195701/nick-sirianni-receives-zero-votes-in-nfl-player-poll-asking-which-head-coaches-are-most-desirable-to-play-for" },
+  { title: "Saints place QB Tyler Shough on season-ending IR; Spencer Rattler to start final two games", date: "Dec 30, 2026", source: "Bleacher Report", url: "https://bleacherreport.com/articles/25550703-spencer-rattler-named-saints-qb1-tyler-shough-placed-season-ending-ir-shoulder-injury" },
 ];
 
 // Recent NFL posts on X, verified from X on Tuesday morning, Dec 29, 2026 (CST).
