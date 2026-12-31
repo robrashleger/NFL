@@ -130,10 +130,37 @@ function isLiveOrRecentlyFinished(event, now = Date.now()) {
 
   const finished = estimatedFinishMs(event);
   if (!Number.isFinite(finished)) return false;
-  return finished <= now && now - finished <= SCORE_WINDOW_MS;
+  // ESPN already marks this game as completed. Show it immediately even if
+  // the estimated finish (kickoff plus 3.5 hours) has not been reached yet.
+  return now - finished <= SCORE_WINDOW_MS;
 }
 
-async function fetchScores() {
+const SCORES_REFRESH_MS = 60 * 1000;
+let scoresFetchInFlight = null;
+let lastScoresFetchAt = 0;
+
+function fetchScores(refresh = false) {
+  if (scoresFetchInFlight) return scoresFetchInFlight;
+  lastScoresFetchAt = Date.now();
+  scoresFetchInFlight = loadScores(refresh === true).finally(() => {
+    scoresFetchInFlight = null;
+  });
+  return scoresFetchInFlight;
+}
+
+async function fetchFreshScoreboardJson(url) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  try {
+    const res = await fetch(url, { cache: "no-store", signal: controller.signal });
+    if (!res.ok) throw new Error("Scoreboard request failed: " + res.status);
+    return await res.json();
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+async function loadScores(refresh) {
   try {
     const now = new Date();
     const dayMs = 24 * 60 * 60 * 1000;
@@ -149,7 +176,9 @@ async function fetchScores() {
       if (!urls.includes(url)) urls.push(url);
     }
 
-    const responses = await Promise.allSettled(urls.map((url) => fetchScoreboardJson(url)));
+    const responses = await Promise.allSettled(urls.map((url) =>
+      refresh ? fetchFreshScoreboardJson(url) : fetchScoreboardJson(url)
+    ));
     const payloads = responses.filter((r) => r.status === "fulfilled").map((r) => r.value);
     // If either the default scoreboard or today's dated scoreboard fails, the
     // other successful responses are still used.
@@ -201,8 +230,25 @@ async function fetchScores() {
     renderScores(scores);
   } catch (err) {
     console.warn("Scores unavailable:", err);
-    renderScores([]);
+    if (!refresh) renderScores([]);
   }
+}
+
+function startScoresAutoRefresh() {
+  const refreshIfVisible = () => {
+    if (document.hidden) return;
+    if (Date.now() - lastScoresFetchAt < SCORES_REFRESH_MS) return;
+    fetchScores(true);
+  };
+  setInterval(() => {
+    if (!document.hidden && Date.now() - lastScoresFetchAt >= SCORES_REFRESH_MS / 2) {
+      fetchScores(true);
+    }
+  }, SCORES_REFRESH_MS);
+  document.addEventListener("visibilitychange", refreshIfVisible);
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) refreshIfVisible();
+  });
 }
 
 
@@ -1091,7 +1137,10 @@ function observeVideosSection() {
 }
 
 // Init
-if (document.getElementById("scores-container")) fetchScores();
+if (document.getElementById("scores-container")) {
+  fetchScores();
+  startScoresAutoRefresh();
+}
 if (document.getElementById("previous-scores-container")) fetchPreviousWeekScores();
 if (document.getElementById("news-container") || document.getElementById("hero")) fetchNews();
 if (document.getElementById("betting-container")) fetchBettingLines();
