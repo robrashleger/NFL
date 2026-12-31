@@ -1664,3 +1664,39 @@ nav a[aria-current="page"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Inline videos in PFH Exclusive articles */
+.exclusive-body .exclusive-video {
+  width: 100%;
+  max-width: 550px;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 1.75rem auto;
+}
+
+.exclusive-body .exclusive-video p {
+  margin-bottom: 0;
+  overflow-wrap: anywhere;
+}
+
+.exclusive-body .exclusive-video p.video-title {
+  font-size: 1.02rem;
+  line-height: 1.35;
+}
+
+.exclusive-body .exclusive-video .x-embed,
+.exclusive-body .exclusive-video blockquote {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.exclusive-body .exclusive-video blockquote {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .exclusive-body .exclusive-video .x-embed {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
