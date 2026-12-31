@@ -178,13 +178,16 @@
     </section>
 
     <!-- Latest Scores -->
-    <section id="scores">
-      <h2>Recent Scores</h2>
+    <section id="scores" aria-labelledby="scores-heading">
+      <div class="home-scores-header">
+        <div class="home-scores-title">
+          <h2 id="scores-heading">Live Scores</h2>
+          <span class="home-scores-live" id="scores-live-badge" hidden>Live now</span>
+        </div>
+        <a class="betting-show-more home-scores-more" href="scores.html">Show More &rarr;</a>
+      </div>
       <div class="card-grid score-grid" id="scores-container">
         <!-- Filled by JS -->
-      </div>
-      <div class="betting-more">
-        <a class="betting-show-more" href="scores.html">Show More &rarr;</a>
       </div>
     </section>
 

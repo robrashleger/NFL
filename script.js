@@ -472,8 +472,14 @@ async function fetchBettingLines() {
 function renderScores(scores) {
   const container = document.getElementById("scores-container");
   if (!container) return;
+  const liveBadge = document.getElementById("scores-live-badge");
+  if (liveBadge) {
+    const liveCount = scores.filter(g => g.live).length;
+    liveBadge.hidden = liveCount === 0;
+    liveBadge.textContent = liveCount + " live now";
+  }
   if (!scores.length) {
-    container.innerHTML = '<p class="meta">No live games or final scores from the past 24 hours.</p>';
+    container.innerHTML = '<p class="meta scores-empty">No live games or final scores from the past 24 hours. <a href="scores.html">See the full scoreboard</a></p>';
     return;
   }
   container.innerHTML = scores.map(g => `
