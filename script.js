@@ -516,6 +516,7 @@ async function fetchBettingLines() {
         spread: odds?.details || "—",
         total: odds?.overUnder != null ? "O/U " + odds.overUnder : "—",
         moneyline: moneylineLabel(odds, away, home),
+        id: event.id,
       };
     });
 
@@ -637,15 +638,17 @@ function renderBetting(lines) {
     container.innerHTML = '<p class="meta">No upcoming betting lines available right now.</p>';
     return;
   }
-  const affiliate = escapeHtml(BETTING_AFFILIATE_URL);
   const limit = bettingLimitFor(container);
   const shown = Number.isFinite(limit) ? lines.slice(0, limit) : lines;
   container.innerHTML = shown.map(g => {
     const total = String(g.total || "—").replace(/^O\/U\s+/i, "");
+    // "Get the Odds" opens this game's betting matchup page on PFH.
+    const matchupHref = /^\d{1,15}$/.test(String(g.id ?? "")) ? "matchup.html?id=" + encodeURIComponent(g.id) : "betting.html";
+    const matchup = escapeHtml(g.matchup);
     return `
     <article class="card betting-card">
       <div class="meta betting-kickoff">${escapeHtml(g.status)}</div>
-      <h3 class="betting-matchup">${escapeHtml(g.matchup)}</h3>
+      <h3 class="betting-matchup"><a class="betting-matchup-link" href="${matchupHref}">${matchup}</a></h3>
       <dl class="betting-odds">
         <div class="betting-odds-row">
           <dt>Spread</dt>
@@ -660,7 +663,7 @@ function renderBetting(lines) {
           <dd>${escapeHtml(g.moneyline)}</dd>
         </div>
       </dl>
-      <a class="betting-cta" href="${affiliate}" target="_blank" rel="noopener noreferrer sponsored">Get the Odds</a>
+      <a class="betting-cta" href="${matchupHref}" aria-label="Get the odds: ${matchup} betting matchup">Get the Odds</a>
     </article>`;
   }).join("");
 }

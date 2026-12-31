@@ -2283,3 +2283,199 @@ html:has(body.boxscore-page) {
     scroll-behavior: auto;
   }
 }
+
+/* Betting matchup page (matchup.html) */
+.betting-matchup .betting-matchup-link {
+  color: inherit;
+  text-decoration: none;
+}
+.betting-matchup .betting-matchup-link:hover,
+.betting-matchup .betting-matchup-link:focus-visible {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.matchup-page .matchup-content { min-width: 0; }
+.matchup-page .matchup-hero .boxscore-points:empty { display: none; }
+.matchup-page .matchup-split { color: var(--muted); font-size: 0.8rem; }
+.matchup-page .matchup-date { color: var(--muted); font-size: 0.85rem; font-weight: 700; }
+.matchup-page .matchup-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+.matchup-page .matchup-facts span { display: flex; flex-direction: column; min-width: 0; }
+.matchup-page .matchup-facts small {
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.matchup-affiliate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.6rem 1.25rem;
+  margin: 1rem 0 0;
+  padding: 1rem 1.25rem;
+  background: var(--navy);
+  color: #fff;
+  border-radius: 8px;
+  border-left: 5px solid var(--accent);
+}
+.matchup-affiliate-copy { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.matchup-affiliate-copy strong { font-size: 1.1rem; }
+.matchup-affiliate-copy span { color: #d6e0ef; font-size: 0.9rem; }
+.matchup-page .matchup-affiliate .matchup-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.6rem;
+  background: var(--accent);
+  color: #fff;
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.matchup-page .matchup-affiliate .matchup-cta:hover,
+.matchup-page .matchup-affiliate .matchup-cta:focus-visible { background: #fff; border-color: #fff; color: var(--accent); }
+.matchup-page .matchup-affiliate .matchup-cta:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.matchup-affiliate-legal {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #c3d0e3;
+  font-size: 0.78rem;
+}
+.matchup-affiliate-legal .betting-disclosure { color: #c3d0e3; margin: 0; display: inline; }
+
+.matchup-boxscore-cta { margin: 0.85rem 0 0; }
+.matchup-box-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.95rem;
+  border: 2px solid var(--navy);
+  border-radius: 6px;
+  color: var(--navy);
+  background: #fff;
+  font-weight: 800;
+  font-size: 0.88rem;
+  text-decoration: none;
+}
+.matchup-box-link:hover, .matchup-box-link:focus-visible { background: var(--navy); color: #fff; }
+
+.matchup-page .matchup-note {
+  margin: -0.4rem 0 0.85rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.matchup-page .matchup-movement { margin: 0.75rem 0 0; font-size: 0.92rem; }
+.matchup-page .matchup-juice { color: var(--muted); font-size: 0.8rem; font-weight: 600; }
+.matchup-page .matchup-odds-table th,
+.matchup-page .matchup-odds-table td { text-align: center; white-space: nowrap; }
+.matchup-page .matchup-odds-table th:first-child,
+.matchup-page .matchup-odds-table td:first-child,
+.matchup-page .matchup-odds-table tbody th { text-align: left; }
+.matchup-page .matchup-odds-table .matchup-current { background: #e7eef8; }
+.matchup-page .matchup-odds-table thead .matchup-current { background: var(--navy-mid); color: #fff; }
+.matchup-page .matchup-records td { text-align: center; }
+
+.matchup-page .matchup-subhead {
+  margin: 1rem 0 0.6rem;
+  color: var(--navy);
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.matchup-page .matchup-subhead:first-of-type { margin-top: 0; }
+
+.matchup-page .matchup-result {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.4rem;
+  padding: 0 0.3rem;
+  border-radius: 4px;
+  font-weight: 800;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+.matchup-page .matchup-result.is-win { background: #dff3e4; color: #176b34; }
+.matchup-page .matchup-result.is-loss { background: #fbe1e5; color: #a50d26; }
+.matchup-page .matchup-result.is-push { background: #e7eef8; color: var(--navy); }
+.matchup-page .matchup-line { color: var(--muted); font-size: 0.82rem; }
+.matchup-page .matchup-games th,
+.matchup-page .matchup-games td { white-space: nowrap; text-align: center; }
+.matchup-page .matchup-games th:first-child,
+.matchup-page .matchup-games td:first-child { text-align: left; }
+.matchup-page .matchup-form-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  margin: 0 0 0.7rem;
+  font-size: 0.88rem;
+}
+.matchup-page .matchup-form-summary span { color: var(--muted); }
+
+.matchup-page .matchup-h2h-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  list-style: none;
+  margin: 0 0 0.9rem;
+  padding: 0;
+}
+.matchup-page .matchup-h2h-summary li {
+  display: flex;
+  flex-direction: column;
+  min-width: 8rem;
+  padding: 0.5rem 0.85rem;
+  background: #f5f8fc;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.matchup-page .matchup-h2h-summary span { color: var(--muted); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+.matchup-page .matchup-h2h-summary strong { font-size: 1.15rem; color: var(--navy); }
+
+.matchup-page .matchup-injury {
+  display: inline-block;
+  padding: 0.05rem 0.45rem;
+  border-radius: 4px;
+  background: #e7eef8;
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+.matchup-page .matchup-injury.is-out { background: #fbe1e5; color: #a50d26; }
+.matchup-page .matchup-injury.is-doubtful { background: #fdebd3; color: #8a4b00; }
+.matchup-page .matchup-injury.is-questionable { background: #fff6cf; color: #6b5600; }
+.matchup-page .matchup-injuries th,
+.matchup-page .matchup-injuries td { text-align: left; }
+.matchup-page .matchup-pos { color: var(--muted); font-weight: 600; font-size: 0.78rem; }
+.matchup-page .matchup-leaders .boxscore-leader-value small { display: block; color: var(--muted); font-weight: 500; font-size: 0.75rem; }
+
+.matchup-page .matchup-predictor { max-width: 640px; }
+.matchup-page .matchup-predictor-labels { display: flex; justify-content: space-between; margin-bottom: 0.4rem; font-size: 0.95rem; }
+.matchup-page .matchup-predictor-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: #e7eef8; }
+.matchup-page .matchup-predictor-away { background: var(--accent); }
+.matchup-page .matchup-predictor-home { background: var(--navy); }
+
+.matchup-page .matchup-source { margin: 1.25rem 0 0; color: var(--muted); font-size: 0.8rem; }
+.matchup-page .boxscore-jump a[data-jump-key="matchup-odds"] { background: var(--navy); color: #fff; }
+
+@media (max-width: 640px) {
+  .matchup-affiliate {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.9rem 1rem;
+  }
+  .matchup-page .matchup-affiliate .matchup-cta { width: 100%; }
+  .matchup-page .matchup-facts { gap: 0.45rem 1rem; }
+  .matchup-page .matchup-h2h-summary li { flex: 1 1 7rem; min-width: 0; }
+}
