@@ -9,6 +9,7 @@ const fallbackScores = [
 // Latest News: curated from NFL stories trending on X, Thursday morning Dec 31, 2026 (Week 17).
 // Each item links to a verified article, with a different outlet for each story.
 const fallbackNews = [
+  { title: "Is the Pro Bowl Selection Process Flawed? Examining the 2026 NFC Snubs and Surprises", date: "Dec 31, 2026", source: "PFH Exclusive", url: "exclusives/pro-bowl-snubs-2026-hubbard-love-williams.html", image: "https://a57.foxsports.com/statics.foxsports.com/www.foxsports.com/content/uploads/2026/12/1294/728/16x9-21-1.jpg?ve=1&tl=1" },
   { title: "Cardinals fire GM Monti Ossenfort after 19-47 run before season even ends", date: "Dec 29, 2026", source: "NFL.com", url: "https://www.nfl.com/news/cardinals-fire-gm-monti-ossenfort-after-three-plus-seasons-with-team", image: "https://static.www.nfl.com/image/upload/t_editorial_landscape_12_desktop/league/zqavmxitw7lrd6ik72u1" },
   { title: "Bills-Broncos Christmas game draws 36 million viewers, the most-streamed NFL game ever on Netflix", date: "Dec 30, 2026", source: "Variety", url: "https://variety.com/2026/tv/news/bills-broncos-christmas-game-netflix-viewership-record-1236986544/" },
   { title: "Packers LB Zaire Franklin fined $17,911, not suspended, for grabbing Kyle Monangai's leg after play", date: "Dec 30, 2026", source: "NBC Sports", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/zaire-franklin-fined-17-911-for-grabbing-kyle-monangais-leg-after-play" },
@@ -222,7 +223,11 @@ function renderHero(story) {
 
   if (titleEl) titleEl.textContent = story.title || "Week in the NFL";
 
-  const meta = [story.source, story.date].filter(Boolean).join(" • ");
+  const exclusive = story.source === "PFH Exclusive";
+  const kickerEl = hero.querySelector(".hero-kicker");
+  if (kickerEl) kickerEl.textContent = exclusive ? "PFH Exclusive" : "Top Story";
+
+  const meta = [exclusive ? "" : story.source, story.date].filter(Boolean).join(" • ");
   if (metaEl) metaEl.textContent = meta || "Latest scores, standings, and top stories — updated regularly.";
 
   const url = story.url && story.url !== "#" ? story.url : "";
