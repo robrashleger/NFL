@@ -327,12 +327,33 @@
 
     html += '<div class="boxscore-end"><a class="back-home" href="scores.html">&larr; Back to NFL scores</a>' + espnLink() + '</div>';
 
+    // Only link to sections that are actually rendered for this game.
+    const jumpLinks = [
+      ["boxscore-team-stats", "Team Stats"],
+      ["boxscore-scoring", "Scoring"],
+      ["boxscore-leaders", "Player Leaders"],
+      ["boxscore-player-stats", "Player Stats"],
+    ].filter(([key]) => html.includes('<section class="boxscore-section" id="' + key + '">'));
+    if (jumpLinks.length) {
+      const heroEnd = '</section>' + '<p class="boxscore-notice"';
+      const jumpNav = '<nav class="boxscore-jump" aria-label="Box score sections">' +
+        jumpLinks.map(([key, label]) => '<a href="#' + key + '" data-jump-key="' + key + '">' + e(label) + '</a>').join("") +
+        '</nav>';
+      html = html.replace(heroEnd, '</section>' + jumpNav + '<p class="boxscore-notice"');
+    }
+
+    const siteHeader = document.querySelector("body > header");
+    if (siteHeader) {
+      root.style.setProperty("--boxscore-header-offset", (Math.ceil(siteHeader.getBoundingClientRect().height) + 12) + "px");
+    }
+
     // Keep open sections, horizontal table positions, and keyboard focus across live updates.
     const open = new Set(Array.from(root.querySelectorAll("details[open]")).map((d) => d.dataset.detailKey));
     const scrolls = new Map(Array.from(root.querySelectorAll("[data-scroll-key]")).map((d) => [d.dataset.scrollKey, d.scrollLeft]));
     const active = document.activeElement;
     const focusKey = active && root.contains(active) ? active.dataset.scrollKey || active.dataset.detailKey : null;
     const summaryFocus = active?.tagName === "SUMMARY" ? active.parentElement?.dataset.detailKey : null;
+    const jumpFocus = active && root.contains(active) ? active.dataset.jumpKey : null;
     root.innerHTML = html;
     root.querySelectorAll("details").forEach((d) => {
       if (open.has(d.dataset.detailKey)) d.open = true;
@@ -342,7 +363,16 @@
       if (scrolls.has(d.dataset.scrollKey)) d.scrollLeft = scrolls.get(d.dataset.scrollKey);
       if (focusKey && d.dataset.scrollKey === focusKey) d.focus({ preventScroll: true });
     });
+    if (jumpFocus) {
+      Array.from(root.querySelectorAll("[data-jump-key]")).find((a) => a.dataset.jumpKey === jumpFocus)?.focus({ preventScroll: true });
+    }
   }
+
+  // Keep jump targets below the sticky site header when the viewport changes.
+  window.addEventListener("resize", () => {
+    const siteHeader = document.querySelector("body > header");
+    if (siteHeader) root.style.setProperty("--boxscore-header-offset", (Math.ceil(siteHeader.getBoundingClientRect().height) + 12) + "px");
+  });
 
   function shouldRefresh() {
     if (!validId) return false;
@@ -381,8 +411,15 @@
         error.status = 404;
         throw error;
       }
+      const firstRender = !current;
       render(data);
       current = data;
+      // Follow a direct link to a section once the asynchronously loaded game is rendered.
+      if (firstRender && window.location.hash) {
+        const targetId = window.location.hash.slice(1);
+        const target = Array.from(root.querySelectorAll(".boxscore-section[id]")).find((s) => s.id === targetId);
+        if (target) target.scrollIntoView({ behavior: "auto", block: "start" });
+      }
     } catch (err) {
       console.warn("Box score unavailable:", err);
       if (current) {
