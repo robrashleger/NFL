@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://site.api.espn.com" crossorigin />
   <link rel="dns-prefetch" href="https://site.api.espn.com" />
   <link rel="dns-prefetch" href="https://nbcsports.brightspotcdn.com" />
-  <link rel="stylesheet" href="styles.css?v=discipline-20270101-bengals" />
+  <link rel="stylesheet" href="styles.css?v=nav-20270101" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -155,13 +155,42 @@
     <a href="#" class="logo">
       <img src="assets/logo.svg?v=pfu-v3" alt="Pro Football Uncensored" width="290" height="206" decoding="async" fetchpriority="high" />
     </a>
-    <nav aria-label="Primary">
-      <a href="#scores">Scores</a>
-      <a href="#betting">Betting</a>
-      <a href="#news">News</a>
-      <a href="#standings">Standings</a>
-      <a href="players.html">Stats</a>
-    </nav>
+    <nav class="site-nav" aria-label="Primary">
+    <button type="button" class="nav-burger" aria-expanded="false" aria-controls="nav-menu"><span class="nav-burger-bars" aria-hidden="true"></span>Menu</button>
+    <ul class="nav-menu" id="nav-menu">
+      <li class="nav-item"><a href="scores.html">Scores</a></li>
+      <li class="nav-item nav-has-sub">
+        <button type="button" class="nav-sub-toggle" aria-expanded="false" aria-controls="nav-sub-betting">Betting <span class="nav-caret" aria-hidden="true">&#9662;</span></button>
+        <ul class="nav-sub" id="nav-sub-betting">
+          <li><a href="betting.html">Betting Lines</a></li>
+          <li><a href="sportsbooks.html">Sportsbooks</a></li>
+        </ul>
+      </li>
+      <li class="nav-item nav-has-sub">
+        <button type="button" class="nav-sub-toggle" aria-expanded="false" aria-controls="nav-sub-news">News <span class="nav-caret" aria-hidden="true">&#9662;</span></button>
+        <ul class="nav-sub" id="nav-sub-news">
+          <li><a href="index.html#news" aria-current="page">Latest News</a></li>
+          <li><a href="exclusives/index.html">PFU Exclusives</a></li>
+        </ul>
+      </li>
+      <li class="nav-item"><a href="index.html#standings">Standings</a></li>
+      <li class="nav-item nav-has-sub">
+        <button type="button" class="nav-sub-toggle" aria-expanded="false" aria-controls="nav-sub-stats">Stats <span class="nav-caret" aria-hidden="true">&#9662;</span></button>
+        <ul class="nav-sub" id="nav-sub-stats">
+          <li><a href="players.html">Player Stats</a></li>
+          <li><a href="advanced.html">Advanced Stats</a></li>
+        </ul>
+      </li>
+      <li class="nav-item nav-has-sub">
+        <button type="button" class="nav-sub-toggle" aria-expanded="false" aria-controls="nav-sub-salaries">Salaries <span class="nav-caret" aria-hidden="true">&#9662;</span></button>
+        <ul class="nav-sub" id="nav-sub-salaries">
+          <li><a href="salaries.html">Player Salaries</a></li>
+          <li><a href="coaches.html">Coach Salaries</a></li>
+        </ul>
+      </li>
+      <li class="nav-item"><a href="discipline.html"><span class="nav-long">Discipline Tracker</span><span class="nav-short">Discipline</span></a></li>
+    </ul>
+  </nav>
   </div>
 </header>
 
@@ -192,37 +221,34 @@
       </div>
     </section>
 
-    <!-- News: stacked top stories + recent posts on X -->
+    <!-- News: Latest News and What's Up side by side, On X posts in a grid below -->
     <section id="news">
-      <h2>Latest News</h2>
-      <div class="news-layout">
-        <div class="news-main">
+      <div class="home-duo">
+        <div class="news-main home-duo-col">
+          <h2>Latest News</h2>
           <h3 class="news-col-title">Top Stories</h3>
           <div class="news-list" id="news-container">
             <!-- Filled by JS from fallbackNews -->
           </div>
         </div>
-        <aside class="news-side" aria-labelledby="x-posts-heading">
-          <h3 class="news-col-title" id="x-posts-heading">On X</h3>
-          <div class="x-posts" id="x-posts-container">
-            <!-- Filled by JS from recentXPosts -->
+        <div class="news-main whats-up-list home-duo-col" id="whats-up">
+          <h2>What's Up</h2>
+          <h3 class="news-col-title">Opinion &amp; Analysis</h3>
+          <div class="news-list" id="whats-up-container">
+            <!-- Filled by JS from whatsUpStories -->
           </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- What's Up: recent NFL opinion, analysis, and columns -->
-    <section id="whats-up">
-      <h2>What's Up</h2>
-      <div class="news-main whats-up-list">
-        <h3 class="news-col-title">Opinion &amp; Analysis</h3>
-        <div class="news-list" id="whats-up-container">
-          <!-- Filled by JS from whatsUpStories -->
         </div>
       </div>
+      <aside class="news-side onx-block" aria-labelledby="x-posts-heading">
+        <h3 class="news-col-title" id="x-posts-heading">On X</h3>
+        <div class="x-posts" id="x-posts-container">
+          <!-- Filled by JS from recentXPosts -->
+        </div>
+      </aside>
     </section>
 
     <!-- PFU Exclusive: original investigative-style reporting -->
+    <div class="home-duo home-duo-callouts">
     <section id="exclusives">
       <h2>PFU Exclusive</h2>
       <article class="exclusive-feature">
@@ -243,7 +269,7 @@
       </div>
       <a class="betting-show-more" href="discipline.html">Open the tracker &rarr;</a>
     </aside>
-
+    </div>
 
     <section id="betting">
       <h2>Betting Lines</h2>
@@ -301,6 +327,7 @@
     </div>
   </footer>
 
-  <script src="script.js?v=videos-onx-20270101" defer></script>
+  <script src="script.js?v=compact-20270101" defer></script>
+  <script src="nav.js?v=nav-20270101" defer></script>
 </body>
 </html>

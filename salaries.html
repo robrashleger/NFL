@@ -24,7 +24,7 @@
   <meta name="twitter:title" content="NFL Player Salaries 2026: Contracts, Cap Hits and Cash | PFU" />
   <meta name="twitter:description" content="Every NFL player contract for the 2026 season: 2026 cap hit, base salary, cash, total value, guaranteed money, average per year and free-agency year. Sort, filter by team and position, and compare team payrolls." />
   <meta name="twitter:image" content="https://robrashleger.github.io/NFL/assets/og-image.png?v=pfu-v3" />
-  <link rel="stylesheet" href="styles.css?v=salaries-20270101" />
+  <link rel="stylesheet" href="styles.css?v=nav-20270101" />
 </head>
 <body class="discipline-page salary-page">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -33,25 +33,59 @@
     <a href="index.html" class="logo">
       <img src="assets/logo.svg?v=pfu-v3" alt="Pro Football Uncensored" width="290" height="206" decoding="async" fetchpriority="high" />
     </a>
-    <nav aria-label="Primary">
-      <a href="scores.html">Scores</a>
-      <a href="betting.html">Betting</a>
-      <a href="index.html#news">News</a>
-      <a href="index.html#standings">Standings</a>
-      <a href="players.html">Stats</a>
-    </nav>
+    <nav class="site-nav" aria-label="Primary">
+    <button type="button" class="nav-burger" aria-expanded="false" aria-controls="nav-menu"><span class="nav-burger-bars" aria-hidden="true"></span>Menu</button>
+    <ul class="nav-menu" id="nav-menu">
+      <li class="nav-item"><a href="scores.html">Scores</a></li>
+      <li class="nav-item nav-has-sub">
+        <button type="button" class="nav-sub-toggle" aria-expanded="false" aria-controls="nav-sub-betting">Betting <span class="nav-caret" aria-hidden="true">&#9662;</span></button>
+        <ul class="nav-sub" id="nav-sub-betting">
+          <li><a href="betting.html">Betting Lines</a></li>
+          <li><a href="sportsbooks.html">Sportsbooks</a></li>
+        </ul>
+      </li>
+      <li class="nav-item nav-has-sub">
+        <button type="button" class="nav-sub-toggle" aria-expanded="false" aria-controls="nav-sub-news">News <span class="nav-caret" aria-hidden="true">&#9662;</span></button>
+        <ul class="nav-sub" id="nav-sub-news">
+          <li><a href="index.html#news">Latest News</a></li>
+          <li><a href="exclusives/index.html">PFU Exclusives</a></li>
+        </ul>
+      </li>
+      <li class="nav-item"><a href="index.html#standings">Standings</a></li>
+      <li class="nav-item nav-has-sub">
+        <button type="button" class="nav-sub-toggle" aria-expanded="false" aria-controls="nav-sub-stats">Stats <span class="nav-caret" aria-hidden="true">&#9662;</span></button>
+        <ul class="nav-sub" id="nav-sub-stats">
+          <li><a href="players.html">Player Stats</a></li>
+          <li><a href="advanced.html">Advanced Stats</a></li>
+        </ul>
+      </li>
+      <li class="nav-item nav-has-sub is-active">
+        <button type="button" class="nav-sub-toggle" aria-expanded="false" aria-controls="nav-sub-salaries">Salaries <span class="nav-caret" aria-hidden="true">&#9662;</span></button>
+        <ul class="nav-sub" id="nav-sub-salaries">
+          <li><a href="salaries.html" aria-current="page">Player Salaries</a></li>
+          <li><a href="coaches.html">Coach Salaries</a></li>
+        </ul>
+      </li>
+      <li class="nav-item"><a href="discipline.html"><span class="nav-long">Discipline Tracker</span><span class="nav-short">Discipline</span></a></li>
+    </ul>
+  </nav>
   </div>
 </header>
 
   <main class="container" id="main-content">
     <div class="ps-top"><a class="back-home" href="players.html">&larr; Back to Stats</a></div>
+    <nav class="sal-toggle" aria-label="Salary pages">
+        <a href="salaries.html" aria-current="page">Players</a>
+        <a href="coaches.html">Coaches &amp; league office</a>
+      </nav>
 
     <section class="ps-panel dt-intro" aria-labelledby="sal-title">
       <p class="ps-kicker">Follow the Money</p>
       <h1 id="sal-title">NFL Player Salaries: 2026 Contracts</h1>
       <p class="ps-updated" id="sal-updated">Loading&hellip;</p>
-      <p class="dt-lede">Who gets paid, and how much of it counts against the cap. This page lists every player under contract for the 2026 season, including practice squads and injured reserve, with cap hits, cash, guarantees and contract terms from Over The Cap. Follow the money, compare teams and judge for yourself.</p>
+      <p class="dt-lede">Who gets paid, and how much of it counts against the cap. This page lists every player under contract for the 2026 season, including practice squads and injured reserve, with cap hits, cash, guarantees and contract terms from Over The Cap, plus the agents and agencies Spotrac lists for them. Follow the money, compare teams and judge for yourself.</p>
       <p class="sal-coverage" id="sal-coverage"></p>
+      <p class="sal-coverage" id="sal-agent-coverage"></p>
       <p class="sal-links"><a href="coaches.html">Coach &amp; league-office pay &rarr;</a> <a href="discipline.html">Discipline Tracker &rarr;</a></p>
     </section>
 
@@ -77,7 +111,7 @@
       <form class="ps-filters sal-filters" id="sal-filters" role="search" aria-label="Filter player salaries">
         <label class="ps-field ps-field-search">
           <span>Search</span>
-          <input type="search" id="sal-search" placeholder="Player name" autocomplete="off" enterkeyhint="search" />
+          <input type="search" id="sal-search" placeholder="Player, team, agent or agency" autocomplete="off" enterkeyhint="search" />
         </label>
         <label class="ps-field">
           <span>Team</span>
@@ -96,6 +130,10 @@
             <option value="ps">Practice squad</option>
             <option value="nops">All except practice squad</option>
           </select>
+        </label>
+        <label class="ps-field">
+          <span>Agency</span>
+          <select id="sal-agency"><option value="">All agencies</option></select>
         </label>
         <button type="button" class="ps-reset" id="sal-reset">Reset filters</button>
       </form>
@@ -120,6 +158,16 @@
       <div class="ps-table-wrap sal-teams-wrap" id="sal-teams" role="region" aria-label="Team payroll totals" tabindex="0"></div>
     </section>
 
+    <section class="ps-panel" aria-labelledby="sal-agencies-title">
+      <h2 id="sal-agencies-title" class="dt-h2">Top Agencies</h2>
+      <p class="dt-text">Which agencies represent the most money. Clients are players under contract for 2026, and contract value is the total value of each client's current contract. These totals are based on listed representation only: players whose agent or agency is not listed, players who represent themselves, and players with a named agent but no agency listed are not counted. Spotrac lists some CAA clients under "CAA Sports" and others under "CAA Football"; they are grouped together here as CAA Football. Select an agency name to see its clients in the table above.</p>
+      <p class="sal-coverage" id="sal-agencies-note"></p>
+      <div class="ps-table-wrap sal-teams-wrap" id="sal-agencies" role="region" aria-label="Top agencies by client contract value" tabindex="0" aria-busy="true"></div>
+      <div class="ps-more" id="sal-agencies-more" hidden>
+        <button type="button" id="sal-agencies-more-btn">Show all agencies</button>
+      </div>
+    </section>
+
     <section class="ps-panel dt-method" aria-labelledby="sal-method-title">
       <h2 id="sal-method-title" class="dt-h2">Methodology &amp; Sources</h2>
       <ul class="dt-list">
@@ -132,12 +180,14 @@
         <li><strong>Free agency.</strong> The free-agency year and type (UFA, RFA, ERFA, SFA, or Void for contracts with void years) listed on the player's Over The Cap page.</li>
         <li><strong>Cross-check.</strong> Checked against Spotrac on Jan. 1, 2027: Spotrac's top 100 players by 2026 cap hit, its top 100 by 2026 cash, its 100 largest contracts, and full Spotrac cap pages for 10 teams. Most cap hits match within a few thousand dollars; Spotrac's figures often include small amounts such as incentives. Larger differences are listed below.</li>
         <li><strong>Differences found.</strong> Cap hit: Dak Prescott (OTC $43,508,430, Spotrac $44,599,405), Deshaun Watson (OTC $40,959,128, Spotrac $40,227,962), Jalen Ramsey (OTC $19,500,000, Spotrac $17,229,000), Zach Allen (OTC $20,865,000, Spotrac $16,479,720), Jaylon Johnson (OTC $24,700,000, Spotrac $24,502,380), Calvin Ridley (OTC $15,410,000, Spotrac $15,204,760), Dion Dawkins (OTC $19,525,959, Spotrac $19,385,958), Charvarius Ward (OTC $20,006,666, Spotrac $19,889,047), Brian O'Neill (OTC $14,643,892, Spotrac $14,743,892) and Jordan Mailata (OTC $15,855,233, Spotrac $15,902,295). Contract value and average: Patrick Mahomes (OTC $448 million, $64 million APY; Spotrac $504.75 million, $63.09 million), Myles Garrett (OTC $160 million; Spotrac $208.2 million), Trent Williams (OTC $50 million; Spotrac $103 million), Jonathan Greenard, Terry McLaurin, Calvin Ridley and Jalen Ramsey also differ, which usually reflects how each site counts restructured or extended deals. Cash: Baker Mayfield (OTC $50,000,000, Spotrac $37,002,040) and Aaron Donald (OTC $20,000,000, Spotrac $23,705,000). Base salaries for some injured-reserve and practice-squad players differ between the two sites, often because one shows a prorated amount. This page uses Over The Cap's figures throughout.</li>
+        <li><strong>Agents and agencies.</strong> Agent and agency names come from Spotrac, collected Jan. 1, 2027: Spotrac's NFL agents table, plus each player's own Spotrac page where the agents table did not list him. Players were matched by name and team, and uncertain matches were checked against the player's college. 2,545 of the 2,613 players have an agent or agency listed, including 16 who are listed as representing themselves. That covers 499 of the 500 players with the highest average salary per year and 1,689 of the 1,696 active-roster players. The other 68 show &#8220;Not listed&#8221; because Spotrac names no agent or the match could not be confirmed. 127 players have a named agent but no agency listed. Jayden Daniels' agent, Regina Jackson, comes from NBC Sports' ProFootballTalk. Representation can change, and Spotrac's listings can lag.</li>
         <li><strong>Known limits.</strong> Justin Joly (Titans) and Jalen McMurray (Titans practice squad) are on team cap pages but not on Over The Cap's contracts table, so their contract terms come from their player pages; Joly's page has no 2026 cash figure or free-agency year, and Haskins' page has no free-agency year. Over The Cap's own team pages and player pages disagree slightly on the 2026 cap hit for eight players; the team page figure is used. Contracts change with signings, restructures and releases, so figures are a snapshot.</li>
       </ul>
       <h3 class="dt-h3">Sources</h3>
       <ul class="dt-list">
         <li><a href="https://overthecap.com/contracts" target="_blank" rel="noopener noreferrer">Over The Cap: NFL contracts table</a></li>
         <li><a href="https://overthecap.com/salary-cap/kansas-city-chiefs/" target="_blank" rel="noopener noreferrer">Over The Cap: team salary cap pages</a> (one per team)</li>
+        <li><a href="https://www.spotrac.com/nfl/agents/" target="_blank" rel="noopener noreferrer">Spotrac: NFL agents</a> and Spotrac player pages (agents and agencies)</li>
         <li><a href="https://www.spotrac.com/nfl/rankings/player/_/year/2026/sort/cap_total" target="_blank" rel="noopener noreferrer">Spotrac: 2026 NFL cap hit rankings</a> and <a href="https://www.spotrac.com/nfl/contracts/average" target="_blank" rel="noopener noreferrer">Spotrac: NFL contracts</a> (cross-check)</li>
       </ul>
       <p class="ps-note">Data file: <a href="data/player-salaries-2026.json">data/player-salaries-2026.json</a>.</p>
@@ -151,6 +201,7 @@
     </div>
   </footer>
 
-  <script src="salaries.js?v=20270101" defer></script>
+  <script src="salaries.js?v=agents-20270101" defer></script>
+  <script src="nav.js?v=nav-20270101" defer></script>
 </body>
 </html>

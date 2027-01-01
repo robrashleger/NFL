@@ -21,7 +21,7 @@
     return data.coaches.filter(function (c) {
       if (state.show === "reported" && c.salary == null) return false;
       if (state.show === "unreported" && c.salary != null) return false;
-      if (q && [c.coach, c.team, c.teamName].join(" ").toLowerCase().indexOf(q) === -1) return false;
+      if (q && [c.coach, c.team, c.teamName, c.agent || "", c.agency || ""].join(" ").toLowerCase().indexOf(q) === -1) return false;
       return true;
     });
   }
@@ -32,8 +32,16 @@
     ["since", "Head coach since"],
     ["salary", "Reported annual salary"],
     ["contract", "Contract (as reported)"],
-    ["source", "Source"]
+    ["source", "Source"],
+    ["agent", "Agent (as reported)"],
+    ["agency", "Agency"]
   ];
+
+  function agentSortVal(c, k) {
+    if (!c.agentReported) return null;
+    if (k === "agent") return c.agent === "Not named" ? null : c.agent;
+    return c.agency || null;
+  }
 
   function sorted(rows) {
     var k = state.sort, dir = state.dir === "asc" ? 1 : -1;
@@ -41,6 +49,7 @@
       var va, vb;
       if (k === "salary" || k === "since") { va = a[k]; vb = b[k]; }
       else if (k === "team") { va = a.teamName.toLowerCase(); vb = b.teamName.toLowerCase(); }
+      else if (k === "agent" || k === "agency") { va = agentSortVal(a, k); vb = agentSortVal(b, k); }
       else { va = String(a[k] || "").toLowerCase(); vb = String(b[k] || "").toLowerCase(); }
       var na = va == null || va === "", nb = vb == null || vb === "";
       if (na && nb) return a.coach.localeCompare(b.coach);
@@ -72,6 +81,14 @@
     }).join("");
   }
 
+  function agentCell(c) {
+    if (!c.agentReported) return '<span class="co-unreported">Not publicly reported</span>';
+    var name = c.agent === "Not named" ? '<span class="co-unreported">Agent not named</span>' : '<span class="co-reported">' + esc(c.agent) + "</span>";
+    var src = c.agentSourceUrl ? '<span class="co-agent-src"><a href="' + esc(c.agentSourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(c.agentSource) + "</a></span>" : "";
+    var note = c.agentNote ? '<span class="dt-note">' + esc(c.agentNote) + "</span>" : "";
+    return name + src + note;
+  }
+
   function render() {
     var rows = sorted(filtered());
     var wrap = $("co-table-wrap");
@@ -96,6 +113,8 @@
         '<td class="dt-num co-sal">' + sal + note + "</td>" +
         "<td>" + (c.contract ? esc(c.contract) : '<span class="co-unreported">Not reported</span>') + "</td>" +
         '<td class="co-src">' + src + "</td>" +
+        '<td class="co-agent">' + agentCell(c) + "</td>" +
+        "<td>" + (c.agentReported ? (c.agency ? esc(c.agency) : '<span class="co-unreported">Not reported</span>') : '<span class="co-unreported">Not publicly reported</span>') + "</td>" +
         "</tr>";
     }).join("");
     wrap.innerHTML = '<table class="ps-table dt-table co-table"><thead><tr>' + head + "</tr></thead><tbody>" + body + "</tbody></table>";

@@ -24,7 +24,7 @@
   <meta name="twitter:title" content="NFL Head Coach Salaries 2026: Reported Pay and Roger Goodell's Compensation | PFU" />
   <meta name="twitter:description" content="Reported 2026 salaries for all 32 NFL head coaches, with sources, plus Roger Goodell's reported compensation. The NFL does not disclose coach salaries; figures are based on media reports." />
   <meta name="twitter:image" content="https://robrashleger.github.io/NFL/assets/og-image.png?v=pfu-v3" />
-  <link rel="stylesheet" href="styles.css?v=salaries-20270101" />
+  <link rel="stylesheet" href="styles.css?v=nav-20270101" />
 </head>
 <body class="discipline-page salary-page">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -33,18 +33,51 @@
     <a href="index.html" class="logo">
       <img src="assets/logo.svg?v=pfu-v3" alt="Pro Football Uncensored" width="290" height="206" decoding="async" fetchpriority="high" />
     </a>
-    <nav aria-label="Primary">
-      <a href="scores.html">Scores</a>
-      <a href="betting.html">Betting</a>
-      <a href="index.html#news">News</a>
-      <a href="index.html#standings">Standings</a>
-      <a href="players.html">Stats</a>
-    </nav>
+    <nav class="site-nav" aria-label="Primary">
+    <button type="button" class="nav-burger" aria-expanded="false" aria-controls="nav-menu"><span class="nav-burger-bars" aria-hidden="true"></span>Menu</button>
+    <ul class="nav-menu" id="nav-menu">
+      <li class="nav-item"><a href="scores.html">Scores</a></li>
+      <li class="nav-item nav-has-sub">
+        <button type="button" class="nav-sub-toggle" aria-expanded="false" aria-controls="nav-sub-betting">Betting <span class="nav-caret" aria-hidden="true">&#9662;</span></button>
+        <ul class="nav-sub" id="nav-sub-betting">
+          <li><a href="betting.html">Betting Lines</a></li>
+          <li><a href="sportsbooks.html">Sportsbooks</a></li>
+        </ul>
+      </li>
+      <li class="nav-item nav-has-sub">
+        <button type="button" class="nav-sub-toggle" aria-expanded="false" aria-controls="nav-sub-news">News <span class="nav-caret" aria-hidden="true">&#9662;</span></button>
+        <ul class="nav-sub" id="nav-sub-news">
+          <li><a href="index.html#news">Latest News</a></li>
+          <li><a href="exclusives/index.html">PFU Exclusives</a></li>
+        </ul>
+      </li>
+      <li class="nav-item"><a href="index.html#standings">Standings</a></li>
+      <li class="nav-item nav-has-sub">
+        <button type="button" class="nav-sub-toggle" aria-expanded="false" aria-controls="nav-sub-stats">Stats <span class="nav-caret" aria-hidden="true">&#9662;</span></button>
+        <ul class="nav-sub" id="nav-sub-stats">
+          <li><a href="players.html">Player Stats</a></li>
+          <li><a href="advanced.html">Advanced Stats</a></li>
+        </ul>
+      </li>
+      <li class="nav-item nav-has-sub is-active">
+        <button type="button" class="nav-sub-toggle" aria-expanded="false" aria-controls="nav-sub-salaries">Salaries <span class="nav-caret" aria-hidden="true">&#9662;</span></button>
+        <ul class="nav-sub" id="nav-sub-salaries">
+          <li><a href="salaries.html">Player Salaries</a></li>
+          <li><a href="coaches.html" aria-current="page">Coach Salaries</a></li>
+        </ul>
+      </li>
+      <li class="nav-item"><a href="discipline.html"><span class="nav-long">Discipline Tracker</span><span class="nav-short">Discipline</span></a></li>
+    </ul>
+  </nav>
   </div>
 </header>
 
   <main class="container" id="main-content">
     <div class="ps-top"><a class="back-home" href="players.html">&larr; Back to Stats</a></div>
+    <nav class="sal-toggle" aria-label="Salary pages">
+        <a href="salaries.html">Players</a>
+        <a href="coaches.html" aria-current="page">Coaches &amp; league office</a>
+      </nav>
 
     <section class="ps-panel dt-intro" aria-labelledby="co-title">
       <p class="ps-kicker">Follow the Money</p>
@@ -66,7 +99,7 @@
       <form class="ps-filters co-filters" id="co-filters" role="search" aria-label="Search coaches">
         <label class="ps-field ps-field-search">
           <span>Search</span>
-          <input type="search" id="co-search" placeholder="Coach or team" autocomplete="off" enterkeyhint="search" />
+          <input type="search" id="co-search" placeholder="Coach, team, agent or agency" autocomplete="off" enterkeyhint="search" />
         </label>
         <label class="ps-field">
           <span>Show</span>
@@ -100,6 +133,7 @@
         <li><strong>Reported figures.</strong> Coach salaries are estimates of average annual pay reported by media outlets, usually when a deal is signed, and usually before incentives. Each figure is labeled &#8220;reported&#8221; and linked to its source and date. Where reports differ, the note on the row says so.</li>
         <li><strong>Not publicly reported.</strong> Shown when no credible report with a named source was found. Estimates from sites that don&#8217;t name their source, or that give only a wide range, are not used.</li>
         <li><strong>Head coaches.</strong> All 32 head coaches as of Jan. 1, 2027. No head coach was fired or replaced by an interim coach during the 2026 regular season, according to <a href="https://legionreport.com/nfl-coaching-vacancies/" target="_blank" rel="noopener noreferrer">Legion Report&#8217;s vacancy tracker</a> (Dec. 26, 2026). Coordinators are not included because their pay is reported even less often.</li>
+        <li><strong>Agents.</strong> Coach agents and agencies are listed only where a media report names them, with the source and date linked on each row. 19 of the 32 head coaches have a reported agent or agency. Some of those reports are from earlier years (2021 to 2024), and the row note says so; representation can change. Where no credible report was found, the row says &#8220;Not publicly reported.&#8221; Coach agents are reported far less often than player agents, and the NFL does not publish them.</li>
         <li><strong>Commissioner.</strong> Goodell&#8217;s pay was public in the league office&#8217;s tax filings until the league gave up its tax-exempt status. Later figures come from reporting. His current compensation is not public.</li>
       </ul>
       <h3 class="dt-h3">Sources</h3>
@@ -112,6 +146,13 @@
         <li><a href="https://www.espn.com/nfl/story/_/id/16654205/roger-goodell-made-32-million-compensation-2015" target="_blank" rel="noopener noreferrer">ESPN: Roger Goodell made $32 million in compensation for 2015</a></li>
         <li><a href="https://www.si.com/nfl/2021/10/29/roger-goodell-salary-nearly-128-million-over-two-years" target="_blank" rel="noopener noreferrer">Sports Illustrated: Goodell&#8217;s salary nearly $128M over two years</a></li>
         <li><a href="https://www.sportsbusinessjournal.com/Articles/2026/09/06/nfl-extends-roger-goodell-through-2031/" target="_blank" rel="noopener noreferrer">Sports Business Journal: NFL extends Roger Goodell through 2031</a></li>
+        <li><a href="https://www.sportsbusinessjournal.com/Articles/2026/02/06/athletes-first-reps-most-coaches-in-nfl-coaching-carousel/" target="_blank" rel="noopener noreferrer">Sports Business Journal: Athletes First reps most coaches in NFL coaching carousel (Feb. 6, 2026)</a></li>
+        <li><a href="https://www.sportsbusinessjournal.com/Journal/Issues/2022/02/14/Insiders/Labor-and-Agents/" target="_blank" rel="noopener noreferrer">Sports Business Journal: Coaches agent Bob LaMonte (Feb. 14, 2022)</a></li>
+        <li><a href="https://www.ksl.com/article/50869818/agent-bob-lamonte-goes-for-7-straight-super-bowl-wins-by-his-coach-or-gm-clients" target="_blank" rel="noopener noreferrer">Associated Press via KSL.com: Agent Bob LaMonte (Feb. 7, 2024)</a></li>
+        <li><a href="https://www.espn.com/nfl/story/_/id/43439332/nfl-coaching-carousel-2025-agents-package-deals-consultants-goodell-concern" target="_blank" rel="noopener noreferrer">ESPN: How agents impact coaching searches (2025)</a></li>
+        <li><a href="https://www.si.com/nfl/chargers/onsi/news/chargers-news-bolts-hc-target-jim-harbaugh-hires-nfl-agent-rks97" target="_blank" rel="noopener noreferrer">Sports Illustrated: Jim Harbaugh hires agent Don Yee, citing ESPN&#8217;s Adam Schefter (Jan. 2024)</a></li>
+        <li><a href="https://www.si.com/nfl/bears/onsi/news/ben-johnson-agent-makes-chicago-bears-coaching-job-official-with-this-epic-tweet" target="_blank" rel="noopener noreferrer">Sports Illustrated: Ben Johnson&#8217;s agency Priority Sports (Jan. 2025)</a></li>
+        <li><a href="https://www.sportsbusinessjournal.com/Journal/Issues/2022/04/11/Insiders/Labor-and-Agents/" target="_blank" rel="noopener noreferrer">Sports Business Journal: Tony Agnone and Todd Bowles (Apr. 11, 2022)</a></li>
       </ul>
       <p class="ps-note">Data file: <a href="data/coach-salaries-2026.json">data/coach-salaries-2026.json</a>.</p>
     </section>
@@ -124,6 +165,7 @@
     </div>
   </footer>
 
-  <script src="coaches.js?v=20270101" defer></script>
+  <script src="coaches.js?v=agents-20270101" defer></script>
+  <script src="nav.js?v=nav-20270101" defer></script>
 </body>
 </html>

@@ -3472,3 +3472,238 @@ html:has(body.boxscore-page) {
   .sal-top-grid, .salary-links { grid-template-columns: 1fr; }
   .sal-filters, .co-filters { grid-template-columns: 1fr; }
 }
+
+/* Main nav: Salaries + Discipline Tracker (7 items) */
+.nav-short { display: none; }
+header nav { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; row-gap: 0.35rem; }
+@media (max-width: 1100px) {
+  header nav a { margin-left: 1rem; font-size: 0.88rem; }
+}
+@media (max-width: 860px) {
+  .nav-long { display: none; }
+  .nav-short { display: inline; }
+  header nav a { margin-left: 0.8rem; }
+}
+@media (max-width: 640px) {
+  header nav { justify-content: center; row-gap: 0.45rem; }
+  header nav a { margin: 0 0.5rem; font-size: 0.82rem; }
+}
+.sal-toggle { display: inline-flex; margin: 0.2rem 0 0.9rem; border: 2px solid var(--navy); border-radius: 999px; overflow: hidden; }
+.sal-toggle a { padding: 0.4rem 1.1rem; font-weight: 800; color: var(--navy); text-decoration: none; background: #fff; }
+.sal-toggle a + a { border-left: 2px solid var(--navy); }
+.sal-toggle a[aria-current="page"] { background: var(--navy); color: #fff; }
+.sal-toggle a:hover:not([aria-current="page"]), .sal-toggle a:focus-visible:not([aria-current="page"]) { color: var(--accent); }
+.sal-none { color: var(--muted); font-style: italic; }
+.sal-agent { min-width: 9rem; }
+.sal-agency-btn { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; color: var(--navy); cursor: pointer; text-align: left; }
+.sal-agency-btn:hover, .sal-agency-btn:focus-visible { color: var(--accent); text-decoration: underline; }
+.sal-filters { grid-template-columns: minmax(160px, 1.3fr) minmax(140px, 1fr) minmax(110px, 0.7fr) minmax(160px, 1fr) minmax(160px, 1fr) auto; }
+.co-agent-src { display: block; font-size: 0.78rem; margin-top: 0.15rem; }
+.co-agent-src a { color: var(--navy); }
+
+/* Table layout fixes: coaches, Goodell and player salaries tables */
+.co-table, .salary-page #sal-table-wrap .sal-table { table-layout: fixed; width: 100%; }
+.co-table th, .co-table td, .salary-page #sal-table-wrap .sal-table th, .salary-page #sal-table-wrap .sal-table td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  vertical-align: top;
+  text-align: left;
+  padding: 0.6rem 0.65rem;
+  line-height: 1.35;
+}
+.co-table thead th, .salary-page .sal-table thead th { vertical-align: bottom; padding: 0; }
+.co-table .ps-sort, .salary-page #sal-table-wrap .sal-table .ps-sort { white-space: normal; text-align: left; justify-content: flex-start; align-items: flex-end; line-height: 1.25; padding: 0.55rem 0.65rem; width: 100%; }
+.co-table .dt-num, .salary-page #sal-table-wrap .sal-table .dt-num { text-align: right; }
+.co-table thead th.dt-num .ps-sort, .salary-page #sal-table-wrap .sal-table thead th.dt-num .ps-sort { justify-content: flex-end; text-align: right; }
+.co-table .co-reported, .co-table .co-unreported { white-space: normal; }
+.co-table .dt-note, .salary-page #sal-table-wrap .sal-table .dt-note { max-width: none; }
+.co-table td.co-src, .co-table td.co-agent { font-size: 0.82rem; }
+.co-table td.co-src a, .co-agent-src a { overflow-wrap: anywhere; }
+.co-table td.co-sal { white-space: normal; }
+
+/* coaches table: 8 columns */
+.co-table-wrap .co-table { min-width: 1100px; }
+.co-table-wrap .co-table th:nth-child(1) { width: 12%; }
+.co-table-wrap .co-table th:nth-child(2) { width: 10%; }
+.co-table-wrap .co-table th:nth-child(3) { width: 7%; }
+.co-table-wrap .co-table th:nth-child(4) { width: 14%; }
+.co-table-wrap .co-table th:nth-child(5) { width: 15%; }
+.co-table-wrap .co-table th:nth-child(6) { width: 14%; }
+.co-table-wrap .co-table th:nth-child(7) { width: 16%; }
+.co-table-wrap .co-table th:nth-child(8) { width: 12%; }
+
+/* Goodell table: 4 columns */
+#co-goodell .co-table { min-width: 760px; }
+#co-goodell .co-table th:nth-child(1) { width: 20%; }
+#co-goodell .co-table th:nth-child(2) { width: 18%; }
+#co-goodell .co-table th:nth-child(3) { width: 40%; }
+#co-goodell .co-table th:nth-child(4) { width: 22%; }
+#co-goodell .co-table td { white-space: normal; }
+
+/* player salaries table: 14 columns */
+#sal-table-wrap .sal-table { min-width: 1720px; }
+#sal-table-wrap .sal-table th:nth-child(1) { width: 11%; }
+#sal-table-wrap .sal-table th:nth-child(2) { width: 4.5%; }
+#sal-table-wrap .sal-table th:nth-child(3) { width: 11%; }
+#sal-table-wrap .sal-table th:nth-child(4) { width: 10%; }
+#sal-table-wrap .sal-table th:nth-child(5) { width: 5%; }
+#sal-table-wrap .sal-table th:nth-child(6) { width: 6.5%; }
+#sal-table-wrap .sal-table th:nth-child(7) { width: 7.5%; }
+#sal-table-wrap .sal-table th:nth-child(8) { width: 7.5%; }
+#sal-table-wrap .sal-table th:nth-child(9) { width: 7.5%; }
+#sal-table-wrap .sal-table th:nth-child(10) { width: 7%; }
+#sal-table-wrap .sal-table th:nth-child(11) { width: 7.5%; }
+#sal-table-wrap .sal-table th:nth-child(12) { width: 6%; }
+#sal-table-wrap .sal-table th:nth-child(13) { width: 4.5%; }
+#sal-table-wrap .sal-table th:nth-child(14) { width: 6.5%; }
+#sal-table-wrap .sal-table td.dt-name { min-width: 0; }
+#sal-table-wrap .sal-table td.sal-agent { min-width: 0; }
+
+/* sticky first column when the table scrolls horizontally */
+.co-table-wrap .co-table th:first-child, .co-table-wrap .co-table td:first-child,
+#sal-table-wrap .sal-table th:first-child, #sal-table-wrap .sal-table td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  box-shadow: 1px 0 0 var(--border);
+}
+.co-table-wrap .co-table thead th:first-child, #sal-table-wrap .sal-table thead th:first-child { z-index: 3; }
+.co-table-wrap .co-table td:first-child, #sal-table-wrap .sal-table td:first-child { background: #fff; }
+.co-table-wrap .co-table tbody tr:nth-child(even) > td:first-child, #sal-table-wrap .sal-table tbody tr:nth-child(even) > td:first-child { background: #f5f8fc; }
+.co-table td.dt-num:not(.co-sal), .co-table td.dt-nowrap, .salary-page #sal-table-wrap .sal-table td.dt-num, .salary-page #sal-table-wrap .sal-table td.dt-nowrap { white-space: nowrap; overflow-wrap: normal; }
+.co-table td.dt-name, .salary-page #sal-table-wrap .sal-table td.dt-name, .co-table td[title] { overflow-wrap: normal; }
+
+/* team and agency summary tables: scroll sideways on small screens instead of squashing */
+.sal-teams-wrap table { min-width: 680px; }
+.sal-teams-wrap td, .sal-teams-wrap th { overflow-wrap: normal; }
+
+/* Shared dropdown navigation (nav.js) */
+.site-nav { position: relative; }
+.site-nav .nav-burger { display: none; }
+.site-nav .nav-menu { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 0.2rem 0; }
+.site-nav .nav-item { position: relative; margin: 0; }
+.site-nav .nav-menu a, .site-nav .nav-sub-toggle {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  margin-left: 1.25rem; padding: 0.35rem 0;
+  color: var(--navy); text-decoration: none; font-weight: 700; font-size: 0.95rem;
+  text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap;
+  background: none; border: 0; font-family: inherit; cursor: pointer; line-height: 1.2;
+}
+.site-nav .nav-caret { font-size: 0.7em; transition: transform 0.15s; }
+.site-nav .nav-has-sub.is-open .nav-caret { transform: rotate(180deg); }
+.site-nav .nav-menu a:hover, .site-nav .nav-menu a:focus-visible,
+.site-nav .nav-sub-toggle:hover, .site-nav .nav-sub-toggle:focus-visible,
+.site-nav .nav-has-sub.is-open > .nav-sub-toggle { color: var(--accent); }
+.site-nav .nav-item > a[aria-current="page"], .site-nav .nav-item.is-active > .nav-sub-toggle {
+  color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent);
+}
+.site-nav .nav-sub {
+  list-style: none; margin: 0; padding: 0.35rem 0;
+  position: absolute; top: 100%; left: 1.25rem; min-width: 200px;
+  background: #fff; border: 1px solid var(--border); border-top: 3px solid var(--accent);
+  border-radius: 0 0 8px 8px; box-shadow: 0 10px 24px rgba(11, 31, 58, 0.16);
+  display: none; z-index: 120;
+}
+.site-nav .nav-has-sub.is-open > .nav-sub { display: block; }
+.site-nav .nav-item:last-child .nav-sub, .site-nav .nav-sub.align-right { left: auto; right: 0; }
+.site-nav .nav-has-sub:nth-last-child(-n+2) > .nav-sub { left: auto; right: 0; }
+.site-nav .nav-sub a {
+  display: block; margin: 0; padding: 0.55rem 1rem; font-size: 0.88rem; letter-spacing: 0.3px;
+  color: var(--navy); text-transform: none; font-weight: 700;
+}
+.site-nav .nav-sub a:hover, .site-nav .nav-sub a:focus-visible { background: var(--accent); color: #fff; outline: none; }
+.site-nav .nav-sub a[aria-current="page"] { color: var(--accent); }
+.site-nav .nav-sub a[aria-current="page"]:hover, .site-nav .nav-sub a[aria-current="page"]:focus-visible { color: #fff; }
+.site-nav .nav-short { display: none; }
+
+@media (max-width: 1100px) and (min-width: 769px) {
+  .site-nav .nav-menu a, .site-nav .nav-sub-toggle { margin-left: 0.9rem; font-size: 0.86rem; }
+  .site-nav .nav-sub { left: 0.9rem; }
+}
+
+@media (max-width: 768px) {
+  header .container { flex-wrap: wrap; }
+  .site-nav { margin-left: auto; }
+  .site-nav .nav-burger {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.5rem 0.85rem; border: 2px solid var(--navy); border-radius: 6px;
+    background: #fff; color: var(--navy); font: inherit; font-weight: 800; font-size: 0.9rem;
+    text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer;
+  }
+  .site-nav .nav-burger[aria-expanded="true"] { background: var(--navy); color: #fff; }
+  .site-nav .nav-burger-bars, .site-nav .nav-burger-bars::before, .site-nav .nav-burger-bars::after {
+    display: block; width: 18px; height: 2px; background: currentColor; position: relative;
+  }
+  .site-nav .nav-burger-bars::before, .site-nav .nav-burger-bars::after { content: ""; position: absolute; left: 0; }
+  .site-nav .nav-burger-bars::before { top: -6px; }
+  .site-nav .nav-burger-bars::after { top: 6px; }
+  .site-nav .nav-menu {
+    display: none; position: absolute; right: 0; top: calc(100% + 8px);
+    width: min(320px, calc(100vw - 2rem)); flex-direction: column; align-items: stretch;
+    background: #fff; border: 1px solid var(--border); border-top: 3px solid var(--accent);
+    border-radius: 0 0 8px 8px; box-shadow: 0 12px 28px rgba(11, 31, 58, 0.2);
+    padding: 0.35rem 0; z-index: 130; max-height: calc(100vh - 140px); overflow-y: auto;
+  }
+  .site-nav.is-menu-open .nav-menu { display: flex; }
+  .site-nav .nav-menu a, .site-nav .nav-sub-toggle {
+    display: flex; width: 100%; margin: 0; padding: 0.8rem 1.1rem; font-size: 0.95rem;
+    justify-content: space-between; text-align: left; box-shadow: none;
+  }
+  .site-nav .nav-item { border-bottom: 1px solid var(--border); }
+  .site-nav .nav-item:last-child { border-bottom: 0; }
+  .site-nav .nav-item > a[aria-current="page"], .site-nav .nav-item.is-active > .nav-sub-toggle { box-shadow: inset 4px 0 0 var(--accent); }
+  .site-nav .nav-sub, .site-nav .nav-has-sub:nth-last-child(-n+2) > .nav-sub {
+    position: static; display: none; min-width: 0; border: 0; border-radius: 0; box-shadow: none;
+    background: #f5f8fc; padding: 0.15rem 0;
+  }
+  .site-nav .nav-has-sub.is-open > .nav-sub { display: block; }
+  .site-nav .nav-sub a { padding: 0.7rem 1.1rem 0.7rem 2rem; font-size: 0.92rem; }
+  .site-nav .nav-long { display: inline; }
+}
+@media (max-width: 640px) {
+  header .container { flex-wrap: nowrap; justify-content: space-between; }
+  header .site-nav { width: auto; padding-bottom: 0; justify-content: flex-end; }
+  .logo { margin: 0; }
+}
+
+/* Compact homepage layout (desktop multi-column) */
+.home-duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; align-items: stretch; }
+.home-duo-col { min-width: 0; }
+.home-duo-col > h2 { margin-top: 0; }
+#whats-up.home-duo-col { margin: 0; }
+.home-page section, body:not([class]) main > section { }
+main > section { margin: 1.75rem 0; }
+main > section > h2, .home-duo-col > h2 { font-size: 1.45rem; margin-bottom: 0.7rem; }
+.home-duo-callouts { margin: 1.75rem 0; align-items: stretch; }
+.home-duo-callouts > section, .home-duo-callouts > .dt-callout { margin: 0; }
+.home-duo-callouts #exclusives { display: flex; flex-direction: column; }
+.home-duo-callouts .exclusive-feature { flex: 1; }
+.home-duo-callouts .dt-callout { flex-direction: column; align-items: flex-start; justify-content: center; margin-top: 0; padding: 1.25rem 1.35rem; }
+.onx-block { margin-top: 1.25rem; }
+.onx-block .x-posts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; padding: 0.9rem; }
+.onx-block .x-post { border: 1px solid var(--border); border-radius: 6px; }
+.list-more { margin: 0.6rem 0 0.9rem; }
+.list-more-btn { cursor: pointer; font-family: inherit; }
+#betting .card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.video-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.video-subsection + .video-subsection { margin-top: 1.1rem; }
+.hero { margin-bottom: 1.5rem; }
+
+/* Exclusives archive as a card grid */
+.exclusives-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+.exclusives-list .exclusive-card { display: flex; flex-direction: column; }
+.exclusives-list .exclusive-read { margin-top: auto; }
+
+@media (max-width: 1100px) and (min-width: 769px) {
+  #betting .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .onx-block .x-posts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 768px) {
+  .home-duo, .exclusives-list { grid-template-columns: minmax(0, 1fr); }
+  .onx-block .x-posts { grid-template-columns: minmax(0, 1fr); }
+  #betting .card-grid { grid-template-columns: minmax(0, 1fr); }
+  .video-grid { grid-template-columns: minmax(0, 1fr); }
+}
+[hidden] { display: none !important; }

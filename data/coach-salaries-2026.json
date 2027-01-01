@@ -42,7 +42,13 @@
    "source": null,
    "sourceUrl": null,
    "sourceDate": null,
-   "note": null
+   "note": null,
+   "agent": "Kyle McCarthy",
+   "agency": "Athletes First",
+   "agentSource": "Sports Business Journal, Feb. 6, 2026",
+   "agentSourceUrl": "https://www.sportsbusinessjournal.com/Articles/2026/02/06/athletes-first-reps-most-coaches-in-nfl-coaching-carousel/",
+   "agentNote": null,
+   "agentReported": true
   },
   {
    "team": "ATL",
@@ -56,7 +62,13 @@
    "source": "Front Office Sports: Highest-Paid NFL Head Coaches (updated Nov. 3, 2026)",
    "sourceUrl": "https://frontofficesports.com/article/highest-paid-nfl-head-coaches/",
    "sourceDate": "2026-11-03",
-   "note": "Sportico's Jan. 22, 2026 list put Stefanski at $14 million; Front Office Sports' Nov. 2026 list, based on Sportico data, lists $15 million."
+   "note": "Sportico's Jan. 22, 2026 list put Stefanski at $14 million; Front Office Sports' Nov. 2026 list, based on Sportico data, lists $15 million.",
+   "agent": "Jimmy Sexton, Ed Marynowitz",
+   "agency": "CAA",
+   "agentSource": "Sports Business Journal, Feb. 6, 2026",
+   "agentSourceUrl": "https://www.sportsbusinessjournal.com/Articles/2026/02/06/athletes-first-reps-most-coaches-in-nfl-coaching-carousel/",
+   "agentNote": null,
+   "agentReported": true
   },
   {
    "team": "BAL",
@@ -70,7 +82,13 @@
    "source": "Sportico: Highest-Paid NFL Coaches 2026 (Sept. 16, 2026)",
    "sourceUrl": "https://www.sportico.com/personalities/coaches/2026/nfl-highest-paid-coaches-2026-andy-reid-harbaugh-payton-1234945122/",
    "sourceDate": "2026-09-16",
-   "note": null
+   "note": null,
+   "agent": "Jimmy Sexton, Ed Marynowitz",
+   "agency": "CAA",
+   "agentSource": "Sports Business Journal, Feb. 6, 2026",
+   "agentSourceUrl": "https://www.sportsbusinessjournal.com/Articles/2026/02/06/athletes-first-reps-most-coaches-in-nfl-coaching-carousel/",
+   "agentNote": null,
+   "agentReported": true
   },
   {
    "team": "BUF",
@@ -84,7 +102,13 @@
    "source": null,
    "sourceUrl": null,
    "sourceDate": null,
-   "note": null
+   "note": null,
+   "agent": "Trace Armstrong",
+   "agency": "Athletes First",
+   "agentSource": "Sports Business Journal, Feb. 6, 2026",
+   "agentSourceUrl": "https://www.sportsbusinessjournal.com/Articles/2026/02/06/athletes-first-reps-most-coaches-in-nfl-coaching-carousel/",
+   "agentNote": null,
+   "agentReported": true
   },
   {
    "team": "CAR",
@@ -98,7 +122,13 @@
    "source": null,
    "sourceUrl": null,
    "sourceDate": null,
-   "note": null
+   "note": null,
+   "agent": null,
+   "agency": null,
+   "agentSource": null,
+   "agentSourceUrl": null,
+   "agentNote": null,
+   "agentReported": false
   },
   {
    "team": "CHI",
@@ -112,7 +142,13 @@
    "source": "Front Office Sports: Highest-Paid NFL Head Coaches (updated Nov. 3, 2026)",
    "sourceUrl": "https://frontofficesports.com/article/highest-paid-nfl-head-coaches/",
    "sourceDate": "2026-11-03",
-   "note": null
+   "note": null,
+   "agent": "Not named",
+   "agency": "Priority Sports",
+   "agentSource": "Sports Illustrated, Jan. 2025",
+   "agentSourceUrl": "https://www.si.com/nfl/bears/onsi/news/ben-johnson-agent-makes-chicago-bears-coaching-job-official-with-this-epic-tweet",
+   "agentNote": "SI reported that his agency, Priority Sports, announced the hire; the agent was not named.",
+   "agentReported": true
   },
   {
    "team": "CIN",
@@ -126,7 +162,13 @@
    "source": null,
    "sourceUrl": null,
    "sourceDate": null,
-   "note": null
+   "note": null,
+   "agent": "Bob LaMonte",
+   "agency": "Professional Sports Representation",
+   "agentSource": "Sports Business Journal, Feb. 14, 2022",
+   "agentSourceUrl": "https://www.sportsbusinessjournal.com/Journal/Issues/2022/02/14/Insiders/Labor-and-Agents/",
+   "agentNote": "Reported in 2022; no newer report found.",
+   "agentReported": true
   },
   {
    "team": "CLE",
@@ -140,7 +182,13 @@
    "source": null,
    "sourceUrl": null,
    "sourceDate": null,
-   "note": "AS USA cites an unnamed report of $50 million over five years ($10 million per year). Because the outlet behind that figure isn't named, it is not listed as a reported salary here."
+   "note": "AS USA cites an unnamed report of $50 million over five years ($10 million per year). Because the outlet behind that figure isn't named, it is not listed as a reported salary here.",
+   "agent": "Russ Campbell, Patrick Strong",
+   "agency": "Balch Sports",
+   "agentSource": "Sports Business Journal, Feb. 6, 2026",
+   "agentSourceUrl": "https://www.sportsbusinessjournal.com/Articles/2026/02/06/athletes-first-reps-most-coaches-in-nfl-coaching-carousel/",
+   "agentNote": null,
+   "agentReported": true
   },
   {
    "team": "DAL",
@@ -154,7 +202,13 @@
    "source": null,
    "sourceUrl": null,
    "sourceDate": null,
-   "note": null
+   "note": null,
+   "agent": null,
+   "agency": null,
+   "agentSource": null,
+   "agentSourceUrl": null,
+   "agentNote": null,
+   "agentReported": false
   },
   {
    "team": "DEN",
@@ -168,7 +222,13 @@
    "source": "Sportico: Highest-Paid NFL Coaches 2026 (Sept. 16, 2026)",
    "sourceUrl": "https://www.sportico.com/personalities/coaches/2026/nfl-highest-paid-coaches-2026-andy-reid-harbaugh-payton-1234945122/",
    "sourceDate": "2026-09-16",
-   "note": "Sportico's Jan. 22, 2026 list had Payton at $18 million before his June 2026 deal."
+   "note": "Sportico's Jan. 22, 2026 list had Payton at $18 million before his June 2026 deal.",
+   "agent": "Don Yee",
+   "agency": null,
+   "agentSource": "Adam Schefter, ESPN, via Sports Illustrated",
+   "agentSourceUrl": "https://www.si.com/nfl/chargers/onsi/news/chargers-news-bolts-hc-target-jim-harbaugh-hires-nfl-agent-rks97",
+   "agentNote": "Schefter reported in January 2024 that Don Yee represents Sean Payton.",
+   "agentReported": true
   },
   {
    "team": "DET",
@@ -182,7 +242,13 @@
    "source": "Sportico: 50 Highest-Paid Coaches in U.S. Sports (Jan. 22, 2026)",
    "sourceUrl": "https://www.sportico.com/feature/highest-paid-coaches-american-sports-1234747983/",
    "sourceDate": "2026-01-22",
-   "note": null
+   "note": null,
+   "agent": "Rick Smith",
+   "agency": "Priority Sports",
+   "agentSource": "Dan Campbell, quoted by Field Yates, ESPN, January 2021",
+   "agentSourceUrl": "https://x.com/FieldYates/status/1352293302683508738",
+   "agentNote": "Campbell named Rick Smith as his agent in 2021; Sports Business Journal (Feb. 2026) identifies Rick Smith as a Priority Sports agent.",
+   "agentReported": true
   },
   {
    "team": "GB",
@@ -196,7 +262,13 @@
    "source": "Front Office Sports: Highest-Paid NFL Head Coaches (updated Nov. 3, 2026)",
    "sourceUrl": "https://frontofficesports.com/article/highest-paid-nfl-head-coaches/",
    "sourceDate": "2026-11-03",
-   "note": "NFL Network described the 2026 extension as paying between $15 million and $18 million per year (via AS USA)."
+   "note": "NFL Network described the 2026 extension as paying between $15 million and $18 million per year (via AS USA).",
+   "agent": null,
+   "agency": null,
+   "agentSource": null,
+   "agentSourceUrl": null,
+   "agentNote": null,
+   "agentReported": false
   },
   {
    "team": "HOU",
@@ -210,7 +282,13 @@
    "source": null,
    "sourceUrl": null,
    "sourceDate": null,
-   "note": null
+   "note": null,
+   "agent": null,
+   "agency": null,
+   "agentSource": null,
+   "agentSourceUrl": null,
+   "agentNote": null,
+   "agentReported": false
   },
   {
    "team": "IND",
@@ -224,7 +302,13 @@
    "source": null,
    "sourceUrl": null,
    "sourceDate": null,
-   "note": null
+   "note": null,
+   "agent": null,
+   "agency": null,
+   "agentSource": null,
+   "agentSourceUrl": null,
+   "agentNote": null,
+   "agentReported": false
   },
   {
    "team": "JAX",
@@ -238,7 +322,13 @@
    "source": "Sportico: Highest-Paid NFL Coaches 2026 (Sept. 16, 2026)",
    "sourceUrl": "https://www.sportico.com/personalities/coaches/2026/nfl-highest-paid-coaches-2026-andy-reid-harbaugh-payton-1234945122/",
    "sourceDate": "2026-09-16",
-   "note": null
+   "note": null,
+   "agent": null,
+   "agency": null,
+   "agentSource": null,
+   "agentSourceUrl": null,
+   "agentNote": null,
+   "agentReported": false
   },
   {
    "team": "KC",
@@ -252,7 +342,13 @@
    "source": "Sportico: Highest-Paid NFL Coaches 2026 (Sept. 16, 2026)",
    "sourceUrl": "https://www.sportico.com/personalities/coaches/2026/nfl-highest-paid-coaches-2026-andy-reid-harbaugh-payton-1234945122/",
    "sourceDate": "2026-09-16",
-   "note": null
+   "note": null,
+   "agent": "Bob LaMonte",
+   "agency": "Professional Sports Representation",
+   "agentSource": "Associated Press, Feb. 7, 2024 (via KSL.com)",
+   "agentSourceUrl": "https://www.ksl.com/article/50869818/agent-bob-lamonte-goes-for-7-straight-super-bowl-wins-by-his-coach-or-gm-clients",
+   "agentNote": null,
+   "agentReported": true
   },
   {
    "team": "LV",
@@ -266,7 +362,13 @@
    "source": "Sportico: Highest-Paid NFL Coaches 2026 (Sept. 16, 2026)",
    "sourceUrl": "https://www.sportico.com/personalities/coaches/2026/nfl-highest-paid-coaches-2026-andy-reid-harbaugh-payton-1234945122/",
    "sourceDate": "2026-09-16",
-   "note": null
+   "note": null,
+   "agent": "Rick Smith",
+   "agency": "Priority Sports",
+   "agentSource": "Sports Business Journal, Feb. 6, 2026",
+   "agentSourceUrl": "https://www.sportsbusinessjournal.com/Articles/2026/02/06/athletes-first-reps-most-coaches-in-nfl-coaching-carousel/",
+   "agentNote": null,
+   "agentReported": true
   },
   {
    "team": "LAC",
@@ -280,7 +382,13 @@
    "source": "Sportico: Highest-Paid NFL Coaches 2026 (Sept. 16, 2026)",
    "sourceUrl": "https://www.sportico.com/personalities/coaches/2026/nfl-highest-paid-coaches-2026-andy-reid-harbaugh-payton-1234945122/",
    "sourceDate": "2026-09-16",
-   "note": null
+   "note": null,
+   "agent": "Don Yee",
+   "agency": null,
+   "agentSource": "Adam Schefter, ESPN, via Sports Illustrated, Jan. 2024",
+   "agentSourceUrl": "https://www.si.com/nfl/chargers/onsi/news/chargers-news-bolts-hc-target-jim-harbaugh-hires-nfl-agent-rks97",
+   "agentNote": null,
+   "agentReported": true
   },
   {
    "team": "LAR",
@@ -294,7 +402,13 @@
    "source": "Sportico: Highest-Paid NFL Coaches 2026 (Sept. 16, 2026)",
    "sourceUrl": "https://www.sportico.com/personalities/coaches/2026/nfl-highest-paid-coaches-2026-andy-reid-harbaugh-payton-1234945122/",
    "sourceDate": "2026-09-16",
-   "note": "Sportico's Jan. 22, 2026 list had McVay at $15 million before his February 2026 extension."
+   "note": "Sportico's Jan. 22, 2026 list had McVay at $15 million before his February 2026 extension.",
+   "agent": "Bob LaMonte",
+   "agency": "Professional Sports Representation",
+   "agentSource": "Sports Business Journal, Feb. 14, 2022",
+   "agentSourceUrl": "https://www.sportsbusinessjournal.com/Journal/Issues/2022/02/14/Insiders/Labor-and-Agents/",
+   "agentNote": "Reported in 2022; no newer report found.",
+   "agentReported": true
   },
   {
    "team": "MIA",
@@ -308,7 +422,13 @@
    "source": "Sportico: Highest-Paid NFL Coaches 2026 (Sept. 16, 2026)",
    "sourceUrl": "https://www.sportico.com/personalities/coaches/2026/nfl-highest-paid-coaches-2026-andy-reid-harbaugh-payton-1234945122/",
    "sourceDate": "2026-09-16",
-   "note": "Sportico's Jan. 22, 2026 list had Hafley at $10 million; its Sept. 16, 2026 story lists $11 million."
+   "note": "Sportico's Jan. 22, 2026 list had Hafley at $10 million; its Sept. 16, 2026 story lists $11 million.",
+   "agent": "Trace Armstrong",
+   "agency": "Athletes First",
+   "agentSource": "Sports Business Journal, Feb. 6, 2026",
+   "agentSourceUrl": "https://www.sportsbusinessjournal.com/Articles/2026/02/06/athletes-first-reps-most-coaches-in-nfl-coaching-carousel/",
+   "agentNote": null,
+   "agentReported": true
   },
   {
    "team": "MIN",
@@ -322,7 +442,13 @@
    "source": "Front Office Sports: Highest-Paid NFL Head Coaches (updated Nov. 3, 2026)",
    "sourceUrl": "https://frontofficesports.com/article/highest-paid-nfl-head-coaches/",
    "sourceDate": "2026-11-03",
-   "note": null
+   "note": null,
+   "agent": "Trace Armstrong",
+   "agency": "Athletes First",
+   "agentSource": "ESPN, Kalyn Kahler, 2025",
+   "agentSourceUrl": "https://www.espn.com/nfl/story/_/id/43439332/nfl-coaching-carousel-2025-agents-package-deals-consultants-goodell-concern",
+   "agentNote": null,
+   "agentReported": true
   },
   {
    "team": "NE",
@@ -336,7 +462,13 @@
    "source": "Front Office Sports: Highest-Paid NFL Head Coaches (updated Nov. 3, 2026)",
    "sourceUrl": "https://frontofficesports.com/article/highest-paid-nfl-head-coaches/",
    "sourceDate": "2026-11-03",
-   "note": null
+   "note": null,
+   "agent": null,
+   "agency": null,
+   "agentSource": null,
+   "agentSourceUrl": null,
+   "agentNote": null,
+   "agentReported": false
   },
   {
    "team": "NO",
@@ -350,7 +482,13 @@
    "source": null,
    "sourceUrl": null,
    "sourceDate": null,
-   "note": null
+   "note": null,
+   "agent": null,
+   "agency": null,
+   "agentSource": null,
+   "agentSourceUrl": null,
+   "agentNote": null,
+   "agentReported": false
   },
   {
    "team": "NYG",
@@ -364,7 +502,13 @@
    "source": "Sportico: Highest-Paid NFL Coaches 2026 (Sept. 16, 2026)",
    "sourceUrl": "https://www.sportico.com/personalities/coaches/2026/nfl-highest-paid-coaches-2026-andy-reid-harbaugh-payton-1234945122/",
    "sourceDate": "2026-09-16",
-   "note": null
+   "note": null,
+   "agent": "Bryan Harlan",
+   "agency": "Excel Sports Management",
+   "agentSource": "Sports Business Journal, Feb. 6, 2026",
+   "agentSourceUrl": "https://www.sportsbusinessjournal.com/Articles/2026/02/06/athletes-first-reps-most-coaches-in-nfl-coaching-carousel/",
+   "agentNote": null,
+   "agentReported": true
   },
   {
    "team": "NYJ",
@@ -378,7 +522,13 @@
    "source": "Front Office Sports: Highest-Paid NFL Head Coaches (updated Nov. 3, 2026)",
    "sourceUrl": "https://frontofficesports.com/article/highest-paid-nfl-head-coaches/",
    "sourceDate": "2026-11-03",
-   "note": null
+   "note": null,
+   "agent": null,
+   "agency": null,
+   "agentSource": null,
+   "agentSourceUrl": null,
+   "agentNote": null,
+   "agentReported": false
   },
   {
    "team": "PHI",
@@ -392,7 +542,13 @@
    "source": "Front Office Sports: Highest-Paid NFL Head Coaches (updated Nov. 3, 2026)",
    "sourceUrl": "https://frontofficesports.com/article/highest-paid-nfl-head-coaches/",
    "sourceDate": "2026-11-03",
-   "note": null
+   "note": null,
+   "agent": null,
+   "agency": null,
+   "agentSource": null,
+   "agentSourceUrl": null,
+   "agentNote": null,
+   "agentReported": false
   },
   {
    "team": "PIT",
@@ -406,7 +562,13 @@
    "source": "Steelers Depot: Mike McCarthy's Salary Needs Proper Perspective (Dec. 26, 2026)",
    "sourceUrl": "https://steelersdepot.com/2026/12/mike-mccarthys-salary-needs-proper-perspective/",
    "sourceDate": "2026-12-26",
-   "note": "Shown as $12 million for sorting; the report says the five-year deal is worth more than $60 million, so the yearly average is above $12 million."
+   "note": "Shown as $12 million for sorting; the report says the five-year deal is worth more than $60 million, so the yearly average is above $12 million.",
+   "agent": "Don Yee",
+   "agency": "Dubin Sports",
+   "agentSource": "Sports Business Journal, Feb. 6, 2026",
+   "agentSourceUrl": "https://www.sportsbusinessjournal.com/Articles/2026/02/06/athletes-first-reps-most-coaches-in-nfl-coaching-carousel/",
+   "agentNote": "Sports Business Journal reported Yee picked up McCarthy as a client in April 2024.",
+   "agentReported": true
   },
   {
    "team": "SF",
@@ -420,7 +582,13 @@
    "source": "Sportico: Highest-Paid NFL Coaches 2026 (Sept. 16, 2026)",
    "sourceUrl": "https://www.sportico.com/personalities/coaches/2026/nfl-highest-paid-coaches-2026-andy-reid-harbaugh-payton-1234945122/",
    "sourceDate": "2026-09-16",
-   "note": "Sportico's Jan. 22, 2026 list had Shanahan at $14 million."
+   "note": "Sportico's Jan. 22, 2026 list had Shanahan at $14 million.",
+   "agent": null,
+   "agency": null,
+   "agentSource": null,
+   "agentSourceUrl": null,
+   "agentNote": null,
+   "agentReported": false
   },
   {
    "team": "SEA",
@@ -434,7 +602,13 @@
    "source": "Sportico: 50 Highest-Paid Coaches in U.S. Sports (Jan. 22, 2026)",
    "sourceUrl": "https://www.sportico.com/feature/highest-paid-coaches-american-sports-1234747983/",
    "sourceDate": "2026-01-22",
-   "note": null
+   "note": null,
+   "agent": null,
+   "agency": null,
+   "agentSource": null,
+   "agentSourceUrl": null,
+   "agentNote": null,
+   "agentReported": false
   },
   {
    "team": "TB",
@@ -448,7 +622,13 @@
    "source": "Sportico: 50 Highest-Paid Coaches in U.S. Sports (Jan. 22, 2026)",
    "sourceUrl": "https://www.sportico.com/feature/highest-paid-coaches-american-sports-1234747983/",
    "sourceDate": "2026-01-22",
-   "note": null
+   "note": null,
+   "agent": "Tony Agnone",
+   "agency": "Eastern Athletic Services",
+   "agentSource": "Sports Business Journal, Apr. 11, 2022",
+   "agentSourceUrl": "https://www.sportsbusinessjournal.com/Journal/Issues/2022/04/11/Insiders/Labor-and-Agents/",
+   "agentNote": "Reported in 2022; no newer report found.",
+   "agentReported": true
   },
   {
    "team": "TEN",
@@ -462,7 +642,13 @@
    "source": "Sportico: 50 Highest-Paid Coaches in U.S. Sports (Jan. 22, 2026)",
    "sourceUrl": "https://www.sportico.com/feature/highest-paid-coaches-american-sports-1234747983/",
    "sourceDate": "2026-01-22",
-   "note": null
+   "note": null,
+   "agent": "Doug Hendrickson",
+   "agency": "Wasserman",
+   "agentSource": "Sports Business Journal, Feb. 6, 2026",
+   "agentSourceUrl": "https://www.sportsbusinessjournal.com/Articles/2026/02/06/athletes-first-reps-most-coaches-in-nfl-coaching-carousel/",
+   "agentNote": "A 2022 Sports Business Journal story listed Saleh as a client of Richmond Flowers III of Collective Sports Advisors; the Feb. 2026 report names Hendrickson.",
+   "agentReported": true
   },
   {
    "team": "WAS",
@@ -476,7 +662,13 @@
    "source": "AS USA: Dan Quinn's contract details (Nov. 12, 2026)",
    "sourceUrl": "https://en.as.com/nfl/dan-quinns-contract-details-what-is-the-commanders-head-coachs-salary-and-how-many-years-are-left-f202611-n/",
    "sourceDate": "2026-11-12",
-   "note": "AS USA attributes the $8.5 million figure to Front Office Sports. Quinn is below the cutoff of Sportico's January 2026 top-50 list."
+   "note": "AS USA attributes the $8.5 million figure to Front Office Sports. Quinn is below the cutoff of Sportico's January 2026 top-50 list.",
+   "agent": null,
+   "agency": null,
+   "agentSource": null,
+   "agentSourceUrl": null,
+   "agentNote": null,
+   "agentReported": false
   }
  ],
  "goodell": {

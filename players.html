@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://site.web.api.espn.com" crossorigin />
   <link rel="dns-prefetch" href="https://site.web.api.espn.com" />
   <link rel="preconnect" href="https://a.espncdn.com" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=discipline-20270101" />
+  <link rel="stylesheet" href="styles.css?v=nav-20270101" />
 </head>
 <body class="player-stats-page">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -36,13 +36,42 @@
     <a href="index.html" class="logo">
       <img src="assets/logo.svg?v=pfu-v3" alt="Pro Football Uncensored" width="290" height="206" decoding="async" fetchpriority="high" />
     </a>
-    <nav aria-label="Primary">
-      <a href="scores.html">Scores</a>
-      <a href="betting.html">Betting</a>
-      <a href="index.html#news">News</a>
-      <a href="index.html#standings">Standings</a>
-      <a href="players.html" aria-current="page">Stats</a>
-    </nav>
+    <nav class="site-nav" aria-label="Primary">
+    <button type="button" class="nav-burger" aria-expanded="false" aria-controls="nav-menu"><span class="nav-burger-bars" aria-hidden="true"></span>Menu</button>
+    <ul class="nav-menu" id="nav-menu">
+      <li class="nav-item"><a href="scores.html">Scores</a></li>
+      <li class="nav-item nav-has-sub">
+        <button type="button" class="nav-sub-toggle" aria-expanded="false" aria-controls="nav-sub-betting">Betting <span class="nav-caret" aria-hidden="true">&#9662;</span></button>
+        <ul class="nav-sub" id="nav-sub-betting">
+          <li><a href="betting.html">Betting Lines</a></li>
+          <li><a href="sportsbooks.html">Sportsbooks</a></li>
+        </ul>
+      </li>
+      <li class="nav-item nav-has-sub">
+        <button type="button" class="nav-sub-toggle" aria-expanded="false" aria-controls="nav-sub-news">News <span class="nav-caret" aria-hidden="true">&#9662;</span></button>
+        <ul class="nav-sub" id="nav-sub-news">
+          <li><a href="index.html#news">Latest News</a></li>
+          <li><a href="exclusives/index.html">PFU Exclusives</a></li>
+        </ul>
+      </li>
+      <li class="nav-item"><a href="index.html#standings">Standings</a></li>
+      <li class="nav-item nav-has-sub is-active">
+        <button type="button" class="nav-sub-toggle" aria-expanded="false" aria-controls="nav-sub-stats">Stats <span class="nav-caret" aria-hidden="true">&#9662;</span></button>
+        <ul class="nav-sub" id="nav-sub-stats">
+          <li><a href="players.html" aria-current="page">Player Stats</a></li>
+          <li><a href="advanced.html">Advanced Stats</a></li>
+        </ul>
+      </li>
+      <li class="nav-item nav-has-sub">
+        <button type="button" class="nav-sub-toggle" aria-expanded="false" aria-controls="nav-sub-salaries">Salaries <span class="nav-caret" aria-hidden="true">&#9662;</span></button>
+        <ul class="nav-sub" id="nav-sub-salaries">
+          <li><a href="salaries.html">Player Salaries</a></li>
+          <li><a href="coaches.html">Coach Salaries</a></li>
+        </ul>
+      </li>
+      <li class="nav-item"><a href="discipline.html"><span class="nav-long">Discipline Tracker</span><span class="nav-short">Discipline</span></a></li>
+    </ul>
+  </nav>
   </div>
 </header>
 
@@ -132,5 +161,6 @@
   </footer>
 
   <script src="player-stats.js" defer></script>
+  <script src="nav.js?v=nav-20270101" defer></script>
 </body>
 </html>

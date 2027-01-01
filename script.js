@@ -356,6 +356,33 @@ const whatsUpStories = [
   { title: "Anticlimactic Week 18 Looms for NFL", author: "Mark Maske", source: "Front Office Sports", date: "Dec 29, 2026", label: "Analysis", url: "https://frontofficesports.com/article/nfl-week-18-media-ratings-playoffs/" },
 ];
 
+// Homepage: keep long lists compact by showing the first few items with a Show more toggle.
+function compactList(containerId, limit, noun) {
+  const container = document.getElementById(containerId);
+  if (!container || !document.querySelector(".home-duo")) return;
+  const items = Array.from(container.children).filter((el) => el.matches("article, a"));
+  if (items.length <= limit) return;
+  const old = container.parentElement.querySelector(':scope > .list-more');
+  if (old) old.remove();
+  items.forEach((el, i) => { el.hidden = i >= limit; });
+  const wrap = document.createElement("div");
+  wrap.className = "betting-more list-more";
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "betting-show-more list-more-btn";
+  btn.setAttribute("aria-expanded", "false");
+  const moreLabel = "Show " + (items.length - limit) + " more " + noun + " ↓";
+  btn.textContent = moreLabel;
+  btn.addEventListener("click", () => {
+    const expanded = btn.getAttribute("aria-expanded") === "true";
+    items.forEach((el, i) => { el.hidden = expanded && i >= limit; });
+    btn.setAttribute("aria-expanded", expanded ? "false" : "true");
+    btn.textContent = expanded ? moreLabel : "Show fewer ↑";
+  });
+  wrap.appendChild(btn);
+  container.insertAdjacentElement("afterend", wrap);
+}
+
 function renderWhatsUp(stories) {
   const container = document.getElementById("whats-up-container");
   if (!container) return;
@@ -377,6 +404,7 @@ function renderWhatsUp(stories) {
       <h3>${heading}</h3>
     </article>`;
   }).join("");
+  compactList("whats-up-container", 4, "stories");
 }
 
 // Betting Lines: upcoming (scheduled) games with a line, soonest kickoff first.
@@ -631,6 +659,7 @@ function renderNews(news) {
       <h3>${heading}</h3>
     </article>`;
   }).join("");
+  compactList("news-container", 4, "stories");
 }
 
 function renderXPosts(posts, containerId = "x-posts-container") {
@@ -652,6 +681,7 @@ function renderXPosts(posts, containerId = "x-posts-container") {
       <div class="meta">${escapeHtml(p.date)} • View on X</div>
     </a>`;
   }).join("");
+  if (containerId === "x-posts-container") compactList("x-posts-container", 4, "posts");
 }
 
 // betting.html only: compact best moneyline/spread across sportsbooks (data/odds.json).
