@@ -22,14 +22,14 @@ const fallbackNews = [
 // Refresh this array in daily updates. Each url is the post's exact status link.
 // @Tonymarkettips was not found on X; the closest live NFL account is @Tonysmarkettips (Tony Farmer).
 const recentXPosts = [
-  { author: "Breiden Fehoko", handle: "BreidenFehoko", date: "Dec 31, 2026", text: "The pro bowl is a popularity contest. It’s sad that we leave the legacies of players hard work to voters who have bias and favoritism. \n\nChris Olave\nChuba Hubbard\nDamien Lewis\nJordan Love\nChristian Watson \nGarrett Wilson\nSonny Styles\nArvell Reese\n\nAll deserved better.", url: "https://x.com/BreidenFehoko/status/2138713123708080141" },
-  { author: "Tony Farmer", handle: "Tonysmarkettips", date: "Dec 29, 2026", text: "Several former NFL players have been speaking up about the officials.\n\nWe need more of this. Active coaches and players can be fined and disciplined for saying this, but retired ones can’t. \n\nI hope more retired players put on the cape and start using their voice.  This is an officiating crisis.", url: "https://x.com/Tonysmarkettips/status/2138033794158584273" },
-  { author: "Dave Portnoy", handle: "stoolpresidente", date: "Dec 28, 2026", text: "So naive of my friend Eddie to say he doesn’t care if the Bears play the Seahawks or Vikings in the first round. This is what happens when you have 0 rings", url: "https://x.com/stoolpresidente/status/2137540184963235956" },
-  { author: "Dave Portnoy", handle: "stoolpresidente", date: "Dec 27, 2026", text: "Patriots should be embarrassed.  What an absolutely pitiful disgusting performance.  Didn’t even bother trying today", url: "https://x.com/stoolpresidente/status/2137275214434021452" },
-  { author: "Adam Schefter", handle: "AdamSchefter", date: "Dec 31, 2026", text: "Falcons announced they now have released former first-round pick James Pearce Jr.", url: "https://x.com/AdamSchefter/status/2138695647905611867" },
-  { author: "Tom Pelissero", handle: "TomPelissero", date: "Dec 31, 2026", text: "The Vikings are waiving veteran QB Carson Wentz, sources tell @ringer @netflixsports. \n\nWentz could return on the practice squad. But with Kyler Murray backing up Kirk Cousins and Max Brosmer continuing to develop, Minnesota is set at QB and needs a roster spot down the stretch.", url: "https://x.com/TomPelissero/status/2138706918151717158" },
-  { author: "Ian Rapoport", handle: "RapSheet", date: "Dec 31, 2026", text: "#Bengals G Dalton Risner spent last night in the hospital undergoing a knee procedure to clean out an infection, according to his wife. He was already ruled out for tonight’s game.", url: "https://x.com/RapSheet/status/2138643878282711166" },
-  { author: "Jamison Hensley", handle: "jamisonhensley", date: "Dec 31, 2026", text: "Since Lamar Jackson was drafted in 2018, the Ravens are 0-5 against the Bengals without him (including playoffs), averaging 18 points per game.\n\nWith Jackson, Baltimore is 11-2 against Cincinnati, averaging 28.6 points per game.\n\nWhen the Ravens play at the Bengals tonight, Jackson will miss 11th game of the season. He's been sidelined this season with ankle and right thumb injuries.\n\nJackson had missed a total of four games the previous three seasons due to injuries.", url: "https://x.com/jamisonhensley/status/2138734438242812229" },
+  { author: "Breiden Fehoko", handle: "BreidenFehoko", date: "Dec 31, 2026", text: "Joe Burrow went straight to Dexter Lawrence after the game. He ain’t even dap up Zac Taylor. Don’t ever say trading first round picks ain’t worth it. Dexter Lawrence been worth every pick and penny.", url: "https://x.com/BreidenFehoko/status/2138857817033609299" },
+  { author: "Tony Farmer", handle: "Tonysmarkettips", date: "Dec 31, 2026", text: "Rob is the person at the Associated Press who oversees the NFL Awards and he’s trying to combat misinformation here.\n\nBut the AP has made its bed and misinformation is a direct result of its own lack transparency and unwillingness to answer basic questions.\n\nWhile there is concern about conflicts of interest amongst voters, the Associated Press will not release ballots from last season (it did the year prior), will not tell us which of these voters still have a vote… lots of unnecessary mystery. And the worst part is they won’t even explain why they’re being so mysterious.\n\nIt’s also worth noting that when Rob wrote the story about Dianna Russini’s resignation (from the Athletic) for the AP, he didn’t mention that Russini was an AP voter in that article. I emailed Rob asking why he didn’t include that detail and was directed to a corporate AP email which never answered my question.", url: "https://x.com/Tonysmarkettips/status/2138669255964959229" },
+  { author: "Adam Schefter", handle: "AdamSchefter", date: "Dec 30, 2026", text: "Cowboys WR George Pickens has been fined $100,000 for violating the NFL’s media policy for not speaking with reporters, as @NickHarrisFWST reported. Pickens hasn’t spoken with the media since October.", url: "https://x.com/AdamSchefter/status/2138383757304545678" },
+  { author: "Ian Rapoport", handle: "RapSheet", date: "Dec 31, 2026", text: "Sources: Former #Falcons edge James Pearce Jr got into a fight during practice with fellow pass-rusher Za'Darius Smith, leading to disciplinary action against Pearce.\n\nAfter his previous suspension, and with several other smaller infractions, it was enough. Pearce is out.", url: "https://x.com/RapSheet/status/2138689648302207228" },
+  { author: "Albert Breer", handle: "AlbertBreer", date: "Dec 31, 2026", text: "So at the very least, six division champions—the Bills, Bengals, Jaguars, 49ers, Panthers and Lions or Bears—will be determined going into Week 18. And there's a chance it's all eight.\n\nGoing to be a challenge to fill those four standalone windows.", url: "https://x.com/AlbertBreer/status/2138861295659073593" },
+  { author: "NFL", handle: "NFL", date: "Dec 31, 2026", text: "BENGALS WIN THE GAME AND THE AFC NORTH 🐅", url: "https://x.com/NFL/status/2138857855566643453" },
+  { author: "Jamison Hensley", handle: "jamisonhensley", date: "Jan 1, 2027", text: "DE Calais Campbell on whether he’s seen a team snakebitten like this in his 19-year NFL career: \"This is unique. It's very unique. ... Interesting year. One of the most I've ever seen. I don't think there's ever been a year like this that I've ever seen where you just have these tough breaks and big leagues.”", url: "https://x.com/jamisonhensley/status/2138886685433704877" },
+  { author: "Mike Garafolo", handle: "MikeGarafolo", date: "Dec 31, 2026", text: "Win probability graph gonna look like the average #Bengals fan’s heartbeat during this one. \n\nCincinnati: AFC North champs.", url: "https://x.com/MikeGarafolo/status/2138858059313426909" },
 ];
 
 // Scores: only games in progress, or games that finished within the last 24 hours.
@@ -1059,71 +1059,71 @@ async function fetchPreviousWeekScores() {
 
 const highlightVideos = [
   {
-    id: "2137765249596235967",
+    id: "2138856250045841872",
     handle: "NFL",
-    date: "December 28, 2026",
-    tag: "Giants vs. Lions",
-    title: "Jameis Winston converts on fourth and 18",
-    caption: "Jameis Winston enters for the injured J.J. McCarthy and the Giants convert on fourth and 18 against the Lions."
+    date: "December 31, 2026",
+    tag: "Ravens vs. Bengals",
+    title: "Burrow finds Iosivas to take the lead in overtime",
+    caption: "Joe Burrow connects with Andrei Iosivas to give the Bengals the lead in overtime against the Ravens."
   },
   {
-    id: "2137767716450885935",
-    handle: "NFL",
-    date: "December 28, 2026",
-    tag: "Giants vs. Lions",
-    title: "Jameis Winston's 65-yard play",
-    caption: "Jameis Winston connects on a 65-yard play in the Giants' Monday Night Football game against the Lions."
+    id: "2138848755663175987",
+    handle: "Bengals",
+    date: "December 31, 2026",
+    tag: "Ravens vs. Bengals",
+    title: "Ja'Marr Chase completes a touchdown hat trick",
+    caption: "Ja'Marr Chase catches his third touchdown of the game for the Bengals against the Ravens."
   },
   {
-    id: "2137291530364924185",
+    id: "2138851334300537061",
     handle: "NFL",
-    date: "December 27, 2026",
-    tag: "Browns vs. Ravens",
-    title: "Denzel Ward returns a fumble for a touchdown",
-    caption: "Browns cornerback Denzel Ward returns a fumble for a touchdown against the Ravens in Week 16."
+    date: "December 31, 2026",
+    tag: "Ravens vs. Bengals",
+    title: "Bengals recover a fumble late in regulation",
+    caption: "The Bengals recover a Ravens fumble with 53 seconds left in regulation."
   },
   {
-    id: "2137336701282595149",
-    handle: "NFL",
-    date: "December 27, 2026",
-    tag: "49ers vs. Chiefs",
-    title: "Chiefs force an interception against the 49ers",
-    caption: "Karlaftis and Jones pressure the quarterback and Tranquill intercepts the ball in the Chiefs' Week 16 game against the 49ers."
+    id: "2138836049140879777",
+    handle: "Ravens",
+    date: "December 31, 2026",
+    tag: "Ravens vs. Bengals",
+    title: "Gage Larvadain scores for the Ravens",
+    caption: "Gage Larvadain takes a screen pass to the end zone for the Ravens against the Bengals."
   }
 ];
 
 const pressVideos = [
   {
-    id: "2137775423513661447",
-    handle: "Lions",
-    date: "December 28, 2026",
-    tag: "Giants vs. Lions",
-    title: "Dan Campbell on the Lions win",
-    caption: "Detroit Lions coach Dan Campbell speaks after the Lions' Monday Night Football win over the Giants."
+    id: "2138862043025248273",
+    handle: "NFLonPrime",
+    date: "December 31, 2026",
+    tag: "Ravens vs. Bengals",
+    title: "Joe Burrow looks ahead to the playoffs",
+    caption: "After the Bengals beat the Ravens, Joe Burrow says the team has the ingredients for success in the playoffs."
   },
   {
-    id: "2137778087274176978",
-    handle: "nflnetwork",
-    date: "December 28, 2026",
-    tag: "Giants vs. Lions",
-    title: "John Harbaugh on his end-of-half decision",
-    caption: "John Harbaugh explains his decision to go for a touchdown instead of kicking a field goal to end the first half against the Lions."
+    id: "2138947932174930284",
+    handle: "Trags",
+    date: "January 1, 2027",
+    tag: "Ravens vs. Bengals",
+    title: "Zac Taylor on the Bengals' overtime win",
+    caption: "Zac Taylor says it wasn't always pretty, but the Bengals found a way to win and clinch the AFC North against the Ravens."
   },
   {
-    id: "2137693640566677784",
-    handle: "ESPNNFL",
-    date: "December 28, 2026",
-    tag: "MVP race",
-    title: "Stephen A. Smith picks Jaxon Smith-Njigba for MVP",
-    caption: "Stephen A. Smith says Jaxon Smith-Njigba has replaced Brock Purdy as his leading NFL MVP candidate after the 49ers' loss to the Chiefs."
+    id: "2138861081543975326",
+    handle: "jamisonhensley",
+    date: "December 31, 2026",
+    tag: "Ravens vs. Bengals",
+    title: "Jacoby Brissett on the late fumbled snap",
+    caption: "Ravens quarterback Jacoby Brissett discusses the fumbled snap with 53 seconds left in regulation."
   },
   {
-    id: "2137358322965626936",
-    handle: "nflnetwork",
-    date: "December 27, 2026",
-    tag: "49ers vs. Chiefs",
-    title: "Patrick Mahomes after the Chiefs beat the 49ers",
-    caption: "Patrick Mahomes speaks after the Chiefs defeated the 49ers in Week 16."
+    id: "2138862145714708545",
+    handle: "Ravens",
+    date: "December 31, 2026",
+    tag: "Ravens vs. Bengals",
+    title: "Nnamdi Madubuike on the Ravens' loss",
+    caption: "Ravens defensive tackle Nnamdi Madubuike speaks after Baltimore's overtime loss to the Bengals."
   }
 ];
 
