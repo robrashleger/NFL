@@ -610,8 +610,8 @@ function renderNews(news) {
   }).join("");
 }
 
-function renderXPosts(posts) {
-  const container = document.getElementById("x-posts-container");
+function renderXPosts(posts, containerId = "x-posts-container") {
+  const container = document.getElementById(containerId);
   if (!container) return;
   if (!posts.length) {
     container.innerHTML = '<p class="meta">No recent posts on X right now.</p>';
@@ -1180,3 +1180,56 @@ if (document.getElementById("standings-container")) fetchStandings();
 if (document.getElementById("stats-container")) fetchStats();
 if (document.getElementById("whats-up-container")) renderWhatsUp(whatsUpStories);
 if (document.getElementById("highlights-container") || document.getElementById("press-container")) renderVideos();
+
+// ===== START TRIAL MODULE: What Bettors Are Saying (betting.html) =====
+// Temporary trial. Verified from X on Dec 31, 2026 (Central). Dates are Central.
+// To remove: delete this block, the matching marked blocks in betting.html and styles.css.
+const bettorsPosts = [
+  {
+    "author": "DK Insights",
+    "handle": "DKInsights_",
+    "date": "Dec 31, 2026",
+    "text": "TNF Preview @DKSports🏈\n\nLine Movement (Open → Week 17 Open → Now)\nML: CIN Bengals -130 → -374 → -595\nSpread: CIN Bengals -1.5 → -7 → -10.5\nTotal: 51.5 …",
+    "url": "https://x.com/DKInsights_/status/2138779736994111674"
+  },
+  {
+    "author": "Action Network",
+    "handle": "ActionNetworkHQ",
+    "date": "Dec 31, 2026",
+    "text": "Bengals (-11) are currently receiving 65% of bets to cover tonight 👀",
+    "url": "https://x.com/ActionNetworkHQ/status/2138778193142112367"
+  },
+  {
+    "author": "Covers.com",
+    "handle": "Covers",
+    "date": "Dec 31, 2026",
+    "text": "BEST BET FOR THURSDAY NIGHT FOOTBALL 🚨🏈\n\n✍️ Ravens +11.5\n👤 @JTFOz \n📖 @BetMGM \n\n🗣️ \"Yes, the injuries are significant, but I'd argue a 4.5-point move from the opening spread accounts for plenty of that.\n\nBaltimore has played six straight games decided by three points or fewer, going 3-0 ATS as an underdog with Jacoby Brissett. …",
+    "url": "https://x.com/Covers/status/2138734437353558260"
+  },
+  {
+    "author": "VSiN",
+    "handle": "VSiNLive",
+    "date": "Dec 31, 2026",
+    "text": "VSiN analyst @SteveMakinen shares his data-driven best bets for all of the Week 17 action, including tonight's Bengals/Ravens game and Sunday's NFC North showdown between the Chicago Bears and Detroit Lions.",
+    "url": "https://x.com/VSiNLive/status/2138761783838200266"
+  },
+  {
+    "author": "Sean Koerner",
+    "handle": "The_Oddsmaker",
+    "date": "Dec 31, 2026",
+    "text": "Week 17 Pick ’Em Rankings are LIVE 🏈   \n\nI ranked every game by confidence for both straight up and ATS pools based on my updated power ratings",
+    "url": "https://x.com/The_Oddsmaker/status/2138687377011028102"
+  },
+  {
+    "author": "Joe Osborne",
+    "handle": "JTFOz",
+    "date": "Dec 30, 2026",
+    "text": "Jameis Winston starting in Dallas vs the Cowboys has Over written all over it, especially when you consider:\n\n✅ Cowboys games: 23-9 to the Over since 2025 (58.2 avg. total)\n\n✅ Cowboys home games this season average 65.38 combined points\n\n✅ Cowboys-Giants meetings: 4 straight Overs (55.8 avg. total)\n\nThe total for the game is set at 53.5",
+    "url": "https://x.com/JTFOz/status/2138309251135058304"
+  }
+];
+
+if (document.getElementById("bettors-posts-container")) {
+  renderXPosts(bettorsPosts, "bettors-posts-container");
+}
+// ===== END TRIAL MODULE: What Bettors Are Saying =====
