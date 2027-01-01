@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NFL Discipline Tracker 2026: Fines and Suspensions Side by Side | PFU</title>
+  <meta name="description" content="Every reported 2026 NFL fine and suspension in one sortable table: player, team, infraction, amount or suspension, and appeal outcome. Compare penalties side by side and judge for yourself." />
+  <link rel="canonical" href="https://robrashleger.github.io/NFL/discipline.html" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="favicon.ico?v=pfu-v3" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo-icon.svg?v=pfu-v3" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=pfu-v3" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=pfu-v3" />
+  <meta property="og:site_name" content="Pro Football Uncensored" />
+  <meta property="og:title" content="NFL Discipline Tracker 2026: Fines and Suspensions Side by Side | PFU" />
+  <meta property="og:description" content="Every reported 2026 NFL fine and suspension in one sortable table: player, team, infraction, amount or suspension, and appeal outcome. Compare penalties side by side and judge for yourself." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://robrashleger.github.io/NFL/discipline.html" />
+  <meta property="og:image" content="https://robrashleger.github.io/NFL/assets/og-image.png?v=pfu-v3" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="PFU - Pro Football Uncensored" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NFL Discipline Tracker 2026: Fines and Suspensions Side by Side | PFU" />
+  <meta name="twitter:description" content="Every reported 2026 NFL fine and suspension in one sortable table: player, team, infraction, amount or suspension, and appeal outcome. Compare penalties side by side and judge for yourself." />
+  <meta name="twitter:image" content="https://robrashleger.github.io/NFL/assets/og-image.png?v=pfu-v3" />
+  <link rel="stylesheet" href="styles.css?v=discipline-20270101" />
+</head>
+<body class="discipline-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+<header>
+  <div class="container">
+    <a href="index.html" class="logo">
+      <img src="assets/logo.svg?v=pfu-v3" alt="Pro Football Uncensored" width="290" height="206" decoding="async" fetchpriority="high" />
+    </a>
+    <nav aria-label="Primary">
+      <a href="scores.html">Scores</a>
+      <a href="betting.html">Betting</a>
+      <a href="index.html#news">News</a>
+      <a href="index.html#standings">Standings</a>
+      <a href="players.html">Stats</a>
+    </nav>
+  </div>
+</header>
+
+  <main class="container" id="main-content">
+    <div class="ps-top"><a class="back-home" href="index.html">&larr; Back to Pro Football Uncensored</a></div>
+
+    <section class="ps-panel dt-intro" aria-labelledby="dt-title">
+      <p class="ps-kicker">PFU Tracker</p>
+      <h1 id="dt-title">NFL Discipline Tracker: 2026 Fines &amp; Suspensions</h1>
+      <p class="ps-updated" id="dt-updated">Loading&hellip;</p>
+      <p class="dt-lede">The NFL fines and suspends players under several different policies, and most fines are never announced by the league itself. This tracker puts reported 2026 penalties side by side, with a source for every row, so you can compare them and judge for yourself.</p>
+    </section>
+
+    <section class="ps-panel" aria-labelledby="dt-compare-title">
+      <h2 id="dt-compare-title" class="dt-h2">Side by Side</h2>
+      <div class="dt-compare-grid" id="dt-compare"><p class="ps-state">Loading comparisons&hellip;</p></div>
+    </section>
+
+    <section class="ps-panel" aria-labelledby="dt-table-title">
+      <h2 id="dt-table-title" class="dt-h2">All Reported Penalties</h2>
+
+      <div class="dt-totals" id="dt-totals" aria-live="polite"></div>
+
+      <form class="ps-filters dt-filters" id="dt-filters" role="search" aria-label="Filter discipline entries">
+        <label class="ps-field ps-field-search">
+          <span>Search</span>
+          <input type="search" id="dt-search" placeholder="Player, coach, or infraction" autocomplete="off" enterkeyhint="search" />
+        </label>
+        <label class="ps-field">
+          <span>Team</span>
+          <select id="dt-team"><option value="">All teams</option></select>
+        </label>
+        <label class="ps-field">
+          <span>Category</span>
+          <select id="dt-category"><option value="">All categories</option></select>
+        </label>
+        <label class="ps-field">
+          <span>Type</span>
+          <select id="dt-type">
+            <option value="">Fines &amp; suspensions</option>
+            <option value="fine">Fines only</option>
+            <option value="suspension">Suspensions only</option>
+          </select>
+        </label>
+        <button type="button" class="ps-reset" id="dt-reset">Reset filters</button>
+      </form>
+
+      <p class="ps-summary" id="dt-summary" aria-live="polite"></p>
+
+      <div class="ps-table-wrap" id="dt-table-wrap" role="region" aria-label="NFL discipline table" tabindex="0" aria-busy="true">
+        <p class="ps-state">Loading discipline data&hellip;</p>
+      </div>
+      <noscript><p class="ps-state">Enable JavaScript to sort and filter the discipline tracker. The data file is <a href="data/discipline-2026.json">data/discipline-2026.json</a>.</p></noscript>
+
+      <div class="ps-more" id="dt-more" hidden>
+        <button type="button" id="dt-more-btn">Show more rows</button>
+        <button type="button" id="dt-all-btn" class="ps-more-secondary">Show all</button>
+      </div>
+    </section>
+
+    <section class="ps-panel" aria-labelledby="dt-cats-title">
+      <h2 id="dt-cats-title" class="dt-h2">By Category</h2>
+      <div class="ps-table-wrap dt-cats-wrap" id="dt-cats" role="region" aria-label="Penalties by category" tabindex="0"></div>
+    </section>
+
+    <section class="ps-panel" aria-labelledby="dt-schedule-title">
+      <h2 id="dt-schedule-title" class="dt-h2">League Fine Schedule</h2>
+      <p class="dt-text">The NFL and NFLPA publish a schedule of standard fines for on-field violations. Fines can still differ from the schedule case by case, and off-field policies such as media access, personal conduct, and performance-enhancing substances are not on this schedule.</p>
+      <div class="ps-table-wrap dt-cats-wrap" id="dt-schedule" role="region" aria-label="NFL fine schedule" tabindex="0"></div>
+    </section>
+
+    <section class="ps-panel dt-method" aria-labelledby="dt-method-title">
+      <h2 id="dt-method-title" class="dt-h2">Methodology &amp; Sources</h2>
+      <ul class="dt-list">
+        <li><strong>Coverage.</strong> Reported fines from 2026 regular-season games in Weeks 1&ndash;15, as compiled by Spotrac's team-by-team fines tracker, plus fines reported on Dec. 30 (Pickens, Zaire Franklin) that were not yet on that tracker. Suspensions are those reported during the 2026 regular season. Suspensions announced before the season began are not included.</li>
+        <li><strong>Dates.</strong> For fines from games, the date is the date Spotrac lists, which is generally the day the fines were announced. Weeks are estimated from those dates.</li>
+        <li><strong>Flagged in game?</strong> Marked only where a news report says whether the play was penalized or the player was ejected. Otherwise it reads &ldquo;Not reported.&rdquo;</li>
+        <li><strong>Appeals.</strong> Outcomes are listed only where reported. Fines that were rescinded on appeal stay in the table, marked &ldquo;Rescinded,&rdquo; and are left out of the dollar totals.</li>
+        <li><strong>Coaches.</strong> Three reported $250,000 head-coach fines are included and labeled as coaches. They are counted separately from player fines.</li>
+        <li><strong>Conflicts.</strong> Where reports differ, the note on the row says so. Spotrac's listings can include fines later rescinded on appeal.</li>
+        <li><strong>Not included.</strong> Fines the league or teams never disclosed, and suspensions of team executives, such as the Cardinals personnel executive suspended indefinitely under the gambling policy.</li>
+      </ul>
+      <p class="dt-text">Related reading: <a href="exclusives/nfl-george-pickens-2026-media-policy-fine.html">PFU Exclusive: $100,000 for Silence, the NFL's fine of George Pickens</a>.</p>
+      <h3 class="dt-h3">Main sources</h3>
+      <ul class="dt-list">
+        <li><a href="https://www.spotrac.com/nfl/transactions/_/phase/regular/type/fine" target="_blank" rel="noopener noreferrer">Spotrac: 2026 NFL regular season fines</a> and <a href="https://www.spotrac.com/nfl/transactions/_/phase/regular/type/suspension" target="_blank" rel="noopener noreferrer">suspensions</a></li>
+        <li><a href="https://operations.nfl.com/inside-football-ops/rules-enforcement/accountability-fines-appeals/" target="_blank" rel="noopener noreferrer">NFL Football Operations: Accountability, Fines &amp; Appeals</a> (fine schedule and appeals process)</li>
+        <li><a href="https://media.nfl.com/football-information/2026/news/joint-statement-from-the-nfl-and-nflpa" target="_blank" rel="noopener noreferrer">NFL and NFLPA joint statement, Aug. 26, 2026</a> (repeat player-safety violations)</li>
+        <li><a href="https://www.espn.com/nfl/story/_/id/50922942/cowboys-wr-pickens-fined-100k-violating-nfl-media-policy" target="_blank" rel="noopener noreferrer">ESPN: Cowboys WR Pickens fined $100K for violating NFL's media policy</a></li>
+        <li><a href="https://www.espn.com/nfl/story/_/id/50922210/zaire-franklin-fined-not-suspended-kyle-monangai-grab" target="_blank" rel="noopener noreferrer">ESPN: Zaire Franklin fined, not suspended for Kyle Monangai grab</a></li>
+        <li><a href="https://www.foxsports.com/stories/nfl/nfl-announces-first-fines-2026-season-including-stefon-diggs-jahmyr-gibbs" target="_blank" rel="noopener noreferrer">FOX Sports: NFL deals Stefon Diggs, Jahmyr Gibbs first 5-figure fines of 2026 season</a></li>
+        <li><a href="https://www.tsn.ca/nfl/article/nfl-rescinds-juszczyks-fine-says-it-misunderstood-celebration-n1-50124990/" target="_blank" rel="noopener noreferrer">TSN/AP: NFL rescinds Juszczyk's fine</a></li>
+        <li><a href="https://www.usatoday.com/story/sports/nfl/lions/2026/10/13/jameson-williams-smoking-celebration-fine-rescinded/92235628007/" target="_blank" rel="noopener noreferrer">USA Today: Jameson Williams' and Ja'Marr Chase's celebration fines rescinded</a></li>
+        <li><a href="https://www.espn.com/nfl/story/_/id/50244013/sirianni-vrabel-glenn-fined-250k-ref-conduct" target="_blank" rel="noopener noreferrer">ESPN: Sirianni, Vrabel, Glenn fined for conduct toward refs</a></li>
+      </ul>
+      <p class="ps-note">Each row links its own source. This page reports what has been publicly reported and draws no conclusions about intent.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>PFU • Pro Football Uncensored</p>
+      <p class="footer-links"><a href="discipline.html" aria-current="page">Discipline Tracker</a></p>
+    </div>
+  </footer>
+
+  <script src="discipline.js" defer></script>
+</body>
+</html>
