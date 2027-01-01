@@ -58,27 +58,6 @@
    "opponent": ""
   },
   {
-   "id": "f187",
-   "date": "2026-09-12",
-   "week": 1,
-   "name": "Jaylin Smith",
-   "role": "Player",
-   "team": "HOU",
-   "pos": "CB",
-   "type": "fine",
-   "category": "Uniform",
-   "infraction": "Uniform Violations (Socks, Jersey, Undergarments etc.)",
-   "opponent": "LV",
-   "amount": 6223,
-   "suspension": null,
-   "games": null,
-   "flagged": "Not reported",
-   "appeal": "Not reported",
-   "note": "",
-   "source": "https://www.spotrac.com/nfl/transactions/_/phase/regular/type/fine/team/hou",
-   "sourceName": "Spotrac 2026 fines tracker"
-  },
-  {
    "id": "f186",
    "date": "2026-09-15",
    "week": 1,
@@ -304,10 +283,16 @@
    "suspension": null,
    "games": null,
    "flagged": "Not reported",
-   "appeal": "Not reported",
-   "note": "",
+   "appeal": "Upheld",
+   "note": "Upheld on appeal (Broncos Wire, Dec. 5).",
    "source": "https://www.spotrac.com/nfl/transactions/_/phase/regular/type/fine/team/den",
-   "sourceName": "Spotrac 2026 fines tracker"
+   "sourceName": "Spotrac 2026 fines tracker",
+   "extraSources": [
+    {
+     "name": "Broncos Wire: Alex Singleton has 3 of 4 fines rescinded",
+     "url": "https://broncoswire.usatoday.com/story/sports/nfl/broncos/2026/12/05/nfl-news-broncos-alex-singleton-3-of-4-fines-rescinded/92746227007/"
+    }
+   ]
   },
   {
    "id": "f160",
@@ -325,16 +310,21 @@
    "suspension": null,
    "games": null,
    "flagged": "No",
-   "appeal": "Not reported",
-   "note": "Not flagged on the play. FOX Sports noted the amount was below the $23,882 schedule amount for a first helmet offense and that the league did not say why.",
+   "appeal": "Reduced on appeal",
+   "note": "Reduced on appeal from $23,027 to $18,422, per a league source cited by Aaron Wilson (Detroit Sports Nation, Oct. 7).",
    "source": "https://www.spotrac.com/nfl/transactions/_/phase/regular/type/fine/team/det",
    "sourceName": "Spotrac 2026 fines tracker",
    "extraSources": [
     {
      "name": "FOX Sports: NFL deals Stefon Diggs, Jahmyr Gibbs first 5-figure fines of 2026 season",
      "url": "https://www.foxsports.com/stories/nfl/nfl-announces-first-fines-2026-season-including-stefon-diggs-jahmyr-gibbs"
+    },
+    {
+     "name": "Detroit Sports Nation: NFL reduces fine for Jahmyr Gibbs",
+     "url": "https://detroitsportsnation.com/nfl-reduces-jahmyr-gibbs-week-1-fine/richardknight/detroit-lions/10/07/2026/498221/"
     }
-   ]
+   ],
+   "finalAmount": 18422
   },
   {
    "id": "f170",
@@ -833,9 +823,15 @@
    "games": null,
    "flagged": "Not reported",
    "appeal": "Not reported",
-   "note": "",
+   "note": "Front Office Sports reported Tee Higgins received four Week 2 unsportsmanlike conduct fines totaling $59,704, so these repeated rows are separate fines. No appeal outcome for Higgins was found.",
    "source": "https://www.spotrac.com/nfl/transactions/_/phase/regular/type/fine/team/cin",
-   "sourceName": "Spotrac 2026 fines tracker"
+   "sourceName": "Spotrac 2026 fines tracker",
+   "extraSources": [
+    {
+     "name": "Front Office Sports: NFL fines players $300,000 for unsportsmanlike conduct in Week 2",
+     "url": "https://frontofficesports.com/article/nfl-fines-players-300000-for-unsportsmanlike-conduct-in-week-2/"
+    }
+   ]
   },
   {
    "id": "f81",
@@ -854,9 +850,15 @@
    "games": null,
    "flagged": "Not reported",
    "appeal": "Not reported",
-   "note": "",
+   "note": "Front Office Sports reported Tee Higgins received four Week 2 unsportsmanlike conduct fines totaling $59,704, so these repeated rows are separate fines. No appeal outcome for Higgins was found.",
    "source": "https://www.spotrac.com/nfl/transactions/_/phase/regular/type/fine/team/cin",
-   "sourceName": "Spotrac 2026 fines tracker"
+   "sourceName": "Spotrac 2026 fines tracker",
+   "extraSources": [
+    {
+     "name": "Front Office Sports: NFL fines players $300,000 for unsportsmanlike conduct in Week 2",
+     "url": "https://frontofficesports.com/article/nfl-fines-players-300000-for-unsportsmanlike-conduct-in-week-2/"
+    }
+   ]
   },
   {
    "id": "f82",
@@ -875,9 +877,15 @@
    "games": null,
    "flagged": "Not reported",
    "appeal": "Not reported",
-   "note": "",
+   "note": "Front Office Sports reported Tee Higgins received four Week 2 unsportsmanlike conduct fines totaling $59,704, so these repeated rows are separate fines. No appeal outcome for Higgins was found.",
    "source": "https://www.spotrac.com/nfl/transactions/_/phase/regular/type/fine/team/cin",
-   "sourceName": "Spotrac 2026 fines tracker"
+   "sourceName": "Spotrac 2026 fines tracker",
+   "extraSources": [
+    {
+     "name": "Front Office Sports: NFL fines players $300,000 for unsportsmanlike conduct in Week 2",
+     "url": "https://frontofficesports.com/article/nfl-fines-players-300000-for-unsportsmanlike-conduct-in-week-2/"
+    }
+   ]
   },
   {
    "id": "f83",
@@ -896,9 +904,15 @@
    "games": null,
    "flagged": "Not reported",
    "appeal": "Not reported",
-   "note": "",
+   "note": "Front Office Sports reported Tee Higgins received four Week 2 unsportsmanlike conduct fines totaling $59,704, so these repeated rows are separate fines. No appeal outcome for Higgins was found.",
    "source": "https://www.spotrac.com/nfl/transactions/_/phase/regular/type/fine/team/cin",
-   "sourceName": "Spotrac 2026 fines tracker"
+   "sourceName": "Spotrac 2026 fines tracker",
+   "extraSources": [
+    {
+     "name": "Front Office Sports: NFL fines players $300,000 for unsportsmanlike conduct in Week 2",
+     "url": "https://frontofficesports.com/article/nfl-fines-players-300000-for-unsportsmanlike-conduct-in-week-2/"
+    }
+   ]
   },
   {
    "id": "f99",
@@ -985,10 +999,16 @@
    "suspension": null,
    "games": null,
    "flagged": "Not reported",
-   "appeal": "Not reported",
-   "note": "",
+   "appeal": "Rescinded",
+   "note": "Rescinded on appeal. Broncos Wire reported Singleton's Week 2, Week 6 and Week 7 fines were all rescinded; his Week 1 late-hit fine was upheld.",
    "source": "https://www.spotrac.com/nfl/transactions/_/phase/regular/type/fine/team/den",
-   "sourceName": "Spotrac 2026 fines tracker"
+   "sourceName": "Spotrac 2026 fines tracker",
+   "extraSources": [
+    {
+     "name": "Broncos Wire: Alex Singleton has 3 of 4 fines rescinded",
+     "url": "https://broncoswire.usatoday.com/story/sports/nfl/broncos/2026/12/05/nfl-news-broncos-alex-singleton-3-of-4-fines-rescinded/92746227007/"
+    }
+   ]
   },
   {
    "id": "f153",
@@ -1007,9 +1027,15 @@
    "games": null,
    "flagged": "Not reported",
    "appeal": "Not reported",
-   "note": "",
+   "note": "Front Office Sports reported Amon-Ra St. Brown received four Week 2 unsportsmanlike conduct fines totaling $59,704, so these repeated rows are separate fines. No appeal outcome was found.",
    "source": "https://www.spotrac.com/nfl/transactions/_/phase/regular/type/fine/team/det",
-   "sourceName": "Spotrac 2026 fines tracker"
+   "sourceName": "Spotrac 2026 fines tracker",
+   "extraSources": [
+    {
+     "name": "Front Office Sports: NFL fines players $300,000 for unsportsmanlike conduct in Week 2",
+     "url": "https://frontofficesports.com/article/nfl-fines-players-300000-for-unsportsmanlike-conduct-in-week-2/"
+    }
+   ]
   },
   {
    "id": "f154",
@@ -1028,9 +1054,15 @@
    "games": null,
    "flagged": "Not reported",
    "appeal": "Not reported",
-   "note": "",
+   "note": "Front Office Sports reported Amon-Ra St. Brown received four Week 2 unsportsmanlike conduct fines totaling $59,704, so these repeated rows are separate fines. No appeal outcome was found.",
    "source": "https://www.spotrac.com/nfl/transactions/_/phase/regular/type/fine/team/det",
-   "sourceName": "Spotrac 2026 fines tracker"
+   "sourceName": "Spotrac 2026 fines tracker",
+   "extraSources": [
+    {
+     "name": "Front Office Sports: NFL fines players $300,000 for unsportsmanlike conduct in Week 2",
+     "url": "https://frontofficesports.com/article/nfl-fines-players-300000-for-unsportsmanlike-conduct-in-week-2/"
+    }
+   ]
   },
   {
    "id": "f155",
@@ -1049,9 +1081,15 @@
    "games": null,
    "flagged": "Not reported",
    "appeal": "Not reported",
-   "note": "",
+   "note": "Front Office Sports reported Amon-Ra St. Brown received four Week 2 unsportsmanlike conduct fines totaling $59,704, so these repeated rows are separate fines. No appeal outcome was found.",
    "source": "https://www.spotrac.com/nfl/transactions/_/phase/regular/type/fine/team/det",
-   "sourceName": "Spotrac 2026 fines tracker"
+   "sourceName": "Spotrac 2026 fines tracker",
+   "extraSources": [
+    {
+     "name": "Front Office Sports: NFL fines players $300,000 for unsportsmanlike conduct in Week 2",
+     "url": "https://frontofficesports.com/article/nfl-fines-players-300000-for-unsportsmanlike-conduct-in-week-2/"
+    }
+   ]
   },
   {
    "id": "f156",
@@ -1070,9 +1108,15 @@
    "games": null,
    "flagged": "Not reported",
    "appeal": "Not reported",
-   "note": "",
+   "note": "Front Office Sports reported Amon-Ra St. Brown received four Week 2 unsportsmanlike conduct fines totaling $59,704, so these repeated rows are separate fines. No appeal outcome was found.",
    "source": "https://www.spotrac.com/nfl/transactions/_/phase/regular/type/fine/team/det",
-   "sourceName": "Spotrac 2026 fines tracker"
+   "sourceName": "Spotrac 2026 fines tracker",
+   "extraSources": [
+    {
+     "name": "Front Office Sports: NFL fines players $300,000 for unsportsmanlike conduct in Week 2",
+     "url": "https://frontofficesports.com/article/nfl-fines-players-300000-for-unsportsmanlike-conduct-in-week-2/"
+    }
+   ]
   },
   {
    "id": "f152",
@@ -1397,13 +1441,17 @@
    "games": null,
    "flagged": "Not reported",
    "appeal": "Rescinded",
-   "note": "An appeals officer rescinded a $14,926 fine for this celebration, saying it simulated drinking a juice box, not a beer (TSN/AP, Oct. 7). Spotrac lists two $14,926 celebration entries for Juszczyk on this date; reports describe one rescinded fine.",
+   "note": "Juszczyk received two $14,926 fines for pretend-chugging celebrations in Week 2 and won his appeal of both (Front Office Sports, Oct. 7). The NFL and NFLPA then said celebrations imitating drinking a beverage would not be disciplined.",
    "source": "https://www.spotrac.com/nfl/transactions/_/phase/regular/type/fine/team/sf",
    "sourceName": "Spotrac 2026 fines tracker",
    "extraSources": [
     {
      "name": "TSN/AP: NFL rescinds Juszczyk's fine, says it misunderstood celebration",
      "url": "https://www.tsn.ca/nfl/article/nfl-rescinds-juszczyks-fine-says-it-misunderstood-celebration-n1-50124990/"
+    },
+    {
+     "name": "Front Office Sports: Kyle Juszczyk wins chugging celebration appeal",
+     "url": "https://frontofficesports.com/article/kyle-juszczyk-wins-appeal-nfl-fines/"
     }
    ]
   },
@@ -1424,13 +1472,17 @@
    "games": null,
    "flagged": "Not reported",
    "appeal": "Rescinded",
-   "note": "An appeals officer rescinded a $14,926 fine for this celebration, saying it simulated drinking a juice box, not a beer (TSN/AP, Oct. 7). Spotrac lists two $14,926 celebration entries for Juszczyk on this date; reports describe one rescinded fine.",
+   "note": "Juszczyk received two $14,926 fines for pretend-chugging celebrations in Week 2 and won his appeal of both (Front Office Sports, Oct. 7). The NFL and NFLPA then said celebrations imitating drinking a beverage would not be disciplined.",
    "source": "https://www.spotrac.com/nfl/transactions/_/phase/regular/type/fine/team/sf",
    "sourceName": "Spotrac 2026 fines tracker",
    "extraSources": [
     {
      "name": "TSN/AP: NFL rescinds Juszczyk's fine, says it misunderstood celebration",
      "url": "https://www.tsn.ca/nfl/article/nfl-rescinds-juszczyks-fine-says-it-misunderstood-celebration-n1-50124990/"
+    },
+    {
+     "name": "Front Office Sports: Kyle Juszczyk wins chugging celebration appeal",
+     "url": "https://frontofficesports.com/article/kyle-juszczyk-wins-appeal-nfl-fines/"
     }
    ]
   },
@@ -1681,10 +1733,16 @@
    "suspension": null,
    "games": null,
    "flagged": "Not reported",
-   "appeal": "Not reported",
-   "note": "",
+   "appeal": "Rescinded",
+   "note": "Dice-roll touchdown celebration in Week 3. Both fines were dismissed on appeal, per 9NEWS' Mike Klis.",
    "source": "https://www.spotrac.com/nfl/transactions/_/phase/regular/type/fine/team/den",
-   "sourceName": "Spotrac 2026 fines tracker"
+   "sourceName": "Spotrac 2026 fines tracker",
+   "extraSources": [
+    {
+     "name": "EssentiallySports: NFL dismisses Broncos duo's celebration fines upon appeal",
+     "url": "https://www.essentiallysports.com/nfl-active-news-nfl-dismisses-broncos-duos-fines-for-illegal-celebration-upon-appeal"
+    }
+   ]
   },
   {
    "id": "f134",
@@ -1702,10 +1760,16 @@
    "suspension": null,
    "games": null,
    "flagged": "Not reported",
-   "appeal": "Not reported",
-   "note": "",
+   "appeal": "Rescinded",
+   "note": "Dice-roll touchdown celebration in Week 3. Both fines were dismissed on appeal, per 9NEWS' Mike Klis.",
    "source": "https://www.spotrac.com/nfl/transactions/_/phase/regular/type/fine/team/den",
-   "sourceName": "Spotrac 2026 fines tracker"
+   "sourceName": "Spotrac 2026 fines tracker",
+   "extraSources": [
+    {
+     "name": "EssentiallySports: NFL dismisses Broncos duo's celebration fines upon appeal",
+     "url": "https://www.essentiallysports.com/nfl-active-news-nfl-dismisses-broncos-duos-fines-for-illegal-celebration-upon-appeal"
+    }
+   ]
   },
   {
    "id": "f149",
@@ -2189,6 +2253,48 @@
    "note": "",
    "source": "https://www.spotrac.com/nfl/transactions/_/phase/regular/type/fine/team/sf",
    "sourceName": "Spotrac 2026 fines tracker"
+  },
+  {
+   "id": "ns5",
+   "date": "2026-10-02",
+   "week": 3,
+   "name": "Jed York",
+   "role": "Owner",
+   "team": "SF",
+   "pos": "",
+   "type": "fine",
+   "category": "Personal conduct",
+   "infraction": "Personal conduct policy",
+   "opponent": "",
+   "amount": 500000,
+   "suspension": null,
+   "games": null,
+   "flagged": "N/A (off-field)",
+   "appeal": "Accepted the decision",
+   "note": "York was also suspended six games, with credit for time away during the investigation. He said he accepted the decision in full.",
+   "source": "https://www.profootballrumors.com/2026/10/49ers-owner-jed-york-handed-six-game-suspension",
+   "sourceName": "Pro Football Rumors: 49ers owner Jed York handed six-game suspension"
+  },
+  {
+   "id": "ns6",
+   "date": "2026-10-02",
+   "week": 3,
+   "name": "Jed York",
+   "role": "Owner",
+   "team": "SF",
+   "pos": "",
+   "type": "suspension",
+   "category": "Personal conduct",
+   "infraction": "Personal conduct policy",
+   "opponent": "",
+   "amount": null,
+   "suspension": "6 games (credit for time served)",
+   "games": 6,
+   "flagged": "N/A (off-field)",
+   "appeal": "Accepted the decision",
+   "note": "Time away during the investigation counted as time served; eligible to return for Week 7 (Pro Football Rumors, citing ESPN and The Ringer).",
+   "source": "https://www.profootballrumors.com/2026/10/49ers-owner-jed-york-handed-six-game-suspension",
+   "sourceName": "Pro Football Rumors: 49ers owner Jed York handed six-game suspension"
   },
   {
    "id": "f358",
@@ -3293,15 +3399,21 @@
    "type": "fine",
    "category": "Face Mask",
    "infraction": "Face Mask",
-   "opponent": "CHI",
+   "opponent": "CLE",
    "amount": 11941,
    "suspension": null,
    "games": null,
    "flagged": "Not reported",
    "appeal": "Not reported",
-   "note": "",
+   "note": "Week 5 win over Cleveland. PFT reported Fitzpatrick was fined for a hit on a defenseless KC Concepcion and for a facemask tackle on Concepcion, and that he planned to appeal the $17,911 fine. Spotrac lists the opponent as Chicago.",
    "source": "https://www.spotrac.com/nfl/transactions/_/phase/regular/type/fine/team/nyj",
-   "sourceName": "Spotrac 2026 fines tracker"
+   "sourceName": "Spotrac 2026 fines tracker",
+   "extraSources": [
+    {
+     "name": "NBC Sports PFT: Minkah Fitzpatrick, five others fined for player safety fouls in Week 6",
+     "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/minkah-fitzpatrick-five-others-fined-for-player-safety-fouls-in-week-6"
+    }
+   ]
   },
   {
    "id": "f292",
@@ -3314,15 +3426,21 @@
    "type": "fine",
    "category": "Hit on Defenseless Player",
    "infraction": "Hit on Defenseless Player",
-   "opponent": "CHI",
+   "opponent": "CLE",
    "amount": 17911,
    "suspension": null,
    "games": null,
    "flagged": "Not reported",
-   "appeal": "Not reported",
-   "note": "",
+   "appeal": "Appeal planned; outcome not reported",
+   "note": "Week 5 win over Cleveland. PFT reported Fitzpatrick was fined for a hit on a defenseless KC Concepcion and for a facemask tackle on Concepcion, and that he planned to appeal the $17,911 fine. Spotrac lists the opponent as Chicago.",
    "source": "https://www.spotrac.com/nfl/transactions/_/phase/regular/type/fine/team/nyj",
-   "sourceName": "Spotrac 2026 fines tracker"
+   "sourceName": "Spotrac 2026 fines tracker",
+   "extraSources": [
+    {
+     "name": "NBC Sports PFT: Minkah Fitzpatrick, five others fined for player safety fouls in Week 6",
+     "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/minkah-fitzpatrick-five-others-fined-for-player-safety-fouls-in-week-6"
+    }
+   ]
   },
   {
    "id": "f304",
@@ -3472,7 +3590,7 @@
    "infraction": "Uniform violation: unauthorized logo on shoes (Caddix cleats), first offense",
    "opponent": "ATL",
    "amount": 11941,
-   "appeal": "Appealed; pending as of early Nov. (PFT)",
+   "appeal": "Appealed; pending as of Dec. 5; no outcome reported",
    "note": "Fined for the visible Caddix logo on cleats he wore in his Week 6 return from a hamstring injury. The NFL's shoe partners are Nike, Adidas and Under Armour; other brands must cover their logo. Williams says he wears Caddix for injury prevention, and Caddix said it would pay the fine.",
    "source": "https://chicago.suntimes.com/bears/2026/10/25/bears-qb-caleb-williams-fined-11-941-for-wearing-tom-brady-backed-caddix-cleats-another-fine-likely-coming",
    "sourceName": "Chicago Sun-Times",
@@ -3820,10 +3938,16 @@
    "suspension": null,
    "games": null,
    "flagged": "Not reported",
-   "appeal": "Not reported",
-   "note": "",
+   "appeal": "Rescinded",
+   "note": "Rescinded on appeal. Broncos Wire reported Singleton's Week 2, Week 6 and Week 7 fines were all rescinded; his Week 1 late-hit fine was upheld.",
    "source": "https://www.spotrac.com/nfl/transactions/_/phase/regular/type/fine/team/den",
-   "sourceName": "Spotrac 2026 fines tracker"
+   "sourceName": "Spotrac 2026 fines tracker",
+   "extraSources": [
+    {
+     "name": "Broncos Wire: Alex Singleton has 3 of 4 fines rescinded",
+     "url": "https://broncoswire.usatoday.com/story/sports/nfl/broncos/2026/12/05/nfl-news-broncos-alex-singleton-3-of-4-fines-rescinded/92746227007/"
+    }
+   ]
   },
   {
    "id": "f167",
@@ -4198,7 +4322,7 @@
    "infraction": "Uniform violation: unauthorized logo on shoes (Caddix cleats), second offense",
    "opponent": "NE",
    "amount": 23882,
-   "appeal": "Appealed; pending as of early Nov. (PFT)",
+   "appeal": "Appealed; pending as of Dec. 5; no outcome reported",
    "note": "Second cleat fine, doubled from the first, for wearing the same Caddix cleats in the Week 7 win over New England. Williams told ESPN he would not cover the logo.",
    "source": "https://www.espn.com/nfl/story/_/id/50323203/bears-quarterback-caleb-williams-fined-again-cleats",
    "sourceName": "ESPN",
@@ -4355,10 +4479,16 @@
    "suspension": null,
    "games": null,
    "flagged": "Not reported",
-   "appeal": "Not reported",
-   "note": "",
+   "appeal": "Rescinded",
+   "note": "Rescinded on appeal. Broncos Wire reported Singleton's Week 2, Week 6 and Week 7 fines were all rescinded; his Week 1 late-hit fine was upheld.",
    "source": "https://www.spotrac.com/nfl/transactions/_/phase/regular/type/fine/team/den",
-   "sourceName": "Spotrac 2026 fines tracker"
+   "sourceName": "Spotrac 2026 fines tracker",
+   "extraSources": [
+    {
+     "name": "Broncos Wire: Alex Singleton has 3 of 4 fines rescinded",
+     "url": "https://broncoswire.usatoday.com/story/sports/nfl/broncos/2026/12/05/nfl-news-broncos-alex-singleton-3-of-4-fines-rescinded/92746227007/"
+    }
+   ]
   },
   {
    "id": "f130",
@@ -7175,6 +7305,96 @@
    "sourceName": "Spotrac 2026 fines tracker"
   },
   {
+   "id": "ns3",
+   "date": "2026-12-05",
+   "week": 12,
+   "name": "Doug Nussmeier",
+   "role": "Offensive coordinator",
+   "team": "NO",
+   "pos": "OC",
+   "type": "fine",
+   "category": "Delay of game / unfair act",
+   "infraction": "Unnecessary delay related to QB Tyler Shough taking a knee while injured",
+   "opponent": "CIN",
+   "amount": 50000,
+   "suspension": null,
+   "games": null,
+   "flagged": "N/A (coach)",
+   "appeal": "Not reported",
+   "note": "Reported by Tom Pelissero.",
+   "source": "https://www.fox8live.com/2026/12/06/nfl-fines-saints-kellen-moore-doug-nussmeier-tyler-shough-550000-report-says/",
+   "sourceName": "FOX 8: NFL fines Saints, Kellen Moore, Doug Nussmeier and Tyler Shough $550,000, report says"
+  },
+  {
+   "id": "ns2",
+   "date": "2026-12-05",
+   "week": 12,
+   "name": "Kellen Moore",
+   "role": "Head coach",
+   "team": "NO",
+   "pos": "HC",
+   "type": "fine",
+   "category": "Delay of game / unfair act",
+   "infraction": "Unnecessary delay related to QB Tyler Shough taking a knee while injured",
+   "opponent": "CIN",
+   "amount": 100000,
+   "suspension": null,
+   "games": null,
+   "flagged": "N/A (coach)",
+   "appeal": "Not reported",
+   "note": "Reported by Tom Pelissero.",
+   "source": "https://www.fox8live.com/2026/12/06/nfl-fines-saints-kellen-moore-doug-nussmeier-tyler-shough-550000-report-says/",
+   "sourceName": "FOX 8: NFL fines Saints, Kellen Moore, Doug Nussmeier and Tyler Shough $550,000, report says"
+  },
+  {
+   "id": "ns4",
+   "date": "2026-12-05",
+   "week": 12,
+   "name": "New Orleans Saints",
+   "role": "Team",
+   "team": "NO",
+   "pos": "",
+   "type": "fine",
+   "category": "Delay of game / unfair act",
+   "infraction": "Unnecessary delay related to QB Tyler Shough taking a knee while injured",
+   "opponent": "CIN",
+   "amount": 350000,
+   "suspension": null,
+   "games": null,
+   "flagged": "N/A (team)",
+   "appeal": "Not reported",
+   "note": "Club fine reported by Tom Pelissero.",
+   "source": "https://www.fox8live.com/2026/12/06/nfl-fines-saints-kellen-moore-doug-nussmeier-tyler-shough-550000-report-says/",
+   "sourceName": "FOX 8: NFL fines Saints, Kellen Moore, Doug Nussmeier and Tyler Shough $550,000, report says"
+  },
+  {
+   "id": "ns1",
+   "date": "2026-12-05",
+   "week": 12,
+   "name": "Tyler Shough",
+   "role": "Player",
+   "team": "NO",
+   "pos": "QB",
+   "type": "fine",
+   "category": "Delay of game / unfair act",
+   "infraction": "Unnecessary attempt to delay the game (taking a knee while leaving the field injured)",
+   "opponent": "CIN",
+   "amount": 50000,
+   "suspension": null,
+   "games": null,
+   "flagged": "N/A (not a foul)",
+   "appeal": "Appealed by agent; outcome not reported",
+   "note": "Shough separated his shoulder at Cincinnati on Nov. 29 and took a knee on his way to the sideline. The NFL said he went down after apparently being directed to do so by a Saints staffer. Part of $550,000 in fines on the Saints, coaches and Shough.",
+   "source": "https://www.usatoday.com/story/sports/nfl/saints/2026/12/05/tyler-shough-fined-saints-qb-delay-injury/93105228007/",
+   "sourceName": "USA Today: Saints' Tyler Shough fined $50,000 for taking knee while injured",
+   "extraSources": [
+    {
+     "name": "Saints Wire: Tyler Shough's agent calls $50,000 NFL fine 'frankly disgusting'",
+     "url": "https://saintswire.usatoday.com/story/sports/nfl/saints/2026/12/06/tyler-shoughs-agent-calls-50000-nfl-fine-frankly-disgusting/93110140007/"
+    }
+   ]
+  },
+  {
    "id": "s3",
    "date": "2026-12-09",
    "week": 13,
@@ -7840,11 +8060,17 @@
    "amount": 10111,
    "suspension": null,
    "games": null,
-   "flagged": "Not reported",
+   "flagged": "Yes",
    "appeal": "Not reported",
    "note": "",
    "source": "https://www.spotrac.com/nfl/transactions/_/phase/regular/type/fine/team/sea",
-   "sourceName": "Spotrac 2026 fines tracker"
+   "sourceName": "Spotrac 2026 fines tracker",
+   "extraSources": [
+    {
+     "name": "Field Gulls: 3 Seahawks fined following win over the Giants",
+     "url": "https://www.fieldgulls.com/seattle-seahawks-news/182766/3-seahawks-fined-giants-derick-hall-filing-appeal"
+    }
+   ]
   },
   {
    "id": "f318",
@@ -7861,11 +8087,17 @@
    "amount": 11941,
    "suspension": null,
    "games": null,
-   "flagged": "Not reported",
-   "appeal": "Not reported",
-   "note": "",
+   "flagged": "Yes",
+   "appeal": "Appeal planned (NFLPA helping); outcome not reported",
+   "note": "Flagged for unnecessary roughness vs. the Giants; fined $11,941 for pulling a player off a pile. The NFLPA is helping Hall appeal (Field Gulls, Dec. 20).",
    "source": "https://www.spotrac.com/nfl/transactions/_/phase/regular/type/fine/team/sea",
-   "sourceName": "Spotrac 2026 fines tracker"
+   "sourceName": "Spotrac 2026 fines tracker",
+   "extraSources": [
+    {
+     "name": "Field Gulls: 3 Seahawks fined following win over the Giants; Derick Hall filing appeal",
+     "url": "https://www.fieldgulls.com/seattle-seahawks-news/182766/3-seahawks-fined-giants-derick-hall-filing-appeal"
+    }
+   ]
   },
   {
    "id": "f317",
@@ -8374,11 +8606,17 @@
    "amount": 23882,
    "suspension": null,
    "games": null,
-   "flagged": "Not reported",
-   "appeal": "Not reported",
-   "note": "",
+   "flagged": "Yes",
+   "appeal": "Appeal planned; outcome not reported",
+   "note": "Hit on Chiefs QB Patrick Mahomes, whistled for unnecessary roughness. Gonzalez called the fine 'laughable' and said he plans to appeal (Boston.com, Dec. 23).",
    "source": "https://www.spotrac.com/nfl/transactions/_/phase/regular/type/fine/team/ne",
-   "sourceName": "Spotrac 2026 fines tracker"
+   "sourceName": "Spotrac 2026 fines tracker",
+   "extraSources": [
+    {
+     "name": "Boston.com: Christian Gonzalez plans to appeal 'laughable' fine for hit on Patrick Mahomes",
+     "url": "https://www.boston.com/sports/new-england-patriots/2026/12/23/new-england-patriots-christian-gonzalez-fine-nfl-football-hit-patrick-mahomes/"
+    }
+   ]
   },
   {
    "id": "f263",
@@ -8619,7 +8857,7 @@
    "title": "Safety cleats vs. an injuring hit",
    "left": "cw2",
    "right": "late2",
-   "text": "Caleb Williams was fined $23,882 for the logo on the Caddix cleats he says he wears to prevent injuries (second offense, under appeal). Zaire Franklin was fined $17,911, with no suspension, for the leg grab that injured Kyle Monangai. Different rules apply: uniform logos have a fixed escalating schedule, while on-field conduct fines are set per play."
+   "text": "Caleb Williams was fined $23,882 for the logo on the Caddix cleats he says he wears for comfort and to look after his body (second offense; both cleat fines were under appeal as of Dec. 5, with no outcome reported). Zaire Franklin was fined $17,911, with no suspension, for the leg grab that injured Kyle Monangai. Different rules apply: uniform logos have a fixed escalating schedule, while on-field conduct fines are set per play."
   },
   {
    "title": "Same fight, different penalties",

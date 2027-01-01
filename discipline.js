@@ -30,6 +30,9 @@
     return e.amount || 0;
   }
   function isRescinded(e) { return e.appeal === "Rescinded"; }
+  function isReduced(e) { return typeof e.finalAmount === "number" && !isRescinded(e); }
+  function standingAmount(e) { return isReduced(e) ? e.finalAmount : (e.amount || 0); }
+  function isPlayer(e) { return !e.role || e.role === "Player"; }
 
   function byId(id) {
     for (var i = 0; i < data.entries.length; i++) if (data.entries[i].id === id) return data.entries[i];
@@ -42,7 +45,7 @@
   function sideCard(e, label) {
     if (!e) return "";
     return '<div class="dt-side">' +
-      '<p class="dt-side-label">' + esc(label || (e.role === "Head coach" ? "Head coach" : e.pos)) + "</p>" +
+      '<p class="dt-side-label">' + esc(label || (isPlayer(e) ? e.pos : e.role)) + "</p>" +
       '<p class="dt-side-name">' + esc(e.name) + ' <span class="dt-side-team">' + esc(e.team) + "</span></p>" +
       '<p class="dt-side-penalty">' + esc(penaltyText(e)) + "</p>" +
       '<p class="dt-side-infraction">' + esc(e.infraction) + "</p>" +
@@ -107,20 +110,23 @@
   }
 
   function renderTotals(rows) {
-    var fines = rows.filter(function (e) { return e.type === "fine" && e.role === "Player"; });
+    var fines = rows.filter(function (e) { return e.type === "fine" && isPlayer(e); });
     var active = fines.filter(function (e) { return !isRescinded(e); });
     var rescinded = fines.filter(isRescinded);
-    var susp = rows.filter(function (e) { return e.type === "suspension"; });
-    var coaches = rows.filter(function (e) { return e.role === "Head coach"; });
-    var total = active.reduce(function (s, e) { return s + e.amount; }, 0);
+    var reduced = fines.filter(isReduced);
+    var susp = rows.filter(function (e) { return e.type === "suspension" && isPlayer(e); });
+    var otherSusp = rows.filter(function (e) { return e.type === "suspension" && !isPlayer(e); });
+    var others = rows.filter(function (e) { return e.type === "fine" && !isPlayer(e); });
+    var total = active.reduce(function (s, e) { return s + standingAmount(e); }, 0);
     var rescTotal = rescinded.reduce(function (s, e) { return s + e.amount; }, 0);
     var cards = [
       ["Entries shown", rows.length.toLocaleString("en-US"), "of " + data.entries.length.toLocaleString("en-US") + " tracked"],
-      ["Player fines", fines.length.toLocaleString("en-US"), money(total) + " standing"],
-      ["Suspensions", susp.length.toLocaleString("en-US"), "regular season"],
+      ["Player fines", fines.length.toLocaleString("en-US"), money(total) + " standing after appeals"],
+      ["Player suspensions", susp.length.toLocaleString("en-US"), "regular season" + (otherSusp.length ? " (+" + otherSusp.length + " owner)" : "")],
       ["Rescinded on appeal", rescinded.length.toLocaleString("en-US"), money(rescTotal) + " withdrawn"],
     ];
-    if (coaches.length) cards.push(["Coach fines", coaches.length.toLocaleString("en-US"), money(coaches.reduce(function (s, e) { return s + e.amount; }, 0)) + " reported, on hold"]);
+    if (reduced.length) cards.push(["Reduced on appeal", reduced.length.toLocaleString("en-US"), money(reduced.reduce(function (s, e) { return s + (e.amount - e.finalAmount); }, 0)) + " cut"]);
+    if (others.length) cards.push(["Coach, team & owner fines", others.length.toLocaleString("en-US"), money(others.reduce(function (s, e) { return s + e.amount; }, 0)) + " reported"]);
     $("dt-totals").innerHTML = cards.map(function (c) {
       return '<div class="dt-total"><span class="dt-total-label">' + esc(c[0]) + '</span><strong>' + esc(c[1]) + '</strong><span class="dt-total-sub">' + esc(c[2]) + "</span></div>";
     }).join("");
@@ -131,9 +137,9 @@
     rows.forEach(function (e) {
       var c = map[e.category] || (map[e.category] = { category: e.category, fines: 0, amount: 0, rescinded: 0, suspensions: 0 });
       if (e.type === "suspension") c.suspensions++;
-      else if (e.role === "Player") {
+      else if (isPlayer(e)) {
         c.fines++;
-        if (isRescinded(e)) c.rescinded++; else c.amount += e.amount;
+        if (isRescinded(e)) c.rescinded++; else c.amount += standingAmount(e);
       } else { c.fines++; }
     });
     var list = Object.keys(map).map(function (k) { return map[k]; }).sort(function (a, b) { return b.amount - a.amount || (b.fines + b.suspensions) - (a.fines + a.suspensions); });
@@ -183,10 +189,10 @@
       return '<tr' + (isRescinded(e) ? ' class="dt-row-rescinded"' : "") + ">" +
         '<td class="dt-nowrap">' + esc(fmtDate(e.date)) + "</td>" +
         '<td class="dt-num">' + (e.week || "") + "</td>" +
-        '<td class="dt-name"><strong>' + esc(e.name) + "</strong>" + (e.role === "Head coach" ? ' <span class="dt-role">Head coach</span>' : (e.pos ? ' <span class="dt-pos">' + esc(e.pos) + "</span>" : "")) + note + "</td>" +
+        '<td class="dt-name"><strong>' + esc(e.name) + "</strong>" + (!isPlayer(e) ? ' <span class="dt-role">' + esc(e.role) + "</span>" : (e.pos ? ' <span class="dt-pos">' + esc(e.pos) + "</span>" : "")) + note + "</td>" +
         '<td title="' + esc(teamName(e.team)) + '">' + esc(e.team) + "</td>" +
         "<td>" + esc(e.category) + (e.infraction && e.infraction !== e.category ? '<span class="dt-infraction">' + esc(e.infraction) + (e.opponent ? " vs " + esc(e.opponent) : "") + "</span>" : (e.opponent ? '<span class="dt-infraction">vs ' + esc(e.opponent) + "</span>" : "")) + "</td>" +
-        '<td class="dt-penalty' + (e.type === "suspension" ? " dt-susp" : "") + '">' + esc(penaltyText(e)) + "</td>" +
+        '<td class="dt-penalty' + (e.type === "suspension" ? " dt-susp" : "") + '">' + esc(penaltyText(e)) + (isReduced(e) ? '<span class="dt-infraction">Reduced to ' + money(e.finalAmount) + " on appeal</span>" : "") + "</td>" +
         "<td>" + esc(e.flagged) + "</td>" +
         '<td class="' + appealCls.trim() + '">' + esc(e.appeal) + "</td>" +
         '<td class="dt-nowrap"><a href="' + esc(e.source) + '" target="_blank" rel="noopener noreferrer">' + esc(e.sourceName.split(":")[0]) + "</a>" + extra + "</td>" +
@@ -264,7 +270,7 @@
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (json) {
       data = json;
-      $("dt-updated").textContent = "Last updated " + fmtDate(data.updated) + " · " + data.entries.length + " entries from the 2026 season";
+      $("dt-updated").textContent = "Last updated " + fmtDate(data.updated) + " · " + data.entries.length + " entries from the 2026 regular season";
       fillSelects();
       renderComparisons();
       renderSchedule();
