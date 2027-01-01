@@ -9,6 +9,7 @@ const fallbackScores = [
 // Latest News: curated from NFL stories trending on X, Thursday morning Dec 31, 2026 (Week 17).
 // Each item links to a verified article, with a different outlet for each story.
 const fallbackNews = [
+  { title: "Bengals Beat Ravens 37–30 in Overtime to Clinch AFC North", date: "Dec 31, 2026", source: "Associated Press (Sportsnet)", url: "https://www.sportsnet.ca/nfl/article/bengals-clinch-afc-north-title-with-overtime-victory-over-ravens/", image: "assets/hero/burrow-cigar.jpg", imageAlt: "Joe Burrow lights a cigar in the Bengals locker room after Cincinnati clinched the AFC North", imageCredit: "Photo: Ryan Meyer/Bengals", imageLayout: "side" },
   { title: "2026 Pro Bowl: More of a Popularity Contest", date: "Dec 31, 2026", source: "PFU Exclusive", url: "exclusives/pro-bowl-snubs-2026-hubbard-love-williams.html", image: "https://a57.foxsports.com/statics.foxsports.com/www.foxsports.com/content/uploads/2026/12/1294/728/16x9-21-1.jpg?ve=1&tl=1" },
   { title: "Referee Report: White Hat for Bengals’ NYE Game Is on a Heater … With the Ravens", date: "Dec 30, 2026", source: "Sports Illustrated", url: "https://www.si.com/nfl/bengals/onsi/referee-report-white-hat-for-bengals-nye-game-is-on-a-heater-with-the-ravens-01mb1kh148er" },
   { title: "Packers' Zaire Franklin fined by NFL, not suspended for Kyle Monangai leg grab", date: "Dec 30, 2026", source: "ESPN", url: "https://www.espn.com/nfl/story/_/id/50922210/zaire-franklin-fined-not-suspended-kyle-monangai-grab" },
@@ -293,6 +294,12 @@ function renderHero(story) {
 
   hero.classList.remove("has-image");
   hero.style.backgroundImage = "";
+  hero.classList.remove("hero-side-photo");
+  const oldPhoto = hero.querySelector(".hero-photo");
+  if (oldPhoto) oldPhoto.remove();
+
+  let creditEl = hero.querySelector(".hero-photo-credit");
+  if (creditEl) creditEl.remove();
 
   const image = typeof story.image === "string" ? story.image.trim() : "";
   if (!image) return;
@@ -306,6 +313,21 @@ function renderHero(story) {
     }
     hero.style.backgroundImage = 'url("' + cssUrl(image) + '")';
     hero.classList.add("has-image");
+    if (story.imageLayout === "side") {
+      hero.classList.add("hero-side-photo");
+      const photo = document.createElement("img");
+      photo.className = "hero-photo";
+      photo.src = image;
+      photo.alt = story.imageAlt || "";
+      link.prepend(photo);
+    }
+    if (story.imageCredit) {
+      creditEl = document.createElement("span");
+      creditEl.className = "hero-photo-credit";
+      creditEl.textContent = story.imageCredit;
+      if (story.imageAlt) creditEl.title = story.imageAlt;
+      hero.appendChild(creditEl);
+    }
   };
   probe.onerror = () => {
     hero.classList.remove("has-image");
