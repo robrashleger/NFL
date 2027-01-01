@@ -23,6 +23,17 @@
   let history = null; // schedules + closing lines, loaded once per page view
   let historyPromise = null;
   let timer = null;
+  let pendingHash = "";
+  let oddsRequested = false;
+
+  function scrollToPendingHash() {
+    if (!pendingHash) return;
+    const target = Array.from(root.querySelectorAll(".boxscore-section[id]")).find((s) => s.id === pendingHash);
+    if (target) {
+      target.scrollIntoView({ behavior: "auto", block: "start" });
+      pendingHash = "";
+    }
+  }
 
   function safeUrl(value) {
     try {
@@ -693,6 +704,13 @@
     }
 
     html += oddsBoard(data, away, home, final);
+    if (window.PFHOdds) {
+      html += window.PFHOdds.matchupSection(id, {
+        away: { abbr: abbr(away), name: teamName(away) },
+        home: { abbr: abbr(home), name: teamName(home) },
+        date: comp.date || comp.startDate || "",
+      }, final);
+    }
     if (window.PFHWeather) html += window.PFHWeather.matchupSection(data);
     html += recordsSection(away, home, state);
     html += predictorSection(data, away, home, final);
@@ -701,12 +719,13 @@
     html += injuriesSection(data, away, home);
     html += statsSection(data, away, home, pre);
 
-    html += '<p class="matchup-source">Odds, records, injuries, and stats are provided by ESPN and may change. Lines are for information only.</p>';
+    html += '<p class="matchup-source">Odds, records, injuries, and stats are provided by ESPN, and sportsbook comparisons by The Odds API, and may change. Lines are for information only.</p>';
     html += '<div class="boxscore-end"><a class="back-home" href="betting.html">&larr; Back to NFL betting lines</a>' +
       '<a class="boxscore-espn" href="https://www.espn.com/nfl/game/_/gameId/' + encodeURIComponent(id) + '" target="_blank" rel="noopener noreferrer">View on ESPN<span class="visually-hidden"> (opens in a new tab)</span></a></div>';
 
     const jumpLinks = [
       ["matchup-odds", "Odds"],
+      ["best-lines", "Best Lines"],
       ["matchup-weather", "Game-Day Weather"],
       ["matchup-records", "Records & Trends"],
       ["matchup-predictor", "Predictor"],
@@ -784,10 +803,14 @@
           if (current) render(current);
         });
       }
-      if (firstRender && window.location.hash) {
-        const targetId = window.location.hash.slice(1);
-        const target = Array.from(root.querySelectorAll(".boxscore-section[id]")).find((s) => s.id === targetId);
-        if (target) target.scrollIntoView({ behavior: "auto", block: "start" });
+      if (firstRender && window.location.hash) pendingHash = window.location.hash.slice(1);
+      scrollToPendingHash();
+      if (!oddsRequested && window.PFHOdds) {
+        oddsRequested = true;
+        window.PFHOdds.load().then(() => {
+          if (current) render(current);
+          scrollToPendingHash();
+        });
       }
     } catch (err) {
       console.warn("Matchup unavailable:", err);

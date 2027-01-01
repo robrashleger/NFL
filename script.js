@@ -517,6 +517,9 @@ async function fetchBettingLines() {
         total: odds?.overUnder != null ? "O/U " + odds.overUnder : "—",
         moneyline: moneylineLabel(odds, away, home),
         id: event.id,
+        date: event.date || comp.date || "",
+        awayAbbr: away.team.abbreviation || "",
+        homeAbbr: home.team.abbreviation || "",
         weatherEvent: window.PFHWeather ? event : undefined,
       };
     });
@@ -632,6 +635,14 @@ function renderXPosts(posts, containerId = "x-posts-container") {
   }).join("");
 }
 
+// betting.html only: compact best moneyline/spread across sportsbooks (data/odds.json).
+function bettingBestLines(g) {
+  const container = document.getElementById("betting-container");
+  if (!container || String(container.dataset.limit || "").trim().toLowerCase() !== "all") return "";
+  if (!window.PFHOdds || !/^\d{1,15}$/.test(String(g.id ?? ""))) return "";
+  return window.PFHOdds.cardLine(g.id, { away: g.awayAbbr, home: g.homeAbbr, date: g.date });
+}
+
 function renderBetting(lines) {
   const container = document.getElementById("betting-container");
   if (!container) return;
@@ -665,6 +676,7 @@ function renderBetting(lines) {
         </div>
       </dl>
       ${g.weatherEvent && window.PFHWeather ? window.PFHWeather.cardChip(g.id) : ""}
+      ${bettingBestLines(g)}
       <a class="betting-cta" href="${matchupHref}" aria-label="Get the odds: ${matchup} betting matchup">Get the Odds</a>
     </article>`;
   }).join("");
@@ -1178,7 +1190,13 @@ if (document.getElementById("scores-container")) {
 }
 if (document.getElementById("previous-scores-container")) fetchPreviousWeekScores();
 if (document.getElementById("news-container") || document.getElementById("hero")) fetchNews();
-if (document.getElementById("betting-container")) fetchBettingLines();
+if (document.getElementById("betting-container")) {
+  fetchBettingLines();
+  const bettingContainer = document.getElementById("betting-container");
+  if (window.PFHOdds && String(bettingContainer.dataset.limit || "").trim().toLowerCase() === "all") {
+    window.PFHOdds.load().then(() => fetchBettingLines());
+  }
+}
 if (document.getElementById("standings-container")) fetchStandings();
 if (document.getElementById("stats-container")) fetchStats();
 if (document.getElementById("whats-up-container")) renderWhatsUp(whatsUpStories);
