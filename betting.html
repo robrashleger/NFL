@@ -105,6 +105,7 @@
       <div class="card-grid" id="betting-container" data-limit="all">
         <!-- Filled by JS with every upcoming game of the upcoming week -->
       </div>
+      <p class="wx-betting-source" id="betting-weather-source" hidden>Weather chips show outdoor forecasts at kickoff (or noon stadium time if kickoff is TBD). <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Weather data by Open-Meteo.com</a></p>
       <p class="betting-back-bottom"><a class="back-home" href="index.html">&larr; Back to Pro Football Hub</a></p>
     </section>
   </main>
@@ -115,6 +116,8 @@
     </div>
   </footer>
 
+  <script src="stadiums.js" defer></script>
+  <script src="weather.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>

@@ -668,7 +668,8 @@
       kickoffText && !pre ? ["Kickoff", kickoffText] : null,
       location ? ["Venue", location + (venue.grass === false ? " (artificial turf)" : venue.grass === true ? " (grass)" : "")] : null,
       tv ? ["TV", tv] : null,
-      weatherText && !final ? ["Weather", weatherText] : null,
+      weatherText && !final ? ["ESPN weather", weatherText] : null,
+      weatherText && final ? ["Recorded weather", weather.temperature + "°F"] : null,
     ].filter(Boolean);
 
     const boxLink = '<a class="matchup-box-link" href="boxscore.html?id=' + encodeURIComponent(id) + '">' + (final ? "View box score" : "View game box score") + ' &rarr;</a>';
@@ -692,6 +693,7 @@
     }
 
     html += oddsBoard(data, away, home, final);
+    if (window.PFHWeather) html += window.PFHWeather.matchupSection(data);
     html += recordsSection(away, home, state);
     html += predictorSection(data, away, home, final);
     html += recentSection(away, home, state);
@@ -705,6 +707,7 @@
 
     const jumpLinks = [
       ["matchup-odds", "Odds"],
+      ["matchup-weather", "Game-Day Weather"],
       ["matchup-records", "Records & Trends"],
       ["matchup-predictor", "Predictor"],
       ["matchup-recent", "Recent Form"],

@@ -517,6 +517,7 @@ async function fetchBettingLines() {
         total: odds?.overUnder != null ? "O/U " + odds.overUnder : "—",
         moneyline: moneylineLabel(odds, away, home),
         id: event.id,
+        weatherEvent: window.PFHWeather ? event : undefined,
       };
     });
 
@@ -663,9 +664,11 @@ function renderBetting(lines) {
           <dd>${escapeHtml(g.moneyline)}</dd>
         </div>
       </dl>
+      ${g.weatherEvent && window.PFHWeather ? window.PFHWeather.cardChip(g.id) : ""}
       <a class="betting-cta" href="${matchupHref}" aria-label="Get the odds: ${matchup} betting matchup">Get the Odds</a>
     </article>`;
   }).join("");
+  if (window.PFHWeather) window.PFHWeather.renderCards(container, shown);
 }
 const STANDINGS_URL = "https://site.api.espn.com/apis/v2/sports/football/nfl/standings?level=2";
 const LEADERS_URL = "https://site.api.espn.com/apis/site/v3/sports/football/nfl/leaders";
