@@ -1,17 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Pro Football Uncensored"><title>Pro Football Uncensored</title><g>
-<defs><clipPath id="badge1"><path d="M21 7H112L99 113H8Z"/></clipPath></defs>
-<path d="M19 2H118L102 118H2Z" fill="#ffffff"/>
-<g clip-path="url(#badge1)">
-<path d="M0 0H120V120H0Z" fill="#c8102e"/>
-<path d="M0 61H120V120H0Z" fill="#0b1f3a"/>
-<path d="M0 58H120" stroke="#ffffff" stroke-width="3"/>
-<g transform="translate(62 33) rotate(-22)">
- <path d="M-39 0C-23-24 23-24 39 0C23 24-23 24-39 0Z" fill="#ffffff"/>
- <path d="M-27-10Q-31 0-27 10M27-10Q31 0 27 10" fill="none" stroke="#c8102e" stroke-width="3.5"/>
- <path d="M-13 0H13M-9-5V5M-3-5V5M3-5V5M9-5V5" fill="none" stroke="#0b1f3a" stroke-width="3" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Pro Football Uncensored"><title>Pro Football Uncensored</title><rect width="120" height="120" rx="20" fill="#ffffff"/><g>
+<path d="M3 35H39L31 43H3Z" fill="#111111"/>
+<path d="M0 55H32L25 63H0Z" fill="#111111"/>
+<path d="M5 75H36L29 82H9Z" fill="#111111"/>
+<g transform="translate(72 57) rotate(-32)">
+ <path d="M-43 0C-25-33 25-33 43 0C25 33-25 33-43 0Z" fill="#111111"/>
+ <path d="M-28-12Q-33 0-28 12M28-12Q33 0 28 12" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+ <path d="M-13 0H13M-9-7V7M0-7V7M9-7V7" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
 </g>
-<path d="M70 29L118 19L118 35L72 45Z" fill="#071628" stroke="#ffffff" stroke-width="2"/>
-<path d="M78 45L118 38L118 45L80 52Z" fill="#071628"/>
-<mask id="cut2" maskUnits="userSpaceOnUse" x="17" y="64" width="86" height="44"><rect x="17" y="64" width="86" height="44" fill="white"/><rect x="17" y="84.98" width="86" height="1.8" fill="black"/></mask><g mask="url(#cut2)"><path fill="#ffffff" transform="matrix(0.05318 0 -0.00624 -0.04802 25.094 102.616)" d="M469 475Q469 411 444.5 362.0Q420 313 376.0 286.5Q332 260 274 260H218Q212 260 212 254V15Q212 8 208.0 4.0Q204 0 197 0H39Q32 0 28.0 4.0Q24 8 24 15V685Q24 692 28.0 696.0Q32 700 39 700H264Q324 700 370.5 671.5Q417 643 443.0 592.0Q469 541 469 475ZM281 471Q281 504 267.5 521.5Q254 539 231 539H218Q212 539 212 533V411Q212 405 218 405H231Q254 405 267.5 421.5Q281 438 281 471ZM892 539H701Q695 539 695 533V437Q695 431 701 431H800Q807 431 811.0 427.0Q815 423 815 416V285Q815 278 811.0 274.0Q807 270 800 270H701Q695 270 695 264V15Q695 8 691.0 4.0Q687 0 680 0H522Q515 0 511.0 4.0Q507 8 507 15V685Q507 692 511.0 696.0Q515 700 522 700H892Q899 700 903.0 696.0Q907 692 907 685V554Q907 547 903.0 543.0Q899 539 892 539ZM937 208V685Q937 692 941.0 696.0Q945 700 952 700H1110Q1117 700 1121.0 696.0Q1125 692 1125 685V190Q1125 173 1133.0 163.0Q1141 153 1154 153Q1167 153 1174.5 163.0Q1182 173 1182 190V685Q1182 692 1186.0 696.0Q1190 700 1197 700H1355Q1362 700 1366.0 696.0Q1370 692 1370 685V208Q1370 144 1343.0 95.0Q1316 46 1267.0 19.0Q1218 -8 1154 -8Q1089 -8 1040.0 19.0Q991 46 964.0 95.0Q937 144 937 208Z"/></g>
-</g>
+<path d="M18 111 L109 88 L101 98 L18 111Z" fill="#c8102e"/>
 </g></svg>
