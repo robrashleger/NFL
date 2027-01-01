@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NFL Advanced Stats: EPA, Success Rate &amp; CPOE | PFH</title>
+  <meta name="description" content="2026 NFL advanced stats from nflverse: team offense and defense EPA per play, success rate, quarterback EPA and CPOE, receiver target share and WOPR, and rusher EPA." />
+  <link rel="canonical" href="https://robrashleger.github.io/NFL/advanced.html" />
+  <meta name="theme-color" content="#0b1f3a" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta property="og:site_name" content="Pro Football Hub" />
+  <meta property="og:title" content="NFL Advanced Stats: EPA, Success Rate &amp; CPOE | PFH" />
+  <meta property="og:description" content="2026 NFL advanced stats from nflverse: team EPA per play, success rate, quarterback EPA and CPOE, receiver WOPR, and rusher EPA." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://robrashleger.github.io/NFL/advanced.html" />
+  <meta property="og:image" content="https://robrashleger.github.io/NFL/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="PFH - Pro Football Hub" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NFL Advanced Stats: EPA, Success Rate &amp; CPOE | PFH" />
+  <meta name="twitter:description" content="2026 NFL advanced stats from nflverse: team EPA per play, success rate, quarterback EPA and CPOE, receiver WOPR, and rusher EPA." />
+  <meta name="twitter:image" content="https://robrashleger.github.io/NFL/og-image.jpg" />
+  <link rel="preconnect" href="https://a.espncdn.com" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="player-stats-page advanced-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+<header>
+  <div class="container">
+    <a href="index.html" class="logo">
+      <picture><source srcset="PFHLogo.webp" type="image/webp" /><img src="PFHLogo.png" alt="PFH - Pro Football Hub" width="292" height="196" decoding="async" fetchpriority="high" /></picture>
+    </a>
+    <nav aria-label="Primary">
+      <a href="scores.html">Scores</a>
+      <a href="betting.html">Betting</a>
+      <a href="index.html#news">News</a>
+      <a href="index.html#standings">Standings</a>
+      <a href="players.html" aria-current="page">Stats</a>
+    </nav>
+  </div>
+</header>
+
+  <main class="container" id="main-content">
+    <div class="ps-top"><a class="back-home" href="players.html">&larr; Back to Player Season Stats</a></div>
+
+    <section class="ps-panel" aria-labelledby="adv-title">
+      <div class="ps-heading">
+        <div>
+          <p class="ps-kicker">Advanced Stats</p>
+          <h1 id="adv-title">NFL Advanced Stats</h1>
+          <p class="ps-updated" id="adv-updated">Loading nflverse data&hellip;</p>
+        </div>
+        <a class="ps-leaders-link" href="players.html">Player season stats &rarr;</a>
+      </div>
+
+      <div class="ps-tabs" role="tablist" aria-label="Advanced stat view" id="adv-tabs">
+        <button type="button" role="tab" id="adv-tab-teams" aria-controls="adv-view" data-view="teams" aria-selected="true">Team Tiers</button>
+        <button type="button" role="tab" id="adv-tab-qb" aria-controls="adv-view" data-view="qb" aria-selected="false" tabindex="-1">Quarterbacks</button>
+        <button type="button" role="tab" id="adv-tab-rec" aria-controls="adv-view" data-view="rec" aria-selected="false" tabindex="-1">Receivers</button>
+        <button type="button" role="tab" id="adv-tab-rush" aria-controls="adv-view" data-view="rush" aria-selected="false" tabindex="-1">Rushers</button>
+      </div>
+
+      <form class="ps-filters adv-filters" id="adv-filters" role="search" aria-label="Filter advanced stats">
+        <label class="ps-field ps-field-search" id="adv-search-wrap">
+          <span>Search players</span>
+          <input type="search" id="adv-search" placeholder="Player name" autocomplete="off" enterkeyhint="search" />
+        </label>
+        <label class="ps-field">
+          <span>Team</span>
+          <select id="adv-team"><option value="">All teams</option></select>
+        </label>
+        <label class="ps-field" id="adv-pos-wrap" hidden>
+          <span>Position</span>
+          <select id="adv-pos"><option value="">All positions</option></select>
+        </label>
+        <button type="button" class="ps-reset" id="adv-reset">Reset filters</button>
+      </form>
+
+      <div id="adv-view" role="tabpanel" aria-labelledby="adv-tab-teams">
+        <div class="adv-chart-block" id="adv-chart-block">
+          <h2 class="adv-h2">Team EPA tiers</h2>
+          <p class="adv-chart-note">Offense EPA per play runs left to right (better offenses to the right). Defense EPA per play allowed runs bottom to top (better defenses toward the top). Dashed lines mark the league average.</p>
+          <div class="adv-chart" id="adv-chart"></div>
+          <ul class="adv-legend" aria-hidden="true">
+            <li><span class="adv-swatch adv-swatch-best"></span>Top right: strong offense, strong defense</li>
+            <li><span class="adv-swatch adv-swatch-worst"></span>Bottom left: below average on both</li>
+          </ul>
+        </div>
+
+        <div class="ps-summary" id="adv-summary" aria-live="polite"></div>
+
+        <div class="ps-table-wrap" id="adv-table-wrap" role="region" aria-label="Advanced stats table" tabindex="0" aria-busy="true">
+          <p class="ps-state">Loading advanced stats&hellip;</p>
+        </div>
+        <noscript><p class="ps-state">Enable JavaScript to view advanced stats.</p></noscript>
+
+        <div class="ps-more" id="adv-more" hidden>
+          <button type="button" id="adv-more-btn">Show more</button>
+          <button type="button" id="adv-all-btn" class="ps-more-secondary">Show all</button>
+        </div>
+        <p class="adv-threshold" id="adv-threshold"></p>
+      </div>
+
+      <section class="adv-glossary" aria-labelledby="adv-glossary-title">
+        <h2 class="adv-h2" id="adv-glossary-title">What these stats mean</h2>
+        <dl>
+          <dt>EPA (Expected Points Added)</dt>
+          <dd>How much a play changes a team's expected points, based on down, distance, field position and time. A 12-yard gain on 3rd-and-10 is worth more than the same gain on 3rd-and-2. Positive EPA per play is good for an offense; for a defense, lower (more negative) EPA allowed per play is better.</dd>
+          <dt>Success rate</dt>
+          <dd>The share of plays with positive EPA. It measures how consistently an offense stays on schedule, rather than how big its plays are.</dd>
+          <dt>CPOE (Completion Percentage Over Expected)</dt>
+          <dd>How often a quarterback completes passes compared with the expected completion rate for throws of similar difficulty. +5.0 means five percentage points better than expected.</dd>
+          <dt>aDOT (Average Depth of Target)</dt>
+          <dd>The average distance downfield of a quarterback's throws, or of the passes thrown to a receiver, in yards past the line of scrimmage.</dd>
+          <dt>Target share and air yards share</dt>
+          <dd>The percentage of a team's targets, and of its receiving air yards, that went to a player.</dd>
+          <dt>WOPR (Weighted Opportunity Rating)</dt>
+          <dd>Combines target share and air yards share into one number for a receiver's role in the passing game: 1.5 &times; target share + 0.7 &times; air yards share.</dd>
+        </dl>
+        <p class="adv-method">Plays counted are regular-season scrimmage plays: pass attempts, sacks, scrambles and designed runs. Kneels, spikes, special teams and plays nullified by penalty are excluded. Pass EPA counts dropbacks; rush EPA counts designed runs. Rusher carries include quarterback scrambles.</p>
+      </section>
+
+      <p class="ps-note" id="adv-credit">Data: <a href="https://github.com/nflverse/nflverse-data" target="_blank" rel="noopener">nflverse</a> (updated nightly), licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY 4.0</a>. Aggregated by Pro Football Hub.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>PFH &bull; Pro Football Hub</p>
+    </div>
+  </footer>
+
+  <script src="advanced.js" defer></script>
+</body>
+</html>
