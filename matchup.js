@@ -353,7 +353,7 @@
       '<div class="matchup-affiliate-copy"><strong>' + heading + '</strong><span>' + text + '</span></div>' +
       '<a class="betting-cta matchup-cta" href="' + e(AFFILIATE_URL) + '" target="_blank" rel="sponsored nofollow noopener">Get the Odds<span class="visually-hidden"> (opens in a new tab)</span></a>' +
       '<p class="matchup-affiliate-legal"><span class="betting-disclosure">We may earn a commission if you sign up through our links.</span> ' +
-      '<span>21+ only. Gambling problem? Call 1-800-GAMBLER.</span></p>' +
+      '<span>21+ only. Gambling problem? Call 1-800-GAMBLER.</span> <a class="sb-matchup-link" href="sportsbooks.html">Compare sportsbooks</a></p>' +
       '</aside>';
   }
 
