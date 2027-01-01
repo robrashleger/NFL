@@ -10,11 +10,11 @@ const fallbackScores = [
 // Each item links to a verified article, with a different outlet for each story.
 const fallbackNews = [
   { title: "2026 Pro Bowl: More of a Popularity Contest", date: "Dec 31, 2026", source: "PFU Exclusive", url: "exclusives/pro-bowl-snubs-2026-hubbard-love-williams.html", image: "https://a57.foxsports.com/statics.foxsports.com/www.foxsports.com/content/uploads/2026/12/1294/728/16x9-21-1.jpg?ve=1&tl=1" },
-  { title: "Packers' Zaire Franklin fined $17,911 for tackle of Bears' Kyle Monangai", date: "Dec 30, 2026", source: "Associated Press", url: "https://www.sportsnet.ca/nfl/article/packers-zaire-franklin-fined-17911-for-tackle-of-bears-kyle-monangai/" },
+  { title: "Referee Report: White Hat for Bengals’ NYE Game Is on a Heater … With the Ravens", date: "Dec 30, 2026", source: "Sports Illustrated", url: "https://www.si.com/nfl/bengals/onsi/referee-report-white-hat-for-bengals-nye-game-is-on-a-heater-with-the-ravens-01mb1kh148er" },
+  { title: "Packers' Zaire Franklin fined by NFL, not suspended for Kyle Monangai leg grab", date: "Dec 30, 2026", source: "ESPN", url: "https://www.espn.com/nfl/story/_/id/50922210/zaire-franklin-fined-not-suspended-kyle-monangai-grab" },
   { title: "Cowboys' George Pickens fined $100,000 for violating NFL's media policy, per report", date: "Dec 30, 2026", source: "CBS Sports", url: "https://www.cbssports.com/nfl/news/cowboys-george-pickens-fined-violating-media-policy-report/" },
-  { title: "Sean Payton on Pat Bryant II replay blunder: NFL has “all those angles”", date: "Dec 28, 2026", source: "NBC Sports", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/sean-payton-on-pat-bryant-ii-replay-blunder-nfl-has-all-those-angles" },
+  { title: "Netflix sets Christmas Day NFL record with massive Bills-Broncos audience", date: "Dec 31, 2026", source: "Sports Business Journal", url: "https://www.sportsbusinessjournal.com/Articles/2026/12/30/netflix-sets-christmas-day-nfl-record-with-massive-bills-broncos-audience/" },
   { title: "Roger Goodell praises NFL teams amid tanking push by some fans", date: "Dec 29, 2026", source: "Los Angeles Times", url: "https://sports.yahoo.com/nfl/articles/roger-goodell-praises-nfl-teams-030619601.html" },
-  { title: "Chiefs replacing rough playing field at Arrowhead Stadium", date: "Dec 28, 2026", source: "Sports Business Journal", url: "https://www.sportsbusinessjournal.com/Articles/2026/12/28/chiefs-replacing-rough-playing-field-at-arrowhead-stadium/" },
 ];
 
 // Recent NFL posts on X, verified from X on Thursday afternoon, Dec 31, 2026 (CST).
@@ -326,11 +326,12 @@ async function fetchNews() {
 // What's Up: recent NFL opinion, analysis, and column pieces, verified Tuesday morning Dec 29, 2026.
 // One reputable outlet per piece.
 const whatsUpStories = [
+  { title: "Pat Bryant's fumble: NFL expert explains how referee's review could have missed key moment", author: "Sam Jane", source: "The Denver Post", date: "Dec 29, 2026", label: "Analysis", url: "https://www.denverpost.com/2026/12/29/referee-explains-pat-bryant-broncos-fumble/" },
   { title: "Giants, Broncos deserved better from NFL officials. So did fans", author: "Nancy Armour", source: "USA Today", date: "Dec 30, 2026", label: "Opinion", url: "https://qconline.com/sports/professional/nfl/article_54c147a0-db4b-59b3-8984-9ab1a9c0fe50.html" },
+  { title: "Ranking worst Pro Bowl snubs from Abdul Carter to Chuba Hubbard", author: "Michael Middlehurst-Schwartz", source: "USA Today", date: "Dec 31, 2026", label: "Opinion", url: "https://www.usatoday.com/story/sports/nfl/2026/12/31/pro-bowl-snubs-abdul-carter-chuba-hubbard-rosters/93433979007/" },
   { title: "Troy Aikman still isn’t afraid to call out NFL officials", author: "Matt Yoder", source: "Awful Announcing", date: "Dec 29, 2026", label: "Analysis", url: "https://awfulannouncing.com/espn/troy-aikman-still-isnt-afraid-to-call-out-nfl-officials.html" },
   { title: "NFL Injury Reporting Draws Scrutiny as Sports Betting Grows", author: "Ian Valentino", source: "Deadspin", date: "Dec 29, 2026", label: "Analysis", url: "https://deadspin.com/legal-betting/nfl-injury-reporting-draws-scrutiny-as-sports-betting-grows/" },
   { title: "Anticlimactic Week 18 Looms for NFL", author: "Mark Maske", source: "Front Office Sports", date: "Dec 29, 2026", label: "Analysis", url: "https://frontofficesports.com/article/nfl-week-18-media-ratings-playoffs/" },
-  { title: "Referees Were the Real Losers in the Patriots’ Comeback Win Over the Chiefs", author: "Mike Kadlick", source: "Sports Illustrated", date: "Dec 22, 2026", label: "Analysis", url: "https://www.si.com/nfl/referees-were-the-real-losers-in-patriots-comeback-win-over-chiefs" },
 ];
 
 function renderWhatsUp(stories) {
