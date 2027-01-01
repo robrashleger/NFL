@@ -3457,6 +3457,33 @@
    "opponent": ""
   },
   {
+   "role": "Player",
+   "team": "CHI",
+   "pos": "QB",
+   "type": "fine",
+   "category": "Uniform",
+   "suspension": null,
+   "games": null,
+   "flagged": "No (uniform)",
+   "name": "Caleb Williams",
+   "id": "cw1",
+   "date": "2026-10-20",
+   "week": 6,
+   "infraction": "Uniform violation: unauthorized logo on shoes (Caddix cleats), first offense",
+   "opponent": "ATL",
+   "amount": 11941,
+   "appeal": "Appealed; pending as of early Nov. (PFT)",
+   "note": "Fined for the visible Caddix logo on cleats he wore in his Week 6 return from a hamstring injury. The NFL's shoe partners are Nike, Adidas and Under Armour; other brands must cover their logo. Williams says he wears Caddix for injury prevention, and Caddix said it would pay the fine.",
+   "source": "https://chicago.suntimes.com/bears/2026/10/25/bears-qb-caleb-williams-fined-11-941-for-wearing-tom-brady-backed-caddix-cleats-another-fine-likely-coming",
+   "sourceName": "Chicago Sun-Times",
+   "extraSources": [
+    {
+     "name": "NBC Chicago: Why was Caleb Williams fined for his cleats?",
+     "url": "https://www.nbcchicago.com/news/local/caleb-williams-fined-nearly-12k-for-cleats-but-could-he-be-fined-again/4007381/"
+    }
+   ]
+  },
+  {
    "id": "c2",
    "date": "2026-10-21",
    "week": 6,
@@ -4154,6 +4181,37 @@
    "note": "",
    "source": "https://www.spotrac.com/nfl/transactions/_/phase/regular/type/fine/team/was",
    "sourceName": "Spotrac 2026 fines tracker"
+  },
+  {
+   "role": "Player",
+   "team": "CHI",
+   "pos": "QB",
+   "type": "fine",
+   "category": "Uniform",
+   "suspension": null,
+   "games": null,
+   "flagged": "No (uniform)",
+   "name": "Caleb Williams",
+   "id": "cw2",
+   "date": "2026-10-29",
+   "week": 7,
+   "infraction": "Uniform violation: unauthorized logo on shoes (Caddix cleats), second offense",
+   "opponent": "NE",
+   "amount": 23882,
+   "appeal": "Appealed; pending as of early Nov. (PFT)",
+   "note": "Second cleat fine, doubled from the first, for wearing the same Caddix cleats in the Week 7 win over New England. Williams told ESPN he would not cover the logo.",
+   "source": "https://www.espn.com/nfl/story/_/id/50323203/bears-quarterback-caleb-williams-fined-again-cleats",
+   "sourceName": "ESPN",
+   "extraSources": [
+    {
+     "name": "Reuters: Bears QB Caleb Williams fined over cleats again",
+     "url": "https://www.reuters.com/sports/report-bears-qb-caleb-williams-fined-over-cleats-again--flm-2026-10-30/"
+    },
+    {
+     "name": "RG: Williams' cleat fines remain under appeal",
+     "url": "https://rg.org/news/football/caleb-williams-two-fines-appeal-caddix-cleats"
+    }
+   ]
   },
   {
    "id": "f6",
@@ -8556,6 +8614,12 @@
    "left": "late1",
    "right": "late2",
    "text": "On Dec. 30 the NFL fined George Pickens $100,000 for violating its media access policy and fined Zaire Franklin $17,911, with no suspension, for the Christmas Day leg grab that injured Bears RB Kyle Monangai. The cases fall under different policies, and Pickens' fine followed repeated absences and a written warning."
+  },
+  {
+   "title": "Safety cleats vs. an injuring hit",
+   "left": "cw2",
+   "right": "late2",
+   "text": "Caleb Williams was fined $23,882 for the logo on the Caddix cleats he says he wears to prevent injuries (second offense, under appeal). Zaire Franklin was fined $17,911, with no suspension, for the leg grab that injured Kyle Monangai. Different rules apply: uniform logos have a fixed escalating schedule, while on-field conduct fines are set per play."
   },
   {
    "title": "Same fight, different penalties",
