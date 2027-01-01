@@ -10,14 +10,11 @@ const fallbackScores = [
 // Each item links to a verified article, with a different outlet for each story.
 const fallbackNews = [
   { title: "2026 Pro Bowl: More of a Popularity Contest", date: "Dec 31, 2026", source: "PFH Exclusive", url: "exclusives/pro-bowl-snubs-2026-hubbard-love-williams.html", image: "https://a57.foxsports.com/statics.foxsports.com/www.foxsports.com/content/uploads/2026/12/1294/728/16x9-21-1.jpg?ve=1&tl=1" },
-  { title: "Jay Glazer responds to buzz over vacation photos with Sean McVay's wife: \"I'm on a vacation with MY wife\"", date: "Dec 31, 2026", source: "AL.com", url: "https://www.al.com/sports/2026/12/nfl-insider-speaks-out-about-photos-posted-of-him-vacationing-with-a-coachs-wife.html" },
-  { title: "Peterson, Gronkowski, Roethlisberger and Sherman among 15 finalists for Pro Football Hall of Fame Class of 2027", date: "Dec 29, 2026", source: "Reuters", url: "https://www.reuters.com/sports/adrian-peterson-rob-gronkowski-ben-roethlisberger-among-hof-finalists--flm-2026-12-29/" },
-  { title: "Cardinals fire GM Monti Ossenfort after 19-47 run before season even ends", date: "Dec 29, 2026", source: "NFL.com", url: "https://www.nfl.com/news/cardinals-fire-gm-monti-ossenfort-after-three-plus-seasons-with-team", image: "https://static.www.nfl.com/image/upload/t_editorial_landscape_12_desktop/league/zqavmxitw7lrd6ik72u1" },
-  { title: "Bills-Broncos Christmas game draws 36 million viewers, the most-streamed NFL game ever on Netflix", date: "Dec 30, 2026", source: "Variety", url: "https://variety.com/2026/tv/news/bills-broncos-christmas-game-netflix-viewership-record-1236986544/" },
-  { title: "Packers LB Zaire Franklin fined $17,911, not suspended, for grabbing Kyle Monangai's leg after play", date: "Dec 30, 2026", source: "NBC Sports", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/zaire-franklin-fined-17-911-for-grabbing-kyle-monangais-leg-after-play" },
-  { title: "Ravens shut down Lamar Jackson for the season as questions about his Baltimore future grow", date: "Dec 28, 2026", source: "CBS Sports", url: "https://www.cbssports.com/nfl/news/ravens-shut-down-lamar-jackson-for-season-qb-2026/" },
-  { title: "Nick Sirianni gets zero votes in The Athletic's anonymous player poll on most desirable head coaches", date: "Dec 30, 2026", source: "SB Nation", url: "https://www.bleedinggreennation.com/news/195701/nick-sirianni-receives-zero-votes-in-nfl-player-poll-asking-which-head-coaches-are-most-desirable-to-play-for" },
-  { title: "Saints place QB Tyler Shough on season-ending IR; Spencer Rattler to start final two games", date: "Dec 30, 2026", source: "Bleacher Report", url: "https://bleacherreport.com/articles/25550703-spencer-rattler-named-saints-qb1-tyler-shough-placed-season-ending-ir-shoulder-injury" },
+  { title: "Packers' Zaire Franklin fined $17,911 for tackle of Bears' Kyle Monangai", date: "Dec 30, 2026", source: "Associated Press", url: "https://www.sportsnet.ca/nfl/article/packers-zaire-franklin-fined-17911-for-tackle-of-bears-kyle-monangai/" },
+  { title: "Cowboys' George Pickens fined $100,000 for violating NFL's media policy, per report", date: "Dec 30, 2026", source: "CBS Sports", url: "https://www.cbssports.com/nfl/news/cowboys-george-pickens-fined-violating-media-policy-report/" },
+  { title: "Sean Payton on Pat Bryant II replay blunder: NFL has “all those angles”", date: "Dec 28, 2026", source: "NBC Sports", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/sean-payton-on-pat-bryant-ii-replay-blunder-nfl-has-all-those-angles" },
+  { title: "Roger Goodell praises NFL teams amid tanking push by some fans", date: "Dec 29, 2026", source: "Los Angeles Times", url: "https://sports.yahoo.com/nfl/articles/roger-goodell-praises-nfl-teams-030619601.html" },
+  { title: "Chiefs replacing rough playing field at Arrowhead Stadium", date: "Dec 28, 2026", source: "Sports Business Journal", url: "https://www.sportsbusinessjournal.com/Articles/2026/12/28/chiefs-replacing-rough-playing-field-at-arrowhead-stadium/" },
 ];
 
 // Recent NFL posts on X, verified from X on Thursday afternoon, Dec 31, 2026 (CST).
@@ -329,12 +326,11 @@ async function fetchNews() {
 // What's Up: recent NFL opinion, analysis, and column pieces, verified Tuesday morning Dec 29, 2026.
 // One reputable outlet per piece.
 const whatsUpStories = [
-  { title: "Prisco's NFL Week 17 Power Rankings: Seahawks surge back, but can they challenge the 49ers?", author: "Pete Prisco", source: "CBS Sports", date: "Dec 29, 2026", label: "Analysis", url: "https://www.cbssports.com/nfl/news/priscos-nfl-week-17-power-rankings-seahawks-49ers-super-bowl/" },
-  { title: "NFL Playoff Picture Week 17: NFC North showdown looming and QB questions in the AFC", author: "Eric Edholm", source: "Yahoo Sports", date: "Dec 28, 2026", label: "Analysis", url: "https://sports.yahoo.com/nfl/article/nfl-playoff-picture-week-17-nfc-north-showdown-looming-and-qb-questions-in-the-afc-054746188.html" },
-  { title: "PFT's Week 17 2026 NFL power rankings", author: "Mike Florio", source: "NBC Sports", date: "Dec 29, 2026", label: "Analysis", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/pfts-week-17-2026-nfl-power-rankings" },
-  { title: "NFL picks, predictions for Week 17: Patriots upset Broncos; Steelers, Browns stay alive in AFC playoff race", author: "Bill Bender", source: "Sporting News", date: "Dec 29, 2026", label: "Picks", url: "https://www.sportingnews.com/uk/nfl/news/nfl-picks-predictions-week-17/cafa47cf9ea83e92b0e0a0b2" },
-  { title: "NFL Week 16 takeaways, fantasy spin off every weekend game", author: "NFL Nation", source: "ESPN", date: "Dec 27, 2026", label: "Analysis", url: "https://www.espn.com/nfl/story/_/id/50867730/week-16-games-takeaways-questions-2026" },
-  { title: "NFL Week 16 Sunday aftermath: Chiefs' blueprint for beating 49ers; AFC wild-card race stuck in mud", author: "Kevin Patra", source: "NFL.com", date: "Dec 28, 2026", label: "Analysis", url: "https://www.nfl.com/news/nfl-week-16-sunday-aftermath-chiefs-blueprint-for-beating-49ers-afc-wild-card-race-stuck-in-mud" },
+  { title: "Giants, Broncos deserved better from NFL officials. So did fans", author: "Nancy Armour", source: "USA Today", date: "Dec 30, 2026", label: "Opinion", url: "https://qconline.com/sports/professional/nfl/article_54c147a0-db4b-59b3-8984-9ab1a9c0fe50.html" },
+  { title: "Troy Aikman still isn’t afraid to call out NFL officials", author: "Matt Yoder", source: "Awful Announcing", date: "Dec 29, 2026", label: "Analysis", url: "https://awfulannouncing.com/espn/troy-aikman-still-isnt-afraid-to-call-out-nfl-officials.html" },
+  { title: "NFL Injury Reporting Draws Scrutiny as Sports Betting Grows", author: "Ian Valentino", source: "Deadspin", date: "Dec 29, 2026", label: "Analysis", url: "https://deadspin.com/legal-betting/nfl-injury-reporting-draws-scrutiny-as-sports-betting-grows/" },
+  { title: "Anticlimactic Week 18 Looms for NFL", author: "Mark Maske", source: "Front Office Sports", date: "Dec 29, 2026", label: "Analysis", url: "https://frontofficesports.com/article/nfl-week-18-media-ratings-playoffs/" },
+  { title: "Referees Were the Real Losers in the Patriots’ Comeback Win Over the Chiefs", author: "Mike Kadlick", source: "Sports Illustrated", date: "Dec 22, 2026", label: "Analysis", url: "https://www.si.com/nfl/referees-were-the-real-losers-in-patriots-comeback-win-over-chiefs" },
 ];
 
 function renderWhatsUp(stories) {
