@@ -3,7 +3,8 @@ name: Update sportsbook odds
 on:
   schedule:
     # Credit budget (free plan: 500 credits/month):
-    #   1 call = markets (h2h, spreads, totals = 3) x regions (us = 1) = 3 credits.
+    #   1 call = markets (h2h, spreads, totals = 3) x 1 group of 10 bookmakers = 3 credits.
+    #   The Odds API bills every group of up to 10 bookmakers as one region.
     #   Every 6 hours = 4 calls/day x ~30.5 days = ~122 calls = ~366 credits/month.
     #   Leaves ~130 credits for manual workflow_dispatch runs and retries.
     #   Extra Sunday game-window runs are intentionally not scheduled so the

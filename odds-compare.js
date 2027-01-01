@@ -12,7 +12,9 @@
     williamhill_us: "Caesars Sportsbook",
     fanatics: "Fanatics Sportsbook",
   };
-  const BOOK_ORDER = ["draftkings", "fanduel", "betmgm", "williamhill_us", "fanatics", "betrivers", "espnbet"];
+  // State-licensed US sportsbooks only. Keep in sync with scripts/fetch_odds.py.
+  const BOOK_ORDER = ["draftkings", "fanduel", "betmgm", "williamhill_us", "fanatics", "betrivers", "espnbet", "hardrockbet", "ballybet", "betparx"];
+  const ALLOWED_BOOKMAKERS = new Set(BOOK_ORDER);
   const TEAM_ABBR = {
     "arizona cardinals": "ARI", "atlanta falcons": "ATL", "baltimore ravens": "BAL", "buffalo bills": "BUF",
     "carolina panthers": "CAR", "chicago bears": "CHI", "cincinnati bengals": "CIN", "cleveland browns": "CLE",
@@ -26,6 +28,7 @@
 
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
   const arr = (v) => (Array.isArray(v) ? v.filter((x) => x != null) : []);
+  const licensedBooks = (game) => arr(game?.bookmakers).filter((b) => ALLOWED_BOOKMAKERS.has(b.key));
   let promise = null;
   let state = { status: "loading" }; // loading | ready | error
 
@@ -37,6 +40,8 @@
           return res.json();
         })
         .then((data) => {
+          // Filter older data too, so only licensed sportsbooks are used.
+          data = { ...data, games: arr(data?.games).map((g) => ({ ...g, bookmakers: licensedBooks(g) })) };
           state = { status: "ready", data };
           return state;
         })
@@ -169,7 +174,7 @@
     if (state.status === "loading") return "";
     if (state.status !== "ready" || isStale(state.data)) return unavailable();
     const game = findGame(espnId, { home: teams.home.abbr, away: teams.away.abbr, date: teams.date });
-    const books = sortBooks(arr(game?.bookmakers));
+    const books = sortBooks(licensedBooks(game));
     if (!game || !books.length) return unavailable();
 
     const best = bestScores(books);
@@ -207,7 +212,7 @@
         '<small>' + esc(pick.b.title || pick.b.key) + "</small></td>";
     }).join("") + "<td></td></tr>";
 
-    const note = '<p class="matchup-note">Compare the spread, total, and moneyline at each sportsbook' +
+    const note = '<p class="matchup-note">Compare the spread, total, and moneyline at state-licensed US sportsbooks' +
       (final ? " (lines shown are the last ones collected before or during the game)" : "") +
       '. Highlighted cells are the best available number or price in that column. Sportsbook names link to our affiliate partners where available. ' +
       "Odds via The Odds API, updated " + esc(fmtCT(state.data.fetched_at)) + ".</p>";
@@ -235,7 +240,7 @@
   function cardLine(espnId, info) {
     if (state.status !== "ready" || isStale(state.data)) return "";
     const game = findGame(espnId, info);
-    const books = arr(game?.bookmakers);
+    const books = licensedBooks(game);
     if (!books.length) return "";
     const parts = [];
     const ml = [];

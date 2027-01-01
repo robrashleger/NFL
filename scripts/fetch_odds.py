@@ -4,7 +4,7 @@
 The API key is read from the ODDS_API_KEY environment variable and is never
 written to disk or printed. The browser only ever loads data/odds.json.
 
-Cost: markets (h2h,spreads,totals = 3) x regions (us = 1) = 3 credits per call.
+Cost: markets (h2h,spreads,totals = 3) x 1 group of up to 10 bookmakers = 3 credits per call.
 
 Usage:
   python scripts/fetch_odds.py                 # live call (3 credits)
@@ -21,8 +21,17 @@ from datetime import datetime, timezone
 
 API = "https://api.the-odds-api.com/v4/sports/americanfootball_nfl/odds"
 ESPN = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"
+# State-licensed US sportsbooks only. Keep in sync with odds-compare.js.
+# Every group of up to 10 bookmakers is billed as one region; do not exceed 10
+# without revisiting the credit budget in .github/workflows/odds.yml.
+ALLOWED_BOOKMAKERS = (
+    "draftkings", "fanduel", "betmgm", "williamhill_us", "fanatics",
+    "betrivers", "espnbet", "hardrockbet", "ballybet", "betparx",
+)
+assert len(ALLOWED_BOOKMAKERS) <= 10
+
 PARAMS = {
-    "regions": "us",
+    "bookmakers": ",".join(ALLOWED_BOOKMAKERS),
     "markets": "h2h,spreads,totals",
     "oddsFormat": "american",
     "dateFormat": "iso",
@@ -221,7 +230,7 @@ def main():
             "away_team": away,
             "home_abbr": team_abbr(home),
             "away_abbr": team_abbr(away),
-            "bookmakers": [compact_book(b, home, away) for b in g.get("bookmakers") or []],
+            "bookmakers": [compact_book(b, home, away) for b in g.get("bookmakers") or [] if b.get("key") in ALLOWED_BOOKMAKERS],
         })
     compact.sort(key=lambda g: g.get("commence_time") or "")
 
