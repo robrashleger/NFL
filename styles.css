@@ -3433,3 +3433,42 @@ html:has(body.boxscore-page) {
 .dt-table .dt-num { text-align: right; }
 .dt-table td.dt-nowrap, .dt-table .dt-penalty { white-space: nowrap; }
 .dt-table td.dt-name { min-width: 11rem; }
+
+/* Salary pages (salaries.html, coaches.html) */
+.sal-coverage { margin-top: 0.6rem; font-size: 0.92rem; color: var(--muted); max-width: 80ch; }
+.sal-links { margin-top: 0.8rem; display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; }
+.sal-links a { color: var(--navy); font-weight: 700; }
+.sal-links a:hover, .sal-links a:focus-visible { color: var(--accent); }
+.sal-top-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.sal-top-list { list-style: none; counter-reset: sal; padding: 0; margin: 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.sal-top-list li { counter-increment: sal; display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; padding: 0.45rem 0.7rem; border-bottom: 1px solid var(--border); }
+.sal-top-list li:last-child { border-bottom: 0; }
+.sal-top-list li:nth-child(odd) { background: #f7f9fc; }
+.sal-top-list li::before { content: counter(sal); font-weight: 800; color: var(--accent); min-width: 1.4rem; }
+.sal-top-name { flex: 1 1 auto; min-width: 0; }
+.sal-top-name a { color: var(--navy); font-weight: 700; }
+.sal-top-list strong { color: var(--navy); white-space: nowrap; }
+.sal-filters { grid-template-columns: minmax(160px, 1.3fr) minmax(150px, 1fr) minmax(120px, 0.8fr) minmax(170px, 1.1fr) auto; }
+.sal-table .sal-cap { font-weight: 800; color: var(--navy); }
+.sal-table td a { color: var(--navy); }
+.sal-table td a:hover { color: var(--accent); }
+.sal-teams-wrap { max-height: none; }
+.sal-total-row td { background: #f5f8fc; border-top: 2px solid var(--navy); }
+.co-callout { margin-top: 0.9rem; padding: 0.9rem 1.1rem; background: #fff5f6; border: 1px solid var(--border); border-left: 6px solid var(--accent); border-radius: 8px; }
+.co-callout p { line-height: 1.5; max-width: 80ch; }
+.co-callout-kicker { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: var(--accent); }
+.co-filters { grid-template-columns: minmax(180px, 1.4fr) minmax(180px, 1fr) auto; }
+.co-table-wrap { max-height: none; }
+.co-reported { font-weight: 800; color: var(--navy); white-space: nowrap; }
+.co-unreported { color: var(--muted); font-style: italic; white-space: nowrap; }
+.co-src { font-size: 0.85rem; min-width: 12rem; }
+.salary-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; margin: 0.9rem 0 0; }
+.salary-links .dt-callout { margin-top: 0; }
+.footer-links .sep { opacity: 0.7; }
+@media (max-width: 900px) {
+  .sal-filters, .co-filters { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .sal-top-grid, .salary-links { grid-template-columns: 1fr; }
+  .sal-filters, .co-filters { grid-template-columns: 1fr; }
+}
