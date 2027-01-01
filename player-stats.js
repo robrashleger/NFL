@@ -1,4 +1,4 @@
-/* Pro Football Hub - Player Season Stats (players.html)
+/* Pro Football Uncensored - Player Season Stats (players.html)
    Live regular-season player stats from ESPN's public byathlete endpoint (CORS: *). */
 (function () {
   "use strict";

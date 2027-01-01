@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch NFL odds from The Odds API (v4) and write compact static JSON for PFH.
+"""Fetch NFL odds from The Odds API (v4) and write compact static JSON for PFU.
 
 The API key is read from the ODDS_API_KEY environment variable and is never
 written to disk or printed. The browser only ever loads data/odds.json.
@@ -73,7 +73,7 @@ def parse_time(value):
 
 
 def fetch_json(url, timeout=30):
-    req = urllib.request.Request(url, headers={"User-Agent": "ProFootballHub/1.0 (+github pages)"})
+    req = urllib.request.Request(url, headers={"User-Agent": "ProFootballUncensored/1.0 (+github pages)"})
     with urllib.request.urlopen(req, timeout=timeout) as res:
         return json.loads(res.read().decode("utf-8")), dict(res.headers)
 

@@ -1,4 +1,4 @@
-// Lazy-load inline X videos on PFH Exclusive articles, using the homepage video embed pattern.
+// Lazy-load inline X videos on PFU Exclusive articles, using the homepage video embed pattern.
 (function () {
   const videos = document.querySelectorAll(".exclusive-body .exclusive-video");
   if (!videos.length) return;

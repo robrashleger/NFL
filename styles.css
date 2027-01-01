@@ -41,12 +41,22 @@ header .container {
   align-items: center;
 }
 
+.logo {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  padding: 5px 0;
+}
+
 .logo img {
+  display: block;
   height: 50px;
   width: auto;
-  /* The logo file has an opaque near-black backdrop; screen blending
-     drops that black into the navy header while keeping the white mark. */
-  mix-blend-mode: screen;
+  max-width: 100%;
+  object-fit: contain;
+  mix-blend-mode: normal;
 }
 
 header h1 {
@@ -667,7 +677,7 @@ nav a[aria-current="page"] {
   }
 }
 
-/* PFH Exclusive: home-page feature, archive, and article pages */
+/* PFU Exclusive: home-page feature, archive, and article pages */
 .exclusive-badge,
 .exclusive-eyebrow {
   display: inline-block;
@@ -969,7 +979,7 @@ nav a[aria-current="page"] {
   .exclusive-body { font-size: 1rem; }
 }
 
-/* PFH Exclusive: scannable lists inside articles */
+/* PFU Exclusive: scannable lists inside articles */
 .exclusive-body ul,
 .exclusive-body ol.exclusive-games {
   padding-left: 1.3rem;
@@ -1665,7 +1675,7 @@ nav a[aria-current="page"] {
   }
 }
 
-/* Inline videos in PFH Exclusive articles */
+/* Inline videos in PFU Exclusive articles */
 .exclusive-body .exclusive-video {
   width: 100%;
   max-width: 550px;
@@ -3212,4 +3222,21 @@ html:has(body.boxscore-page) {
   .best-lines-table { min-width: 600px; }
   .best-lines-table th, .best-lines-table td { padding: 0.45rem 0.45rem; font-size: 0.82rem; }
   .best-lines-table .best-lines-book { min-width: 6.6rem; }
+}
+
+/* Pro Football Uncensored header logo */
+@media (max-width: 800px) and (min-width: 641px) {
+  header nav a {
+    margin-left: 0.8rem;
+    font-size: 0.8rem;
+  }
+  .logo img { max-width: 165px; height: auto; }
+}
+
+@media (max-width: 640px) {
+  .logo { margin: 0 auto; padding-bottom: 0; }
+  .logo img {
+    height: 48px;
+    max-width: 100%;
+  }
 }

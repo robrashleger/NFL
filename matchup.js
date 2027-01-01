@@ -645,7 +645,7 @@
     const weekName = seasonType === 1 ? "Preseason Week" : seasonType === 3 ? "Postseason Week" : "Week";
     const context = [header.season?.year ? header.season.year + " NFL" : "NFL", header.week ? weekName + " " + header.week : ""].filter(Boolean).join(" • ");
 
-    document.title = abbr(away) + " at " + abbr(home) + " Betting Matchup | PFH";
+    document.title = abbr(away) + " at " + abbr(home) + " Betting Matchup | PFU";
 
     function matchupTeam(c, side) {
       const logos = arr(c.team?.logos);

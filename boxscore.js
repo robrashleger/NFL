@@ -130,7 +130,7 @@
       !pre ? kickoffText : "",
     ].filter(Boolean).join(" • ");
 
-    document.title = abbr(away) + " at " + abbr(home) + " Box Score | PFH";
+    document.title = abbr(away) + " at " + abbr(home) + " Box Score | PFU";
 
     function matchupTeam(c, side) {
       const logos = arr(c.team?.logos);

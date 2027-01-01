@@ -450,7 +450,7 @@
       $("adv-updated").textContent = meta.season + " regular season, through Week " + meta.through_week + when;
       var credit = $("adv-credit");
       credit.innerHTML = 'Data: <a href="https://github.com/nflverse/nflverse-data" target="_blank" rel="noopener">nflverse</a> (updated nightly), through Week ' + esc(meta.through_week) +
-        '. nflverse data is licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY 4.0</a>. Aggregated by Pro Football Hub.';
+        '. nflverse data is licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY 4.0</a>. Aggregated by Pro Football Uncensored.';
       readHash();
       fillFilters();
       renderChart();

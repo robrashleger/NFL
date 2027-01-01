@@ -9,7 +9,7 @@ const fallbackScores = [
 // Latest News: curated from NFL stories trending on X, Thursday morning Dec 31, 2026 (Week 17).
 // Each item links to a verified article, with a different outlet for each story.
 const fallbackNews = [
-  { title: "2026 Pro Bowl: More of a Popularity Contest", date: "Dec 31, 2026", source: "PFH Exclusive", url: "exclusives/pro-bowl-snubs-2026-hubbard-love-williams.html", image: "https://a57.foxsports.com/statics.foxsports.com/www.foxsports.com/content/uploads/2026/12/1294/728/16x9-21-1.jpg?ve=1&tl=1" },
+  { title: "2026 Pro Bowl: More of a Popularity Contest", date: "Dec 31, 2026", source: "PFU Exclusive", url: "exclusives/pro-bowl-snubs-2026-hubbard-love-williams.html", image: "https://a57.foxsports.com/statics.foxsports.com/www.foxsports.com/content/uploads/2026/12/1294/728/16x9-21-1.jpg?ve=1&tl=1" },
   { title: "Packers' Zaire Franklin fined $17,911 for tackle of Bears' Kyle Monangai", date: "Dec 30, 2026", source: "Associated Press", url: "https://www.sportsnet.ca/nfl/article/packers-zaire-franklin-fined-17911-for-tackle-of-bears-kyle-monangai/" },
   { title: "Cowboys' George Pickens fined $100,000 for violating NFL's media policy, per report", date: "Dec 30, 2026", source: "CBS Sports", url: "https://www.cbssports.com/nfl/news/cowboys-george-pickens-fined-violating-media-policy-report/" },
   { title: "Sean Payton on Pat Bryant II replay blunder: NFL has “all those angles”", date: "Dec 28, 2026", source: "NBC Sports", url: "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/sean-payton-on-pat-bryant-ii-replay-blunder-nfl-has-all-those-angles" },
@@ -269,9 +269,9 @@ function renderHero(story) {
 
   if (titleEl) titleEl.textContent = story.title || "Week in the NFL";
 
-  const exclusive = story.source === "PFH Exclusive";
+  const exclusive = story.source === "PFU Exclusive";
   const kickerEl = hero.querySelector(".hero-kicker");
-  if (kickerEl) kickerEl.textContent = exclusive ? "PFH Exclusive" : "Top Story";
+  if (kickerEl) kickerEl.textContent = exclusive ? "PFU Exclusive" : "Top Story";
 
   const meta = [exclusive ? "" : story.source, story.date].filter(Boolean).join(" • ");
   if (metaEl) metaEl.textContent = meta || "Latest scores, standings, and top stories — updated regularly.";
@@ -650,7 +650,7 @@ function renderBetting(lines) {
   const shown = Number.isFinite(limit) ? lines.slice(0, limit) : lines;
   container.innerHTML = shown.map(g => {
     const total = String(g.total || "—").replace(/^O\/U\s+/i, "");
-    // "Get the Odds" opens this game's betting matchup page on PFH.
+    // "Get the Odds" opens this game's betting matchup page on PFU.
     const matchupHref = /^\d{1,15}$/.test(String(g.id ?? "")) ? "matchup.html?id=" + encodeURIComponent(g.id) : "betting.html";
     const matchup = escapeHtml(g.matchup);
     return `

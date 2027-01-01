@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build compact nflverse advanced-stats JSON for Pro Football Hub.
+"""Build compact nflverse advanced-stats JSON for Pro Football Uncensored.
 
 Downloads the current season's play-by-play and player summary stats from
 nflverse-data GitHub releases and writes:
@@ -57,7 +57,7 @@ def fetch(url, cache=None, name=None):
         if os.path.exists(path):
             with open(path, "rb") as f:
                 return f.read()
-    req = urllib.request.Request(url, headers={"User-Agent": "pro-football-hub-nflverse"})
+    req = urllib.request.Request(url, headers={"User-Agent": "pro-football-uncensored-nflverse"})
     with urllib.request.urlopen(req, timeout=120) as r:
         data = r.read()
     if cache and name:
@@ -69,7 +69,7 @@ def fetch(url, cache=None, name=None):
 
 def asset_updated(tag, asset_name):
     try:
-        req = urllib.request.Request(API_RELEASE.format(tag=tag), headers={"User-Agent": "pro-football-hub-nflverse"})
+        req = urllib.request.Request(API_RELEASE.format(tag=tag), headers={"User-Agent": "pro-football-uncensored-nflverse"})
         token = os.environ.get("GITHUB_TOKEN")
         if token:
             req.add_header("Authorization", "Bearer " + token)
