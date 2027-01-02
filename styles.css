@@ -3707,3 +3707,49 @@ main > section > h2, .home-duo-col > h2 { font-size: 1.45rem; margin-bottom: 0.7
   .video-grid { grid-template-columns: minmax(0, 1fr); }
 }
 [hidden] { display: none !important; }
+
+/* ===== Futures & Awards page ===== */
+.futures-page .fx-lede { margin-top: 0.6rem; max-width: 90ch; line-height: 1.5; }
+.fx-sources { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; margin-top: 0.9rem; }
+.fx-source { display: flex; flex-direction: column; gap: 0.1rem; padding: 0.5rem 0.7rem; border: 1px solid var(--border); border-left: 4px solid var(--navy); border-radius: 6px; background: #f7f9fd; }
+.fx-source-name { font-weight: 700; color: var(--navy); }
+.fx-source-sub { font-size: 0.8rem; color: var(--muted); }
+.fx-source-time { font-size: 0.82rem; color: var(--text); }
+.fx-stale { color: var(--accent); font-weight: 600; }
+.fx-grid { display: grid; gap: 0.9rem; align-items: start; }
+.fx-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.fx-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fx-card { min-width: 0; border: 1px solid var(--border); border-radius: 8px; background: #fff; padding: 0.7rem 0.7rem 0.6rem; }
+.fx-card-title { font-size: 1.02rem; color: var(--navy); border-bottom: 2px solid var(--accent); padding-bottom: 0.3rem; margin-bottom: 0.3rem; }
+.fx-card-note { font-size: 0.76rem; color: var(--muted); margin-bottom: 0.35rem; }
+.fx-table-wrap { overflow-x: auto; }
+.fx-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+.fx-table th, .fx-table td { padding: 0.32rem 0.35rem; border-bottom: 1px solid #e6ecf5; text-align: left; vertical-align: middle; }
+.fx-table thead th { background: var(--navy); color: #fff; font-weight: 600; font-size: 0.78rem; white-space: nowrap; }
+.fx-table thead th.fx-num { text-align: right; }
+.fx-th-sub { display: block; font-weight: 400; font-size: 0.68rem; opacity: 0.85; }
+.fx-table td.fx-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fx-table .fx-rank { width: 1.6rem; color: var(--muted); text-align: right; padding-right: 0.2rem; }
+.fx-table thead .fx-rank { color: #fff; }
+.fx-table tbody th.fx-name { font-weight: 600; }
+.fx-table tbody tr:nth-child(even) { background: #f6f8fc; }
+.fx-table tbody tr:first-child th.fx-name { color: var(--accent); }
+.fx-table .fx-cons { font-weight: 700; }
+.fx-table tr[hidden] { display: none; }
+.fx-best .fx-odds { display: block; font-weight: 700; }
+.fx-best .fx-book { display: block; font-size: 0.7rem; color: var(--muted); }
+.fx-na { color: #8a97ab; }
+.fx-more { display: flex; justify-content: center; margin-top: 0.5rem; }
+.fx-more-btn { background: #fff; color: var(--navy); border: 1px solid var(--navy); border-radius: 6px; padding: 0.3rem 0.8rem; font: inherit; font-size: 0.82rem; cursor: pointer; }
+.fx-more-btn:hover { background: #e7eef8; }
+.fx-more-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fx-notes-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+.fx-disclaimer { margin-top: 1rem; }
+@media (max-width: 1100px) {
+  .fx-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 768px) {
+  .fx-grid-3, .fx-grid-2, .fx-sources, .fx-notes-grid { grid-template-columns: minmax(0, 1fr); }
+  .fx-table { font-size: 0.82rem; }
+  .fx-table th, .fx-table td { padding: 0.3rem 0.28rem; }
+}
