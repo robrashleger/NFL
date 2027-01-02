@@ -3780,3 +3780,36 @@ main > section > h2, .home-duo-col > h2 { font-size: 1.45rem; margin-bottom: 0.7
   .futures-page main.container { padding-left: 0.6rem; padding-right: 0.6rem; }
   .futures-page .ps-panel { padding-left: 0.5rem; padding-right: 0.5rem; }
 }
+
+/* Futures & Awards: compact award grid */
+.fx-grid { align-items: stretch; }
+.fx-card { display: flex; flex-direction: column; }
+.fx-card .fx-more { margin-top: auto; padding-top: 0.5rem; }
+.fx-section-note { margin: -0.2rem 0 0.7rem; font-size: 0.82rem; color: var(--muted); }
+.fx-h-abbr, .fx-abbr-note { display: none; }
+.fx-h-abbr { text-decoration: none; }
+.fx-card-books .fx-table { max-width: none; }
+
+@media (min-width: 769px) {
+  #fx-awards.fx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1100px) {
+  #fx-awards.fx-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #fx-awards .fx-card { padding: 0.6rem 0.55rem 0.55rem; }
+  #fx-awards .fx-card-title { font-size: 0.96rem; }
+  #fx-awards .fx-table { font-size: 0.84rem; }
+  #fx-awards .fx-table th, #fx-awards .fx-table td { padding: 0.32rem 0.25rem; }
+  #fx-awards .fx-table .fx-rank { display: none; }
+}
+
+@media (max-width: 1099px) {
+  .fx-table .fx-rank { display: none; }
+}
+@media (max-width: 480px), (min-width: 769px) and (max-width: 959px) {
+  .fx-h-full { display: none; }
+  .fx-h-abbr { display: inline; }
+  .fx-abbr-note { display: inline; }
+}
+@media (max-width: 480px) {
+  .fx-table th, .fx-table td { padding-left: 0.22rem; padding-right: 0.22rem; }
+}

@@ -2,7 +2,8 @@
 (function () {
   "use strict";
 
-  var TOP = { championship: 8, award: 6 };
+  var TOP = { championship: 8, award: 5 };
+  var TOP_BY_MARKET = { afc_champion: 6, nfc_champion: 6 };
   var BOOK_NAMES = {
     draftkings: "DraftKings", fanduel: "FanDuel", betmgm: "BetMGM", williamhill_us: "Caesars",
     fanatics: "Fanatics", betrivers: "BetRivers", espnbet: "ESPN Bet", hardrockbet: "Hard Rock Bet",
@@ -74,12 +75,12 @@
   function renderMarket(m, data) {
     var hasBooks = !!(m.available && m.available.sportsbooks);
     var rows = m.rows || [];
-    var top = TOP[m.group] || 6;
+    var top = TOP_BY_MARKET[m.key] || TOP[m.group] || 6;
     var nameHead = m.kind === "team" ? "Team" : (m.key === "coty" ? "Coach" : "Player");
     var head = '<tr><th scope="col" class="fx-rank">#</th><th scope="col" class="fx-name">' + nameHead + "</th>" +
-      '<th scope="col" class="fx-num">Kalshi</th><th scope="col" class="fx-num">Polymarket</th>' +
+      '<th scope="col" class="fx-num">Kalshi</th><th scope="col" class="fx-num"><span class="fx-h-full">Polymarket</span><abbr class="fx-h-abbr" title="Polymarket">Poly</abbr></th>' +
       (hasBooks ? '<th scope="col" class="fx-num">Books<span class="fx-th-sub">avg implied</span></th>' : "") +
-      '<th scope="col" class="fx-num fx-cons">Consensus</th></tr>';
+      '<th scope="col" class="fx-num fx-cons"><span class="fx-h-full">Consensus</span><abbr class="fx-h-abbr" title="Consensus">Cons.</abbr></th></tr>';
 
     var body = rows.map(function (r, i) {
       var books = r.books;
@@ -108,7 +109,7 @@
       : "";
     var note = hasBooks
       ? '<p class="fx-card-note">Book % includes the vig.</p>'
-      : '<p class="fx-card-note">Kalshi and Polymarket only. Sportsbook futures for this market aren\'t in our odds feed.</p>';
+      : "";
     var stale = m.stale || {};
     var upd = m.updated || {};
     if (stale.kalshi || stale.polymarket) {
