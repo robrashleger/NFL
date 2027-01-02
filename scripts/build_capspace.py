@@ -218,7 +218,9 @@ def main():
             sp_league, sp = parse_sp_cap(sp_cap_html)
             sp_fa = parse_sp_fa(sp_fa_html)
         except Exception as e:
-            sp_error = str(e)
+            sp_error = "%s (cap page %d bytes, free agents page %d bytes, title: %s)" % (
+                e, len(sp_cap_html or ""), len(sp_fa_html or ""),
+                (re.search(r"<title>(.*?)</title>", sp_cap_html or "", re.S) or re.search("(x)", "x")).group(1).strip()[:80])
     if sp is None or sp_fa is None:
         if not (args.keep_spotrac and prev_cap and prev_fa):
             print("Spotrac unavailable: %s" % sp_error, file=sys.stderr)
