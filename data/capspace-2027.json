@@ -1,0 +1,664 @@
+{
+ "updated": "2027-01-02",
+ "leagueYear": 2027,
+ "projectedCap": {
+  "otc": 327000000,
+  "spotrac": 325000000,
+  "note": "The NFL has not set the 2027 salary cap. Over The Cap uses a $327M base projection; Spotrac uses $325M."
+ },
+ "sources": {
+  "otc": "https://overthecap.com/salary-cap-space",
+  "spotrac": "https://www.spotrac.com/nfl/cap/_/year/2027",
+  "carryoverNote": "Over The Cap said on Nov 29, 2026 that its 2027 cap space tables include estimated carryover from 2026."
+ },
+ "spotracAsOf": "2027-01-02",
+ "definitions": {
+  "capSpace": "Over The Cap: team salary cap (base cap + carryover +/- adjustments) minus active cap spending minus dead money.",
+  "effectiveCapSpace": "Over The Cap: cap space left after signing at least 51 players and the projected rookie class.",
+  "committed": "Over The Cap: active cap spending plus dead money for 2027.",
+  "carryoverAndAdjustments": "Team salary cap minus the base projection: estimated 2026 carryover plus adjustments.",
+  "spotracTop51CapSpace": "Spotrac: adjusted cap minus the top-51 cap total (offseason rule, only the 51 highest cap hits count)."
+ },
+ "teams": [
+  {
+   "team": "ATL",
+   "name": "Atlanta Falcons",
+   "capSpace": 128583842,
+   "effectiveCapSpace": 107897707,
+   "players": 40,
+   "committed": 231021455,
+   "activeSpending": 200141901,
+   "deadMoney": 30879554,
+   "teamCap": 359605297,
+   "carryoverAndAdjustments": 32605297,
+   "spotrac": {
+    "top51CapSpace": 117371546,
+    "adjustedCap": 344165666,
+    "players": 37,
+    "carryoverAndAdjustments": 19165666
+   },
+   "diff": 11212296,
+   "rank": 1
+  },
+  {
+   "team": "ARI",
+   "name": "Arizona Cardinals",
+   "capSpace": 99802120,
+   "effectiveCapSpace": 79014705,
+   "players": 42,
+   "committed": 234002898,
+   "activeSpending": 211357557,
+   "deadMoney": 22645341,
+   "teamCap": 333805018,
+   "carryoverAndAdjustments": 6805018,
+   "spotrac": {
+    "top51CapSpace": 88603026,
+    "adjustedCap": 325266094,
+    "players": 44,
+    "carryoverAndAdjustments": 266094
+   },
+   "diff": 11199094,
+   "rank": 2
+  },
+  {
+   "team": "NYJ",
+   "name": "New York Jets",
+   "capSpace": 98941728,
+   "effectiveCapSpace": 67015700,
+   "players": 41,
+   "committed": 237928991,
+   "activeSpending": 237889986,
+   "deadMoney": 39005,
+   "teamCap": 336870719,
+   "carryoverAndAdjustments": 9870719,
+   "spotrac": {
+    "top51CapSpace": 98557801,
+    "adjustedCap": 335159791,
+    "players": 39,
+    "carryoverAndAdjustments": 10159791
+   },
+   "diff": 383927,
+   "rank": 3
+  },
+  {
+   "team": "LAC",
+   "name": "Los Angeles Chargers",
+   "capSpace": 94896619,
+   "effectiveCapSpace": 70039140,
+   "players": 39,
+   "committed": 258360211,
+   "activeSpending": 257462437,
+   "deadMoney": 897774,
+   "teamCap": 353256830,
+   "carryoverAndAdjustments": 26256830,
+   "spotrac": {
+    "top51CapSpace": 92398719,
+    "adjustedCap": 348953568,
+    "players": 39,
+    "carryoverAndAdjustments": 23953568
+   },
+   "diff": 2497900,
+   "rank": 4
+  },
+  {
+   "team": "WAS",
+   "name": "Washington Commanders",
+   "capSpace": 92222500,
+   "effectiveCapSpace": 75565591,
+   "players": 40,
+   "committed": 257937540,
+   "activeSpending": 257622906,
+   "deadMoney": 314634,
+   "teamCap": 350160040,
+   "carryoverAndAdjustments": 23160040,
+   "spotrac": {
+    "top51CapSpace": 88159209,
+    "adjustedCap": 346673141,
+    "players": 40,
+    "carryoverAndAdjustments": 21673141
+   },
+   "diff": 4063291,
+   "rank": 5
+  },
+  {
+   "team": "MIA",
+   "name": "Miami Dolphins",
+   "capSpace": 92145877,
+   "effectiveCapSpace": 73801945,
+   "players": 47,
+   "committed": 238381108,
+   "activeSpending": 181250239,
+   "deadMoney": 57130869,
+   "teamCap": 330526985,
+   "carryoverAndAdjustments": 3526985,
+   "spotrac": {
+    "top51CapSpace": 89990160,
+    "adjustedCap": 328309494,
+    "players": 47,
+    "carryoverAndAdjustments": 3309494
+   },
+   "diff": 2155717,
+   "rank": 6
+  },
+  {
+   "team": "DET",
+   "name": "Detroit Lions",
+   "capSpace": 88810991,
+   "effectiveCapSpace": 64619025,
+   "players": 30,
+   "committed": 270740058,
+   "activeSpending": 268594110,
+   "deadMoney": 2145948,
+   "teamCap": 359551049,
+   "carryoverAndAdjustments": 32551049,
+   "spotrac": {
+    "top51CapSpace": 83258448,
+    "adjustedCap": 354051808,
+    "players": 30,
+    "carryoverAndAdjustments": 29051808
+   },
+   "diff": 5552543,
+   "rank": 7
+  },
+  {
+   "team": "IND",
+   "name": "Indianapolis Colts",
+   "capSpace": 87030788,
+   "effectiveCapSpace": 70740887,
+   "players": 38,
+   "committed": 276012036,
+   "activeSpending": 233365533,
+   "deadMoney": 42646503,
+   "teamCap": 363042824,
+   "carryoverAndAdjustments": 36042824,
+   "spotrac": {
+    "top51CapSpace": 82819383,
+    "adjustedCap": 359009085,
+    "players": 38,
+    "carryoverAndAdjustments": 34009085
+   },
+   "diff": 4211405,
+   "rank": 8
+  },
+  {
+   "team": "LAR",
+   "name": "Los Angeles Rams",
+   "capSpace": 76280534,
+   "effectiveCapSpace": 63364458,
+   "players": 39,
+   "committed": 253967951,
+   "activeSpending": 251270031,
+   "deadMoney": 2697920,
+   "teamCap": 330248485,
+   "carryoverAndAdjustments": 3248485,
+   "spotrac": {
+    "top51CapSpace": 77699289,
+    "adjustedCap": 328634751,
+    "players": 37,
+    "carryoverAndAdjustments": 3634751
+   },
+   "diff": -1418755,
+   "rank": 9
+  },
+  {
+   "team": "CLE",
+   "name": "Cleveland Browns",
+   "capSpace": 70750199,
+   "effectiveCapSpace": 52903313,
+   "players": 43,
+   "committed": 268121086,
+   "activeSpending": 216464824,
+   "deadMoney": 51656262,
+   "teamCap": 338871285,
+   "carryoverAndAdjustments": 11871285,
+   "spotrac": {
+    "top51CapSpace": 68035607,
+    "adjustedCap": 336751675,
+    "players": 43,
+    "carryoverAndAdjustments": 11751675
+   },
+   "diff": 2714592,
+   "rank": 10
+  },
+  {
+   "team": "LV",
+   "name": "Las Vegas Raiders",
+   "capSpace": 70594828,
+   "effectiveCapSpace": 54761132,
+   "players": 42,
+   "committed": 265878955,
+   "activeSpending": 265423418,
+   "deadMoney": 455537,
+   "teamCap": 336473783,
+   "carryoverAndAdjustments": 9473783,
+   "spotrac": {
+    "top51CapSpace": 67076586,
+    "adjustedCap": 331710541,
+    "players": 41,
+    "carryoverAndAdjustments": 6710541
+   },
+   "diff": 3518242,
+   "rank": 11
+  },
+  {
+   "team": "TEN",
+   "name": "Tennessee Titans",
+   "capSpace": 66190510,
+   "effectiveCapSpace": 41702817,
+   "players": 43,
+   "committed": 299732111,
+   "activeSpending": 271658677,
+   "deadMoney": 28073434,
+   "teamCap": 365922621,
+   "carryoverAndAdjustments": 38922621,
+   "spotrac": {
+    "top51CapSpace": 63346201,
+    "adjustedCap": 363157963,
+    "players": 43,
+    "carryoverAndAdjustments": 38157963
+   },
+   "diff": 2844309,
+   "rank": 12
+  },
+  {
+   "team": "CIN",
+   "name": "Cincinnati Bengals",
+   "capSpace": 57090779,
+   "effectiveCapSpace": 33934008,
+   "players": 32,
+   "committed": 277099253,
+   "activeSpending": 276726626,
+   "deadMoney": 372627,
+   "teamCap": 334190032,
+   "carryoverAndAdjustments": 7190032,
+   "spotrac": {
+    "top51CapSpace": 55147344,
+    "adjustedCap": 332305480,
+    "players": 32,
+    "carryoverAndAdjustments": 7305480
+   },
+   "diff": 1943435,
+   "rank": 13
+  },
+  {
+   "team": "SEA",
+   "name": "Seattle Seahawks",
+   "capSpace": 43809881,
+   "effectiveCapSpace": 27534433,
+   "players": 39,
+   "committed": 296332063,
+   "activeSpending": 295403606,
+   "deadMoney": 928457,
+   "teamCap": 340141944,
+   "carryoverAndAdjustments": 13141944,
+   "spotrac": {
+    "top51CapSpace": 42311333,
+    "adjustedCap": 336393395,
+    "players": 39,
+    "carryoverAndAdjustments": 11393395
+   },
+   "diff": 1498548,
+   "rank": 14
+  },
+  {
+   "team": "NE",
+   "name": "New England Patriots",
+   "capSpace": 37545676,
+   "effectiveCapSpace": 27171327,
+   "players": 46,
+   "committed": 294859263,
+   "activeSpending": 286767075,
+   "deadMoney": 8092188,
+   "teamCap": 332404939,
+   "carryoverAndAdjustments": 5404939,
+   "spotrac": {
+    "top51CapSpace": 42950369,
+    "adjustedCap": 336574625,
+    "players": 45,
+    "carryoverAndAdjustments": 11574625
+   },
+   "diff": -5404693,
+   "rank": 15
+  },
+  {
+   "team": "DEN",
+   "name": "Denver Broncos",
+   "capSpace": 34425045,
+   "effectiveCapSpace": 18230152,
+   "players": 39,
+   "committed": 300478723,
+   "activeSpending": 295435946,
+   "deadMoney": 5042777,
+   "teamCap": 334903768,
+   "carryoverAndAdjustments": 7903768,
+   "spotrac": {
+    "top51CapSpace": 13995900,
+    "adjustedCap": 351884954,
+    "players": 39,
+    "carryoverAndAdjustments": 26884954
+   },
+   "diff": 20429145,
+   "rank": 16
+  },
+  {
+   "team": "NO",
+   "name": "New Orleans Saints",
+   "capSpace": 33689852,
+   "effectiveCapSpace": 19401095,
+   "players": 45,
+   "committed": 300696754,
+   "activeSpending": 280221303,
+   "deadMoney": 20475451,
+   "teamCap": 334386606,
+   "carryoverAndAdjustments": 7386606,
+   "spotrac": {
+    "top51CapSpace": 24247830,
+    "adjustedCap": 328581580,
+    "players": 42,
+    "carryoverAndAdjustments": 3581580
+   },
+   "diff": 9442022,
+   "rank": 17
+  },
+  {
+   "team": "PHI",
+   "name": "Philadelphia Eagles",
+   "capSpace": 32715758,
+   "effectiveCapSpace": 16308577,
+   "players": 50,
+   "committed": 304105616,
+   "activeSpending": 241408926,
+   "deadMoney": 62696690,
+   "teamCap": 336821374,
+   "carryoverAndAdjustments": 9821374,
+   "spotrac": {
+    "top51CapSpace": 18454552,
+    "adjustedCap": 331372263,
+    "players": 51,
+    "carryoverAndAdjustments": 6372263
+   },
+   "diff": 14261206,
+   "rank": 18
+  },
+  {
+   "team": "MIN",
+   "name": "Minnesota Vikings",
+   "capSpace": 29368855,
+   "effectiveCapSpace": 16807331,
+   "players": 43,
+   "committed": 302631820,
+   "activeSpending": 286617743,
+   "deadMoney": 16014077,
+   "teamCap": 332000675,
+   "carryoverAndAdjustments": 5000675,
+   "spotrac": {
+    "top51CapSpace": 26128807,
+    "adjustedCap": 326965623,
+    "players": 43,
+    "carryoverAndAdjustments": 1965623
+   },
+   "diff": 3240048,
+   "rank": 19
+  },
+  {
+   "team": "NYG",
+   "name": "New York Giants",
+   "capSpace": 26002860,
+   "effectiveCapSpace": 8823607,
+   "players": 38,
+   "committed": 306980955,
+   "activeSpending": 303863726,
+   "deadMoney": 3117229,
+   "teamCap": 332983815,
+   "carryoverAndAdjustments": 5983815,
+   "spotrac": {
+    "top51CapSpace": 24152438,
+    "adjustedCap": 330838218,
+    "players": 37,
+    "carryoverAndAdjustments": 5838218
+   },
+   "diff": 1850422,
+   "rank": 20
+  },
+  {
+   "team": "SF",
+   "name": "San Francisco 49ers",
+   "capSpace": 18088144,
+   "effectiveCapSpace": 11471565,
+   "players": 48,
+   "committed": 339701856,
+   "activeSpending": 320297821,
+   "deadMoney": 19404035,
+   "teamCap": 357790000,
+   "carryoverAndAdjustments": 30790000,
+   "spotrac": {
+    "top51CapSpace": 16859174,
+    "adjustedCap": 360434023,
+    "players": 48,
+    "carryoverAndAdjustments": 35434023
+   },
+   "diff": 1228970,
+   "rank": 21
+  },
+  {
+   "team": "DAL",
+   "name": "Dallas Cowboys",
+   "capSpace": 14550174,
+   "effectiveCapSpace": -2979830,
+   "players": 38,
+   "committed": 329151794,
+   "activeSpending": 326027572,
+   "deadMoney": 3124222,
+   "teamCap": 343701968,
+   "carryoverAndAdjustments": 16701968,
+   "spotrac": {
+    "top51CapSpace": 13249870,
+    "adjustedCap": 341314836,
+    "players": 37,
+    "carryoverAndAdjustments": 16314836
+   },
+   "diff": 1300304,
+   "rank": 22
+  },
+  {
+   "team": "CAR",
+   "name": "Carolina Panthers",
+   "capSpace": 8553103,
+   "effectiveCapSpace": -8118973,
+   "players": 39,
+   "committed": 322449220,
+   "activeSpending": 321962891,
+   "deadMoney": 486329,
+   "teamCap": 331002323,
+   "carryoverAndAdjustments": 4002323,
+   "spotrac": {
+    "top51CapSpace": 6164502,
+    "adjustedCap": 328613722,
+    "players": 39,
+    "carryoverAndAdjustments": 3613722
+   },
+   "diff": 2388601,
+   "rank": 23
+  },
+  {
+   "team": "TB",
+   "name": "Tampa Bay Buccaneers",
+   "capSpace": 7754239,
+   "effectiveCapSpace": -13376673,
+   "players": 36,
+   "committed": 334295102,
+   "activeSpending": 333287497,
+   "deadMoney": 1007605,
+   "teamCap": 342049341,
+   "carryoverAndAdjustments": 15049341,
+   "spotrac": {
+    "top51CapSpace": 3961072,
+    "adjustedCap": 338262004,
+    "players": 36,
+    "carryoverAndAdjustments": 13262004
+   },
+   "diff": 3793167,
+   "rank": 24
+  },
+  {
+   "team": "GB",
+   "name": "Green Bay Packers",
+   "capSpace": -1656823,
+   "effectiveCapSpace": -9421335,
+   "players": 46,
+   "committed": 335211697,
+   "activeSpending": 325255701,
+   "deadMoney": 9955996,
+   "teamCap": 333554874,
+   "carryoverAndAdjustments": 6554874,
+   "spotrac": {
+    "top51CapSpace": -1468739,
+    "adjustedCap": 332127769,
+    "players": 46,
+    "carryoverAndAdjustments": 7127769
+   },
+   "diff": -188084,
+   "rank": 25
+  },
+  {
+   "team": "PIT",
+   "name": "Pittsburgh Steelers",
+   "capSpace": -4690475,
+   "effectiveCapSpace": -16044354,
+   "players": 45,
+   "committed": 341505715,
+   "activeSpending": 340813932,
+   "deadMoney": 691783,
+   "teamCap": 336815240,
+   "carryoverAndAdjustments": 9815240,
+   "spotrac": {
+    "top51CapSpace": 1872198,
+    "adjustedCap": 337876913,
+    "players": 42,
+    "carryoverAndAdjustments": 12876913
+   },
+   "diff": -6562673,
+   "rank": 26
+  },
+  {
+   "team": "KC",
+   "name": "Kansas City Chiefs",
+   "capSpace": -15973131,
+   "effectiveCapSpace": -26838638,
+   "players": 45,
+   "committed": 345338673,
+   "activeSpending": 345245334,
+   "deadMoney": 93339,
+   "teamCap": 329365542,
+   "carryoverAndAdjustments": 2365542,
+   "spotrac": {
+    "top51CapSpace": -20886062,
+    "adjustedCap": 326710950,
+    "players": 44,
+    "carryoverAndAdjustments": 1710950
+   },
+   "diff": 4912931,
+   "rank": 27
+  },
+  {
+   "team": "JAX",
+   "name": "Jacksonville Jaguars",
+   "capSpace": -19043657,
+   "effectiveCapSpace": -20187125,
+   "players": 51,
+   "committed": 356011585,
+   "activeSpending": 355252687,
+   "deadMoney": 758898,
+   "teamCap": 336967928,
+   "carryoverAndAdjustments": 9967928,
+   "spotrac": {
+    "top51CapSpace": -25215962,
+    "adjustedCap": 330905850,
+    "players": 50,
+    "carryoverAndAdjustments": 5905850
+   },
+   "diff": 6172305,
+   "rank": 28
+  },
+  {
+   "team": "CHI",
+   "name": "Chicago Bears",
+   "capSpace": -24259071,
+   "effectiveCapSpace": -31514496,
+   "players": 45,
+   "committed": 353373983,
+   "activeSpending": 353007649,
+   "deadMoney": 366334,
+   "teamCap": 329114912,
+   "carryoverAndAdjustments": 2114912,
+   "spotrac": {
+    "top51CapSpace": -24206234,
+    "adjustedCap": 327423039,
+    "players": 44,
+    "carryoverAndAdjustments": 2423039
+   },
+   "diff": -52837,
+   "rank": 29
+  },
+  {
+   "team": "BAL",
+   "name": "Baltimore Ravens",
+   "capSpace": -43843500,
+   "effectiveCapSpace": -56633241,
+   "players": 46,
+   "committed": 375811487,
+   "activeSpending": 375080929,
+   "deadMoney": 730558,
+   "teamCap": 331967987,
+   "carryoverAndAdjustments": 4967987,
+   "spotrac": {
+    "top51CapSpace": -48050248,
+    "adjustedCap": 329221239,
+    "players": 46,
+    "carryoverAndAdjustments": 4221239
+   },
+   "diff": 4206748,
+   "rank": 30
+  },
+  {
+   "team": "BUF",
+   "name": "Buffalo Bills",
+   "capSpace": -44971574,
+   "effectiveCapSpace": -51786538,
+   "players": 48,
+   "committed": 376907631,
+   "activeSpending": 376450517,
+   "deadMoney": 457114,
+   "teamCap": 331936057,
+   "carryoverAndAdjustments": 4936057,
+   "spotrac": {
+    "top51CapSpace": -49257155,
+    "adjustedCap": 328589662,
+    "players": 48,
+    "carryoverAndAdjustments": 3589662
+   },
+   "diff": 4285581,
+   "rank": 31
+  },
+  {
+   "team": "HOU",
+   "name": "Houston Texans",
+   "capSpace": -54075205,
+   "effectiveCapSpace": -65928186,
+   "players": 45,
+   "committed": 388807623,
+   "activeSpending": 388165372,
+   "deadMoney": 642251,
+   "teamCap": 334732418,
+   "carryoverAndAdjustments": 7732418,
+   "spotrac": {
+    "top51CapSpace": -59558389,
+    "adjustedCap": 328266891,
+    "players": 44,
+    "carryoverAndAdjustments": 3266891
+   },
+   "diff": 5483184,
+   "rank": 32
+  }
+ ]
+}
