@@ -3940,3 +3940,15 @@ main > section > h2, .home-duo-col > h2 { font-size: 1.45rem; margin-bottom: 0.7
   .cs-fa-table th, .cs-fa-table td { padding-left: 0.25rem; padding-right: 0.25rem; }
   .cs-card-table td.dt-name { white-space: normal; min-width: 0; }
 }
+@media (max-width: 420px) {
+  .sal-toggle { display: flex; max-width: 100%; }
+  .sal-toggle a { flex: 1 1 0; padding: 0.4rem 0.35rem; font-size: 0.72rem; text-align: center; line-height: 1.2; }
+}
+@media (max-width: 480px) {
+  .cs-team-table th, .cs-team-table td { padding-left: 0.25rem; padding-right: 0.25rem; }
+  .cs-team-table .ps-logo { width: 20px; height: 20px; }
+}
+@media (max-width: 480px) {
+  .cs-team-table thead th, .cs-team-table thead .ps-sort { white-space: normal; }
+  .cs-team-table thead .ps-sort { line-height: 1.15; }
+}
