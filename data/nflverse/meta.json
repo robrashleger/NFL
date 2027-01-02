@@ -7,8 +7,8 @@
  "season_type": "REG",
  "through_week": 17,
  "games": 241,
- "pbp_updated_at": "2027-01-01T10:01:11Z",
- "player_stats_updated_at": "2027-01-01T10:02:12Z",
+ "pbp_updated_at": "2027-01-02T10:01:27Z",
+ "player_stats_updated_at": "2027-01-02T10:02:19Z",
  "thresholds": {
   "qb_min_dropbacks": 150,
   "receiver_min_targets": 40,
@@ -19,5 +19,5 @@
   "pass": "Dropbacks (pass attempts, sacks and scrambles).",
   "rush": "Designed runs."
  },
- "generated_at": "2027-01-01T10:43:59Z"
+ "generated_at": "2027-01-02T10:29:48Z"
 }
