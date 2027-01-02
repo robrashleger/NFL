@@ -99,7 +99,7 @@
 
   /* ---------- team table ---------- */
   var TEAM_COLS = [
-    ["rank", "#", true, "cs-rank"],
+    ["rank", "#", true, "cs-rank cs-fa-phonehide"],
     ["name", "Team", false, "cs-team-col"],
     ["capSpace", "Proj. cap space", true, "cs-main", "Over The Cap projected 2027 cap space"],
     ["effectiveCapSpace", "Effective", true, "cs-hide-sm", "Over The Cap effective cap space after filling to 51 players and signing the rookie class"],
@@ -164,9 +164,9 @@
       return "<tr>" +
         '<td class="dt-name"><a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">' + esc(p.name) + "</a>" + statusNote(p) + "</td>" +
         "<td>" + esc(p.pos) + "</td>" +
-        '<td class="dt-num">' + (p.age == null ? "&mdash;" : p.age) + "</td>" +
+        '<td class="dt-num cs-card-hide">' + (p.age == null ? "&mdash;" : p.age) + "</td>" +
         "<td>" + typeBadge(p.type) + "</td>" +
-        '<td class="dt-num">' + moneyM(p.capHit2026) + "</td>" +
+        '<td class="dt-num cs-card-hide">' + moneyM(p.capHit2026) + "</td>" +
         '<td class="dt-num">' + moneyM(p.apy) + "</td>" +
         "</tr>";
     }).join("");
@@ -185,7 +185,7 @@
       "</div>" +
       '<div class="cs-card-right">' +
       '<div class="cs-card-fa-head"><h4>2027 free agents (' + list.length + ")</h4><div class=\"cs-chips\">" + chips + "</div></div>" +
-      (list.length ? '<div class="cs-card-table-wrap"><table class="ps-table dt-table cs-card-table"><thead><tr><th scope="col">Player</th><th scope="col">Pos</th><th scope="col" class="dt-num">Age</th><th scope="col">Type</th><th scope="col" class="dt-num">2026 cap hit</th><th scope="col" class="dt-num">APY</th></tr></thead><tbody>' + rows + "</tbody></table></div>" : '<p class="ps-state">No 2027 free agents listed.</p>') +
+      (list.length ? '<div class="cs-card-table-wrap"><table class="ps-table dt-table cs-card-table"><thead><tr><th scope="col">Player</th><th scope="col">Pos</th><th scope="col" class="dt-num cs-card-hide">Age</th><th scope="col">Type</th><th scope="col" class="dt-num cs-card-hide">2026 cap hit</th><th scope="col" class="dt-num">APY</th></tr></thead><tbody>' + rows + "</tbody></table></div>" : '<p class="ps-state">No 2027 free agents listed.</p>') +
       (list.length > teamShown ? '<div class="ps-more cs-card-more"><button type="button" id="cs-team-more">Show all ' + list.length + "</button></div>" : "") +
       '<p class="cs-card-foot">Sorted by value. <button type="button" class="cs-linkbtn" id="cs-team-filter">Filter the full free agent list to ' + esc(t.team) + "</button></p>" +
       "</div></div>";
@@ -214,14 +214,14 @@
 
   /* ---------- free agents ---------- */
   var FA_COLS = [
-    ["rank", "#", true, "cs-rank"],
+    ["rank", "#", true, "cs-rank cs-fa-phonehide"],
     ["name", "Player", false, ""],
     ["team", "Team", false, ""],
-    ["pos", "Pos", false, ""],
+    ["pos", "Pos", false, "cs-fa-phonehide"],
     ["age", "Age", true, "cs-hide-sm"],
     ["type", "Type", false, ""],
     ["capHit2026", "2026 cap hit", true, "cs-hide-sm"],
-    ["apy", "Current APY", true, ""],
+    ["apy", "Current APY", true, "cs-fa-phonehide"],
     ["mv", "Spotrac market value", true, "cs-hide-md", "Spotrac's estimated market value per year"],
     ["value", "Value", true, "cs-main", "Higher of Spotrac market value and current APY"]
   ];
@@ -260,14 +260,14 @@
       var tnote = "";
       if (sp && sp.type && sp.type !== p.type && !(p.type === "Void" && sp.type === "UFA")) tnote = ' <span class="cs-flag" title="Spotrac lists ' + esc(sp.type) + '">*</span>';
       return "<tr>" +
-        '<td class="dt-num cs-rank">' + (i + 1) + "</td>" +
+        '<td class="dt-num cs-rank cs-fa-phonehide">' + (i + 1) + "</td>" +
         '<td class="dt-name"><a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer"><strong>' + esc(p.name) + "</strong></a>" + statusNote(p) + (p.type === "Void" ? ' <span class="cs-void-note" title="Contract voids after 2026">void yrs</span>' : "") + "</td>" +
         '<td><button type="button" class="cs-team-btn cs-team-mini" data-team="' + esc(p.team) + '" title="' + esc(teamName(p.team)) + '">' + logo(p.team, 18) + esc(p.team) + "</button></td>" +
-        "<td>" + esc(p.pos) + "</td>" +
+        '<td class="cs-fa-phonehide">' + esc(p.pos) + "</td>" +
         '<td class="dt-num cs-hide-sm">' + (p.age == null ? "&mdash;" : p.age) + "</td>" +
         "<td>" + typeBadge(p.type) + tnote + "</td>" +
         '<td class="dt-num cs-hide-sm">' + money(p.capHit2026) + "</td>" +
-        '<td class="dt-num">' + money(p.apy) + "</td>" +
+        '<td class="dt-num cs-fa-phonehide">' + money(p.apy) + "</td>" +
         '<td class="dt-num cs-hide-md">' + (mv(p) ? money(mv(p)) : "&mdash;") + "</td>" +
         '<td class="dt-num cs-main">' + money(value(p)) + "</td>" +
         "</tr>";

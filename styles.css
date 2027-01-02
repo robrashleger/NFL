@@ -3925,3 +3925,18 @@ main > section > h2, .home-duo-col > h2 { font-size: 1.45rem; margin-bottom: 0.7
 }
 .cs-card-table th + th, .cs-card-table td + td { padding-left: 0.55rem; }
 .cs-card-table thead th { padding: 0.35rem 0.45rem; }
+@media (max-width: 640px) {
+  .cs-card-table .cs-card-hide { display: none; }
+  .cs-fa-table .cs-hide-sm { display: none; }
+}
+@media (max-width: 640px) {
+  .cs-fa-table .cs-fa-phonehide { display: none; }
+  .cs-card-table th, .cs-card-table td { padding-left: 0.3rem; padding-right: 0.3rem; }
+  .cs-card-table th + th, .cs-card-table td + td { padding-left: 0.3rem; }
+}
+@media (max-width: 640px) {
+  .cs-fa-table td.dt-name { white-space: normal; min-width: 0; }
+  .cs-fa-table .cs-team-mini .ps-logo { display: none; }
+  .cs-fa-table th, .cs-fa-table td { padding-left: 0.25rem; padding-right: 0.25rem; }
+  .cs-card-table td.dt-name { white-space: normal; min-width: 0; }
+}
