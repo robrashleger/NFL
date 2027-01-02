@@ -95,6 +95,12 @@
     var note = hasBooks
       ? '<p class="fx-card-note">Book % includes the vig.</p>'
       : '<p class="fx-card-note">Sportsbook futures not offered by our odds feed for this market.</p>';
+    var stale = m.stale || {};
+    var upd = m.updated || {};
+    if (stale.kalshi || stale.polymarket) {
+      var which = [stale.kalshi ? "Kalshi (from " + fmtTime(upd.kalshi) + ")" : "", stale.polymarket ? "Polymarket (from " + fmtTime(upd.polymarket) + ")" : ""].filter(Boolean).join(" and ");
+      note += '<p class="fx-card-note fx-stale">Latest ' + esc(which) + ' refresh failed; showing the last good prices.</p>';
+    }
 
     return '<article class="fx-card" aria-labelledby="fx-' + esc(m.key) + '-title">' +
       '<h3 class="fx-card-title" id="fx-' + esc(m.key) + '-title">' + esc(m.label) + "</h3>" +

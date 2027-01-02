@@ -27,6 +27,8 @@ import re
 import sys
 import unicodedata
 import urllib.parse
+import time
+import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -112,8 +114,17 @@ def get_json(url, params=None, timeout=30):
     if params:
         url = url + "?" + urllib.parse.urlencode(params)
     req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=timeout) as res:
-        return json.loads(res.read().decode("utf-8")), dict(res.headers)
+    delay = 1.5
+    for attempt in range(5):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as res:
+                return json.loads(res.read().decode("utf-8")), dict(res.headers)
+        except urllib.error.HTTPError as exc:
+            if exc.code == 429 and attempt < 4:
+                time.sleep(delay)
+                delay *= 2
+                continue
+            raise
 
 
 def norm_person(name):
@@ -368,6 +379,7 @@ def main():
     for spec in MARKETS:
         key, _, _, series, slug, _ = spec
         try:
+            time.sleep(0.4)
             kalshi_data[key] = fetch_kalshi(series)
             k_ok += 1
         except Exception as exc:  # keep going; previous data is reused below
@@ -449,6 +461,12 @@ def main():
             "sportsbooks": bool(b) if spec[5] else False,
         }
         m["events"] = {"kalshi": (k or {}).get("event"), "polymarket": (p or {}).get("event")}
+        prev_upd = (pm or {}).get("updated") or {}
+        m["updated"] = {
+            "kalshi": fetched if k else prev_upd.get("kalshi"),
+            "polymarket": fetched if p else prev_upd.get("polymarket"),
+        }
+        m["stale"] = {"kalshi": k is None, "polymarket": p is None}
         markets.append(m)
 
     out = {
