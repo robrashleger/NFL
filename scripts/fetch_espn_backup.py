@@ -3,19 +3,20 @@
 
 The pages always try ESPN live first (espn-fetch.js) and only read these files
 when ESPN fails. Each file is named after its endpoint and parameters, and wraps
-the ESPN payload:
+the trimmed ESPN payload (see espn_slim.py):
 
     {"fetched_at": "<UTC ISO time>", "source": "<ESPN URL>", "data": {...}}
 
 fetched_at is the time this copy's content last changed, so a file is only
 rewritten (and committed) when ESPN's data actually changed.
 
-Usage: python scripts/fetch_espn_backup.py [--out data/espn] [--full]
-  --full  also refresh slow-changing files (player stats, team schedules,
-          closing odds) even if they were checked recently.
+Usage: python scripts/fetch_espn_backup.py [--out data/espn] [--migrate-only]
+Player stats, team schedules and closing odds refresh at most once a day,
+after 09:17 UTC. Matchup history is consolidated by season.
 """
 import argparse
 import json
+import re
 import os
 import sys
 import time
@@ -24,6 +25,8 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
+from concurrent.futures import ThreadPoolExecutor
+from espn_slim import slim, slim_core_odds
 
 SITE = "https://site.api.espn.com/apis/site/v2/sports/football/nfl"
 SCOREBOARD = SITE + "/scoreboard"
@@ -46,8 +49,7 @@ PLAYER_SOURCES = [
     ("specialTeams:returning", "returning.kickReturnYards:desc", True),
 ]
 
-SLOW_EVERY = timedelta(minutes=50)       # player stats
-HISTORY_EVERY = timedelta(hours=6)       # current-season schedules and closing odds
+DAILY_CRON = "17 9 * * *"
 KEEP_DATE_FILES_DAYS = 8
 KEEP_SUMMARY_DAYS = 21
 
@@ -114,19 +116,6 @@ def byathlete_url(category, sort, qualified, page):
 
 # ---------- IO ----------
 
-# Fields ESPN changes constantly that no page displays. A change limited to
-# these does not rewrite (or commit) the saved copy.
-VOLATILE_KEYS = {"tickets"}
-
-
-def comparable(value, key=None):
-    if isinstance(value, dict):
-        return {k: comparable(v, k) for k, v in value.items() if k not in VOLATILE_KEYS and not (key == "news" and k == "articles")}
-    if isinstance(value, list):
-        return [comparable(v, key) for v in value]
-    return value
-
-
 class Store:
     def __init__(self, out):
         self.out = out
@@ -135,22 +124,21 @@ class Store:
         self.unchanged = 0
         self.failed = []
         self.requests = 0
-        self.state_path = os.path.join(out, "_state.json")
+        self.state_name = "daily-refresh.json"
+        self.state = self.load(self.state_name) or {}
+
+    def load(self, name):
         try:
-            with open(self.state_path) as f:
-                self.state = json.load(f)
-        except Exception:
-            self.state = {}
+            with open(os.path.join(self.out, name), encoding="utf-8") as f:
+                return json.load(f)
+        except (OSError, ValueError):
+            return None
 
     def path(self, url):
         return os.path.join(self.out, backup_name(url))
 
     def read(self, url):
-        try:
-            with open(self.path(url)) as f:
-                return json.load(f)
-        except Exception:
-            return None
+        return self.load(backup_name(url))
 
     def fetch(self, url, tries=3):
         last = None
@@ -168,27 +156,43 @@ class Store:
                     break
             except Exception as e:
                 last = e
-            time.sleep(1.5 * (i + 1))
+            if i + 1 < tries:
+                time.sleep(1.5 * (i + 1))
         raise RuntimeError("%s: %s" % (url, last))
 
-    def save(self, url, data):
-        p = self.path(url)
-        old = None
-        try:
-            with open(p) as f:
-                old = json.load(f)
-        except Exception:
-            pass
-        if old is not None and comparable(old.get("data")) == comparable(data) and old.get("source") == url:
-            self.unchanged += 1
-            return False
+    def write(self, name, obj):
+        p = os.path.join(self.out, name)
         tmp = p + ".tmp"
-        with open(tmp, "w") as f:
-            json.dump({"fetched_at": iso(now_utc()), "source": url, "data": data}, f, separators=(",", ":"), ensure_ascii=False)
-            f.write("\n")
+        with open(tmp, "w", encoding="utf-8") as f:
+            f.write(json.dumps(obj, separators=(",", ":"), ensure_ascii=False))
         os.replace(tmp, p)
         self.written += 1
+
+    def write_data(self, name, data, source=None, fetched_at=None):
+        path = os.path.join(self.out, name)
+        old = self.load(name)
+        if old is not None and old.get("data") == data and old.get("source") == source:
+            with open(path, encoding="utf-8") as f:
+                text = f.read()
+            compact = json.dumps(old, separators=(",", ":"), ensure_ascii=False)
+            if text != compact:
+                self.write(name, old)
+            else:
+                self.unchanged += 1
+            return False
+        obj = {"fetched_at": fetched_at or iso(now_utc())}
+        if source is not None:
+            obj["source"] = source
+        obj["data"] = data
+        self.write(name, obj)
         return True
+
+    def save(self, url, data):
+        name = backup_name(url)
+        q = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)
+        data = slim(data, name, q)
+        self.write_data(name, data, source=url)
+        return data
 
     def grab(self, url):
         """Fetch and save one URL. Returns the payload (fresh or previously saved)."""
@@ -198,21 +202,76 @@ class Store:
             self.failed.append(str(e))
             old = self.read(url)
             return old.get("data") if old else None
-        self.save(url, data)
-        return data
+        return self.save(url, data)
 
-    def due(self, key, every, full):
-        if full:
-            return True
-        t = parse_iso(self.state.get(key))
-        if t is None:
-            # _state.json is not committed, so a fresh checkout has no record.
-            # The workflow passes --full on hourly runs and manual full runs.
-            return False
-        return now_utc() - t >= every
+    def due(self, key):
+        return self.state.get(key) != daily_window(now_utc())
 
     def mark(self, key):
-        self.state[key] = iso(now_utc())
+        self.state[key] = daily_window(now_utc())
+
+
+def daily_window(now):
+    boundary = now.replace(hour=9, minute=17, second=0, microsecond=0)
+    if now < boundary:
+        boundary -= timedelta(days=1)
+    return boundary.date().isoformat()
+
+
+def schedules_name(season):
+    return "schedules-%s.json" % season
+
+
+CLOSING_ODDS = "closing-odds.json"
+
+
+def migrate(st):
+    """Trim existing backups and combine legacy per-team and per-game history files."""
+    legacy = [n for n in os.listdir(st.out)
+              if re.fullmatch(r"team-\d+-schedule-\d+\.json|core-odds-\d+\.json", n)]
+    schedules = {}
+    odds = {}
+    stamps = {}
+
+    def stamp(name, value):
+        if value and (name not in stamps or value < stamps[name]):
+            stamps[name] = value
+
+    for n in sorted(os.listdir(st.out)):
+        if not n.endswith(".json") or n in ("_state.json", st.state_name, CLOSING_ODDS) or n.startswith("schedules-"):
+            continue
+        saved = st.load(n)
+        if not saved or "data" not in saved:
+            continue
+        q = urllib.parse.parse_qs(urllib.parse.urlsplit(saved.get("source") or "").query)
+        data = slim(saved["data"], n, q)
+        m = re.fullmatch(r"team-(\d+)-schedule-(\d+)\.json", n)
+        if m:
+            tid, season = m.groups()
+            target = schedules_name(season)
+            if target not in schedules:
+                schedules[target] = (st.load(target) or {}).get("data") or {"teams": {}}
+            schedules[target]["teams"].setdefault(tid, data)
+            stamp(target, saved.get("fetched_at"))
+        elif n.startswith("core-odds-"):
+            gid = n[len("core-odds-"):-5]
+            odds.setdefault(gid, data)
+            stamp(CLOSING_ODDS, saved.get("fetched_at"))
+        else:
+            st.write_data(n, data, source=saved.get("source"), fetched_at=saved.get("fetched_at"))
+
+    for target, data in schedules.items():
+        st.write_data(target, data, fetched_at=stamps.get(target))
+    if odds:
+        existing = (st.load(CLOSING_ODDS) or {}).get("data") or {"games": {}}
+        for gid, data in odds.items():
+            existing["games"].setdefault(gid, data)
+        st.write_data(CLOSING_ODDS, existing, fetched_at=stamps.get(CLOSING_ODDS))
+    for n in legacy:
+        os.remove(os.path.join(st.out, n))
+    if legacy:
+        for key in ("players", "history"):
+            st.state.setdefault(key, daily_window(now_utc()))
 
 
 def events_of(data):
@@ -244,13 +303,97 @@ def later_weeks(season_type, week):
     return out
 
 
+def save_state(st):
+    old = st.load(st.state_name)
+    if old != st.state:
+        st.write(st.state_name, dict(sorted(st.state.items())))
+
+
+def refresh_history(st, season_year):
+    seasons = list(range(season_year, season_year - H2H_SEASONS_BACK - 1, -1))
+    bundles = {}
+    for season in seasons:
+        bundles[season] = (st.load(schedules_name(season)) or {}).get("data") or {"teams": {}}
+
+    jobs = []
+    for season in seasons:
+        for tid in TEAM_IDS:
+            if season < season_year and str(tid) in bundles[season]["teams"]:
+                continue
+            jobs.append((tid, season, SITE + "/teams/%d/schedule?season=%d" % (tid, season)))
+
+    def get(url):
+        try:
+            return url, st.fetch(url), None
+        except Exception as e:
+            return url, None, str(e)
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        results = list(pool.map(get, [j[2] for j in jobs]))
+    for (tid, season, url), (_, data, error) in zip(jobs, results):
+        if error:
+            st.failed.append(error)
+        else:
+            bundles[season]["teams"][str(tid)] = slim(data, backup_name(url))
+
+    closing = (st.load(CLOSING_ODDS) or {}).get("data") or {"games": {}}
+    needed = set()
+    fetch_ids = set()
+    now = now_utc()
+    for season in seasons:
+        for data in bundles[season]["teams"].values():
+            for e in events_of(data):
+                comp = (e.get("competitions") or [{}])[0] or {}
+                t = (comp.get("status") or {}).get("type") or {}
+                stype = (e.get("seasonType") or {}).get("type")
+                if stype == 1:
+                    continue
+                if not (t.get("completed") or t.get("state") == "post"):
+                    continue
+                gid = str(e["id"])
+                needed.add(gid)
+                if gid not in closing["games"]:
+                    fetch_ids.add(gid)
+                elif season == season_year:
+                    kickoff = parse_iso(e.get("date") or comp.get("date") or "")
+                    # Closing lines are stable; recheck only recent games.
+                    if kickoff and now - kickoff <= timedelta(days=2):
+                        fetch_ids.add(gid)
+
+    ids = sorted(fetch_ids)
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        results = list(pool.map(get, [CORE_ODDS.format(id=gid) for gid in ids]))
+    for gid, (_, data, error) in zip(ids, results):
+        if error:
+            st.failed.append(error)
+        else:
+            closing["games"][gid] = slim_core_odds(data)
+
+    for season in seasons:
+        if bundles[season]["teams"]:
+            st.write_data(schedules_name(season), bundles[season])
+    closing["games"] = {gid: closing["games"][gid] for gid in sorted(closing["games"]) if gid in needed}
+    st.write_data(CLOSING_ODDS, closing)
+    for name in os.listdir(st.out):
+        m = re.fullmatch(r"schedules-(\d+)\.json", name)
+        if m and int(m.group(1)) not in seasons:
+            os.remove(os.path.join(st.out, name))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="data/espn")
-    ap.add_argument("--full", action="store_true")
+    ap.add_argument("--migrate-only", action="store_true",
+                    help="Trim and consolidate existing files without fetching ESPN")
     args = ap.parse_args()
     st = Store(args.out)
     now = now_utc()
+    migrate(st)
+    if args.migrate_only:
+        save_state(st)
+        print("migrated: written=%d unchanged=%d" % (st.written, st.unchanged))
+        return 0
+
 
     # --- scoreboards ---
     base = st.grab(SCOREBOARD)
@@ -303,61 +446,35 @@ def main():
         summary_ids.add(gid)
         st.grab(url)
 
-    # --- player stats (players.html), slow ---
+    # --- player stats and matchup history: at most once a day ---
     missing_players = not os.path.exists(os.path.join(args.out, backup_name(byathlete_url(*PLAYER_SOURCES[0][:2], False, 1))))
-    if missing_players or st.due("players", SLOW_EVERY, args.full):
-        ok = True
+    if missing_players or st.due("players"):
+        st.mark("players")
+        expected = set()
+        complete = True
         for cat, sort, has_q in PLAYER_SOURCES:
             for qualified in ([False, True] if has_q else [False]):
                 page = 1
                 while True:
                     url = byathlete_url(cat, sort, qualified, page)
+                    expected.add(backup_name(url))
                     data = st.grab(url)
                     if data is None:
-                        ok = False
+                        complete = False
                         break
                     pages = int(((data.get("pagination") or {}).get("pages")) or 1)
                     if page >= pages or page >= 5:
                         break
                     page += 1
-        if ok:
-            st.mark("players")
+        if complete:
+            for name in os.listdir(args.out):
+                if name.startswith("byathlete-") and name.endswith(".json") and name not in expected:
+                    os.remove(os.path.join(args.out, name))
 
-    # --- matchup history: team schedules and closing odds ---
-    missing_history = not os.path.exists(os.path.join(args.out, "team-1-schedule-%d.json" % season_year))
-    if missing_history or st.due("history", HISTORY_EVERY, args.full):
-        ok = True
-        schedules = {}
-        for tid in TEAM_IDS:
-            for season in range(season_year, season_year - H2H_SEASONS_BACK - 1, -1):
-                url = SITE + "/teams/%d/schedule?season=%d" % (tid, season)
-                if season < season_year and st.read(url) is not None:
-                    schedules[(tid, season)] = st.read(url).get("data")
-                    continue
-                data = st.grab(url)
-                if data is None:
-                    ok = False
-                schedules[(tid, season)] = data
-        odds_ids = set()
-        for (tid, season), data in schedules.items():
-            for e in events_of(data):
-                comp = (e.get("competitions") or [{}])[0]
-                t = ((comp.get("status") or {}).get("type")) or {}
-                stype = (e.get("seasonType") or {}).get("type")
-                if stype == 1:
-                    continue
-                if not (t.get("completed") or t.get("state") == "post"):
-                    continue
-                gid = str(e["id"])
-                url = CORE_ODDS.format(id=gid)
-                if season < season_year and os.path.exists(st.path(url)):
-                    continue
-                odds_ids.add(gid)
-        for gid in sorted(odds_ids):
-            if st.grab(CORE_ODDS.format(id=gid)) is None:
-                ok = False
-        if ok:
-            st.mark("history")
+    missing_history = not os.path.exists(os.path.join(args.out, schedules_name(season_year)))
+    if base and (missing_history or st.due("history")):
+        st.mark("history")
+        refresh_history(st, season_year)
 
     # --- prune old dated scoreboards and old summaries ---
     cutoff_dates = {(now - timedelta(days=d)).astimezone(ZoneInfo("America/New_York")).strftime("%Y%m%d") for d in range(KEEP_DATE_FILES_DAYS)}
@@ -381,9 +498,14 @@ def main():
                 os.remove(p)
                 removed += 1
 
-    with open(st.state_path, "w") as f:
-        json.dump(st.state, f, indent=1, sort_keys=True)
-        f.write("\n")
+    # --- prune weekly scoreboards that the site no longer requests ---
+    if base:
+        active = {backup_name(SCOREBOARD + "?seasontype=%d&week=%d" % (a, b)) for a, b in week_payloads}
+        for name in os.listdir(args.out):
+            if name.startswith("scoreboard-seasontype-") and name.endswith(".json") and name not in active:
+                os.remove(os.path.join(args.out, name))
+
+    save_state(st)
 
     print("requests=%d written=%d unchanged=%d removed=%d failed=%d" % (st.requests, st.written, st.unchanged, removed, len(st.failed)))
     for f in st.failed[:20]:

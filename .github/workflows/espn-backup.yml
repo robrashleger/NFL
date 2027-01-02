@@ -17,14 +17,12 @@ on:
     - cron: "*/10 0-6 * * 1"   # Sun 6:00 PM-12:59 AM CST / 7:00 PM-1:59 AM CDT
     - cron: "*/10 22-23 * * 1" # Mon 4:00-5:59 PM CST / 5:00-6:59 PM CDT
     - cron: "*/10 0-6 * * 2"   # Mon 6:00 PM-12:59 AM CST / 7:00 PM-1:59 AM CDT
-    # Hourly otherwise (the :07 runs also refresh player stats, schedules and closing odds).
+    # Hourly otherwise.
     - cron: "7 * * * *"
+    # Daily at 09:17 UTC (3:17 AM CST / 4:17 AM CDT): the first run after this
+    # time also refreshes player stats and matchup history, at most once a day.
+    - cron: "17 9 * * *"
   workflow_dispatch:
-    inputs:
-      full:
-        description: "Also refresh player stats, team schedules and closing odds"
-        type: boolean
-        default: true
 
 permissions:
   contents: write
@@ -44,12 +42,7 @@ jobs:
           python-version: "3.12"
 
       - name: Fetch ESPN data
-        run: |
-          if [ "${{ github.event.schedule }}" = "7 * * * *" ] || { [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.full }}" = "true" ]; }; then
-            python scripts/fetch_espn_backup.py --full
-          else
-            python scripts/fetch_espn_backup.py
-          fi
+        run: python scripts/fetch_espn_backup.py
 
       - name: Commit if changed
         run: |

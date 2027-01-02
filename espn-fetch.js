@@ -31,9 +31,9 @@
       return q.get("event") ? "summary-" + q.get("event") + ".json" : null;
     }
     m = path.match(/^\/apis\/site\/v2\/sports\/football\/nfl\/teams\/(\d+)\/schedule$/);
-    if (host === "site.api.espn.com" && m) return q.get("season") ? "team-" + m[1] + "-schedule-" + q.get("season") + ".json" : null;
+    if (host === "site.api.espn.com" && m) return q.get("season") ? "schedules-" + q.get("season") + ".json" : null;
     m = path.match(/^\/v2\/sports\/football\/leagues\/nfl\/events\/(\d+)\/competitions\/\d+\/odds$/);
-    if (host === "sports.core.api.espn.com" && m) return "core-odds-" + m[1] + ".json";
+    if (host === "sports.core.api.espn.com" && m) return "closing-odds.json";
     if (host === "site.web.api.espn.com" && path === "/apis/common/v3/sports/football/nfl/statistics/byathlete") {
       var cat = String(q.get("category") || "").replace(":", "-");
       return "byathlete-" + cat + "-q" + (q.get("isqualified") === "true" ? "1" : "0") + "-p" + (q.get("page") || "1") + ".json";
@@ -58,13 +58,39 @@
     }).finally(function () { clearTimeout(timer); });
   }
 
-  function fetchBackup(url, name) {
+  var bundleCache = new Map();
+
+  function loadBackupFile(name) {
     return fetch(BACKUP_DIR + name, { cache: "no-cache" }).then(function (res) {
       if (!res.ok) throw new Error("Backup missing: " + res.status);
       return res.json();
     }).then(function (saved) {
       if (!saved || typeof saved !== "object" || !("data" in saved)) throw new Error("Backup invalid");
       return saved;
+    });
+  }
+
+  function fetchBackup(url, name) {
+    var pathname = new URL(url, window.location.href).pathname;
+    var bundled = name.indexOf("schedules-") === 0 || name === "closing-odds.json";
+    if (!bundled) return loadBackupFile(name);
+    if (!bundleCache.has(name)) {
+      bundleCache.set(name, loadBackupFile(name).catch(function (err) {
+        bundleCache.delete(name);
+        throw err;
+      }));
+    }
+    return bundleCache.get(name).then(function (saved) {
+      var data;
+      if (name === "closing-odds.json") {
+        var odds = pathname.match(/\/events\/(\d+)\/competitions\/\d+\/odds$/);
+        data = odds && saved.data.games ? saved.data.games[odds[1]] : null;
+      } else {
+        var team = pathname.match(/\/teams\/(\d+)\/schedule$/);
+        data = team && saved.data.teams ? saved.data.teams[team[1]] : null;
+      }
+      if (!data) throw new Error("Backup entry missing");
+      return { fetched_at: saved.fetched_at, data: data };
     });
   }
 
