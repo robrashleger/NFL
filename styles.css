@@ -3682,11 +3682,10 @@ header nav { display: flex; flex-wrap: wrap; justify-content: flex-end; align-it
 .home-page section, body:not([class]) main > section { }
 main > section { margin: 1.75rem 0; }
 main > section > h2, .home-duo-col > h2 { font-size: 1.45rem; margin-bottom: 0.7rem; }
-.home-duo-callouts { margin: 1.75rem 0; align-items: stretch; }
-.home-duo-callouts > section, .home-duo-callouts > .dt-callout { margin: 0; }
+.home-duo-callouts { grid-template-columns: minmax(0, 1fr); margin: 1.75rem 0; align-items: stretch; }
+.home-duo-callouts > section { margin: 0; }
 .home-duo-callouts #exclusives { display: flex; flex-direction: column; }
 .home-duo-callouts .exclusive-feature { flex: 1; }
-.home-duo-callouts .dt-callout { flex-direction: column; align-items: flex-start; justify-content: center; margin-top: 0; padding: 1.25rem 1.35rem; }
 .onx-block { margin-top: 1.25rem; }
 .onx-block .x-posts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; padding: 0.9rem; }
 .onx-block .x-post { border: 1px solid var(--border); border-radius: 6px; }
