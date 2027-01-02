@@ -24,7 +24,7 @@
   <meta name="twitter:title" content="NFL 2027 Cap Space &amp; Free Agents by Team | PFU" />
   <meta name="twitter:description" content="Projected 2027 salary cap space for all 32 NFL teams and the 2027 free-agent class, team by team, from Over The Cap cross-checked with Spotrac." />
   <meta name="twitter:image" content="https://robrashleger.github.io/NFL/assets/og-image.png?v=pfu-v3" />
-  <link rel="stylesheet" href="styles.css?v=capspace-20270102c" />
+  <link rel="stylesheet" href="styles.css?v=frontoffice-20270102" />
 </head>
 <body class="discipline-page salary-page capspace-page">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -61,21 +61,21 @@
         </ul>
       </li>
       <li class="nav-item nav-has-sub is-active">
-        <button type="button" class="nav-sub-toggle" aria-expanded="false" aria-controls="nav-sub-salaries">Salaries <span class="nav-caret" aria-hidden="true">&#9662;</span></button>
-        <ul class="nav-sub" id="nav-sub-salaries">
+        <button type="button" class="nav-sub-toggle" aria-expanded="false" aria-controls="nav-sub-front-office">Front Office <span class="nav-caret" aria-hidden="true">&#9662;</span></button>
+        <ul class="nav-sub" id="nav-sub-front-office">
           <li><a href="salaries.html">Player Salaries</a></li>
           <li><a href="coaches.html">Coach Salaries</a></li>
           <li><a href="capspace.html" aria-current="page">Cap Space &amp; Free Agents</a></li>
+          <li><a href="discipline.html">Discipline Tracker</a></li>
         </ul>
       </li>
-      <li class="nav-item"><a href="discipline.html"><span class="nav-long">Discipline Tracker</span><span class="nav-short">Discipline</span></a></li>
     </ul>
   </nav>
   </div>
 </header>
 
   <main class="container" id="main-content">
-    <nav class="sal-toggle" aria-label="Salary pages">
+    <nav class="sal-toggle" aria-label="Front Office pages">
         <a href="salaries.html">Players</a>
         <a href="coaches.html">Coaches &amp; league office</a>
         <a href="capspace.html" aria-current="page">Cap space &amp; free agents</a>
@@ -85,7 +85,6 @@
       <p class="ps-kicker">Follow the Money</p>
       <h1 id="cs-title">NFL Cap Space &amp; Free Agents: 2027</h1>
       <p class="ps-updated" id="cs-updated">Loading&hellip;</p>
-      <p class="dt-lede">How the 2027 offseason is lining up. See each team's projected cap room for the 2027 league year next to the players whose contracts run out after the 2026 season, and judge which front offices have the money to spend and which are boxed in.</p>
       <p class="cs-projection" id="cs-projection"><strong>Projections, not official numbers.</strong> Figures are projections based on reported contracts from Over The Cap and Spotrac. They will change with cuts, extensions, restructures, retirements and the official 2027 salary cap, which the NFL has not set yet.</p>
       <div class="dt-totals" id="cs-totals" aria-live="polite"></div>
     </section>
@@ -101,7 +100,8 @@
       <div class="ps-table-wrap cs-teams-wrap" id="cs-teams" role="region" aria-label="Projected 2027 cap space by team" tabindex="0" aria-busy="true">
           <p class="ps-state">Loading cap data&hellip;</p>
         </div>
-      <p class="ps-note" id="cs-teams-note">Select a column heading to sort; select it again to reverse the order. Select a team name to see that team's 2027 free agents, players under contract and estimated carryover below. Negative numbers (in red) mean the team is projected over the cap.</p>
+      <div class="ps-more" id="cs-teams-more"><button type="button" id="cs-teams-more-btn" aria-controls="cs-teams" aria-expanded="false">Show all 32 teams</button></div>
+      <p class="ps-note" id="cs-teams-note">Select a column heading to sort, or use the team menu above to see any team. Red numbers mean the team is projected over the cap.</p>
     </section>
 
     <section class="ps-panel cs-team-section" aria-labelledby="cs-team-card-title">
@@ -111,7 +111,7 @@
 
     <section class="ps-panel" aria-labelledby="cs-fa-title">
       <h2 id="cs-fa-title" class="dt-h2">Top 2027 Free Agents</h2>
-      <p class="dt-text cs-fa-lede">Every player Over The Cap lists as a 2027 free agent, ranked by value: the higher of Spotrac's market value and the player's current average salary per year (APY). Young stars on cheap rookie deals rank by market value; veterans rank by what they earn now.</p>
+      <p class="dt-text cs-fa-lede">Ranked by value: the higher of Spotrac's market value and the player's current average salary per year (APY).</p>
       <form class="ps-filters cs-fa-filters" id="cs-fa-filters" role="search" aria-label="Filter free agents">
         <label class="ps-field ps-field-search">
           <span>Search</span>
@@ -150,7 +150,8 @@
     </section>
 
     <section class="ps-panel" aria-labelledby="cs-notes-title">
-      <h2 id="cs-notes-title" class="dt-h2">How to Read This Page</h2>
+      <details class="cs-notes" id="cs-notes">
+        <summary><h2 id="cs-notes-title" class="dt-h2">How to Read This Page</h2></summary>
       <div class="cs-notes-grid">
         <div>
           <h3 class="dt-h3">Cap space terms</h3>
@@ -182,6 +183,7 @@
         <li><a href="salaries.html">PFU player salaries</a> (2026 cap hits)</li>
       </ul>
       <p class="ps-note">Data files: <a href="data/capspace-2027.json">data/capspace-2027.json</a> and <a href="data/free-agents-2027.json">data/free-agents-2027.json</a>. Updated weekly.</p>
+      </details>
     </section>
   </main>
 
@@ -192,7 +194,7 @@
     </div>
   </footer>
 
-  <script src="capspace.js?v=capspace-20270102b" defer></script>
+  <script src="capspace.js?v=frontoffice-20270102" defer></script>
   <script src="nav.js?v=nav-20270101" defer></script>
 </body>
 </html>

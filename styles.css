@@ -3480,7 +3480,7 @@ html:has(body.boxscore-page) {
   .sal-filters, .co-filters { grid-template-columns: 1fr; }
 }
 
-/* Main nav: Salaries + Discipline Tracker (7 items) */
+/* Main nav: Front Office dropdown (6 items) */
 .nav-short { display: none; }
 header nav { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; row-gap: 0.35rem; }
 @media (max-width: 1100px) {
@@ -3951,4 +3951,144 @@ main > section > h2, .home-duo-col > h2 { font-size: 1.45rem; margin-bottom: 0.7
 @media (max-width: 480px) {
   .cs-team-table thead th, .cs-team-table thead .ps-sort { white-space: normal; }
   .cs-team-table thead .ps-sort { line-height: 1.15; }
+}
+
+/* Front Office follow-up: compact cap space page and responsive filters */
+.capspace-page .cs-value-short { display: none; }
+.cs-notes > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.cs-notes > summary::-webkit-details-marker { display: none; }
+.cs-notes > summary::after { content: ""; width: 0.55rem; height: 0.55rem; border-right: 2px solid var(--navy); border-bottom: 2px solid var(--navy); transform: rotate(45deg); margin: 0 0.4rem 0.7rem 0; flex: none; }
+.cs-notes[open] > summary::after { transform: rotate(-135deg); }
+.cs-notes:not([open]) > summary .dt-h2 { margin-bottom: 0; }
+.cs-card-collapsed .cs-card-head { margin-bottom: 0.5rem; }
+.cs-card-collapsed .ps-more { margin-top: 0; }
+
+.sal-filters, .cs-fa-filters { width: 100%; min-width: 0; }
+.sal-filters .ps-field, .cs-fa-filters .ps-field { min-width: 0; max-width: 100%; }
+.sal-filters .ps-field input, .sal-filters .ps-field select,
+.cs-fa-filters .ps-field input, .cs-fa-filters .ps-field select { min-width: 0; width: 100%; max-width: 100%; }
+
+@media (max-width: 1199px) {
+  .sal-filters, .cs-fa-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sal-filters > *, .cs-fa-filters > * { grid-column: auto; }
+  .cs-team-table th, .cs-team-table td { padding-left: 0.25rem; padding-right: 0.25rem; }
+  .cs-fa-table th, .cs-fa-table td { padding-left: 0.25rem; padding-right: 0.25rem; }
+  .cs-team-table thead th, .cs-team-table thead .ps-sort,
+  .cs-fa-table thead th, .cs-fa-table thead .ps-sort { white-space: normal; line-height: 1.15; }
+  .cs-team-table thead th, .cs-fa-table thead th { padding: 0; }
+  .cs-team-table .ps-sort, .cs-fa-table .ps-sort { padding-left: 0.2rem; padding-right: 0.2rem; }
+  .capspace-page .cs-topfa, .capspace-page .cs-fa-table td.dt-name,
+  .capspace-page .cs-card-table td.dt-name { white-space: normal; min-width: 0; overflow-wrap: break-word; }
+}
+
+@media (max-width: 640px) {
+  .sal-filters, .cs-fa-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+  .sal-filters > .ps-field-search, .cs-fa-filters > .ps-field-search { grid-column: 1 / -1; }
+  .sal-filters > .ps-reset { grid-column: auto; }
+  .cs-fa-filters > .ps-reset { grid-column: 1 / -1; }
+  .salary-page, .capspace-page { overflow-wrap: break-word; }
+  .salary-page main, .salary-page main > section, .capspace-page main > section { min-width: 0; max-width: 100%; }
+
+  .capspace-page main > section { margin: 0.75rem 0; }
+  .capspace-page .ps-panel { padding: 0.7rem 0.6rem; }
+  .capspace-page .ps-kicker { display: none; }
+  .capspace-page .dt-intro h1 { font-size: 1.45rem; line-height: 1.15; }
+  .capspace-page .cs-projection { margin-top: 0.5rem; padding: 0.5rem 0.6rem; font-size: 0.84rem; line-height: 1.4; }
+  .capspace-page #cs-totals { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.5rem; margin-bottom: 0; }
+  .capspace-page #cs-totals .dt-total { padding: 0.35rem 0.45rem; }
+  .capspace-page #cs-totals .dt-total:first-child { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; }
+  .capspace-page #cs-totals strong { font-size: 1.1rem; }
+  .capspace-page #cs-totals .dt-total-sub { font-size: 0.72rem; line-height: 1.2; }
+  .capspace-page #cs-totals .dt-total:first-child .dt-total-sub,
+  .capspace-page #cs-totals .dt-total:nth-child(n+4) .dt-total-sub { display: none; }
+  .capspace-page .sal-toggle { margin-bottom: 0.5rem; }
+
+  .capspace-page .cs-section-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; margin-bottom: 0.5rem; }
+  .capspace-page .cs-team-pick { min-width: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.5rem; }
+  .capspace-page .ps-field select, .capspace-page .ps-field input { min-height: 36px; padding: 0.3rem 0.4rem; font-size: 0.86rem; }
+  .capspace-page .cs-team-table th, .capspace-page .cs-team-table td { padding-top: 0.22rem; padding-bottom: 0.22rem; }
+  .capspace-page .cs-team-table thead th { padding-top: 0; padding-bottom: 0; }
+  .capspace-page .cs-team-topfa { display: block; width: 0; min-width: 100%; max-width: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .capspace-page .ps-more { margin-top: 0.6rem; flex-wrap: wrap; }
+  .capspace-page .ps-note { margin-top: 0.5rem; }
+
+  .capspace-page .cs-fa-table { table-layout: fixed; width: 100%; min-width: 0; }
+  .capspace-page .cs-fa-table th:nth-child(2), .capspace-page .cs-fa-table td:nth-child(2) { width: 39%; }
+  .capspace-page .cs-fa-table th:nth-child(3), .capspace-page .cs-fa-table td:nth-child(3) { width: 17%; }
+  .capspace-page .cs-fa-table th:nth-child(6), .capspace-page .cs-fa-table td:nth-child(6) { width: 20%; }
+  .capspace-page .cs-fa-table th:nth-child(10), .capspace-page .cs-fa-table td:nth-child(10) { width: 24%; }
+  .capspace-page .cs-fa-table th, .capspace-page .cs-fa-table td { padding: 0.28rem 0.15rem; font-size: 0.8rem; white-space: normal; }
+  .capspace-page .cs-fa-table thead th { padding: 0; }
+  .capspace-page .cs-fa-table .ps-sort { padding: 0.35rem 0.15rem; font-size: 0.72rem; letter-spacing: 0; }
+  .capspace-page .cs-fa-table td.dt-name { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+  .capspace-page .cs-fa-table .cs-type { padding: 0.05rem 0.25rem; font-size: 0.7rem; }
+  .capspace-page .cs-fa-table .cs-team-mini { white-space: nowrap; }
+  .capspace-page .cs-value-full { display: none; }
+  .capspace-page .cs-value-short { display: inline; white-space: nowrap; }
+  .capspace-page .cs-fa-table .cs-void-note { display: none; }
+  .capspace-page .cs-card-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.3rem; }
+  .capspace-page .cs-card-grid .cs-card-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .capspace-page .cs-card-table { table-layout: fixed; width: 100%; }
+  .capspace-page .cs-card-table th, .capspace-page .cs-card-table td { white-space: normal; overflow-wrap: anywhere; padding-left: 0.2rem; padding-right: 0.2rem; }
+  .capspace-page .cs-card-table td.dt-name { min-width: 0; }
+  .capspace-page .cs-card-table th:first-child { width: 40%; }
+  .capspace-page .cs-team-card { padding: 0.6rem; }
+}
+@media (max-width: 640px) {
+  .sal-filters > .ps-reset { grid-column: 1 / -1; }
+}
+
+/* Phone team rows: each top free agent gets a full-width line */
+@media (max-width: 640px) {
+  .capspace-page .cs-team-table,
+  .capspace-page .cs-team-table thead,
+  .capspace-page .cs-team-table tbody { display: block; }
+  .capspace-page .cs-team-table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1.1fr) minmax(2rem, 0.5fr);
+    background: #fff;
+  }
+  .capspace-page .cs-team-table tr > th,
+  .capspace-page .cs-team-table tr > td {
+    display: block; min-width: 0; border-bottom: 0; align-self: stretch;
+  }
+  .capspace-page .cs-team-table tr > .cs-rank,
+  .capspace-page .cs-team-table tr > .cs-hide-sm,
+  .capspace-page .cs-team-table tr > .cs-hide-xs,
+  .capspace-page .cs-team-table tr > .cs-topfa { display: none; }
+  .capspace-page .cs-team-table tbody tr:nth-child(even),
+  .capspace-page .cs-team-table tbody tr:nth-child(even) > td { background: #f5f8fc; }
+  .capspace-page .cs-team-table tbody tr.cs-selected,
+  .capspace-page .cs-team-table tbody tr.cs-selected > td { background: #eaf0fa; }
+  .capspace-page .cs-team-table thead th { background: var(--navy); }
+  .capspace-page .cs-team-table tbody td.cs-team-col { display: contents; }
+  .capspace-page .cs-team-table .cs-team-btn { grid-row: 1; grid-column: 1; padding: 0.25rem 0.22rem 0.05rem; }
+  .capspace-page .cs-team-table .cs-team-topfa {
+    display: block; grid-row: 2; grid-column: 1 / -1;
+    width: auto; min-width: 0; max-width: none;
+    white-space: normal; overflow: visible; text-overflow: clip;
+    padding: 0 0.22rem 0.28rem; font-size: 0.74rem;
+  }
+  .capspace-page .cs-team-table tbody tr { border-bottom: 1px solid var(--border); }
+
+  .capspace-page .cs-card-table { table-layout: fixed; }
+  .capspace-page .cs-card-table th:nth-child(1) { width: 39%; }
+  .capspace-page .cs-card-table th:nth-child(2) { width: 17%; }
+  .capspace-page .cs-card-table th:nth-child(4) { width: 20%; }
+  .capspace-page .cs-card-table th:nth-child(6) { width: 24%; }
+  .capspace-page .cs-card-table th,
+  .capspace-page .cs-card-table td { overflow-wrap: normal; }
+  .capspace-page .cs-card-table td.dt-num { white-space: nowrap; font-size: 0.78rem; }
+}
+@media (max-width: 360px) {
+  .capspace-page .cs-team-table tr {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(3rem, 0.6fr);
+  }
+  .capspace-page .cs-team-table tr > .cs-hide-tiny { display: none; }
+}
+@media (max-width: 640px) {
+  .capspace-page .cs-card-table th:nth-child(1) { width: 44%; }
+  .capspace-page .cs-card-table th:nth-child(2) { width: 15%; }
+  .capspace-page .cs-card-table th:nth-child(4) { width: 18%; }
+  .capspace-page .cs-card-table th:nth-child(6) { width: 23%; }
 }

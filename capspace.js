@@ -2,14 +2,19 @@
 (function () {
   "use strict";
 
-  var PAGE = 25;
-  var TEAM_PAGE = 10;
+  var phoneMQ = window.matchMedia("(max-width: 640px)");
+  var phone = phoneMQ.matches;
+  var PAGE = phone ? 10 : 25;
+  var TEAM_PAGE = 5;
+  var LEAGUE_PAGE = phone ? 10 : 16;
   var $ = function (id) { return document.getElementById(id); };
   var cap = null, fa = null;
   var teamSort = { key: "capSpace", dir: "desc" };
   var faSort = { key: "value", dir: "desc" };
   var faState = { q: "", team: "", pos: "", type: "", shown: PAGE };
   var selected = "";
+  var leagueAll = false;
+  var teamOpen = !phone;
   var teamShown = TEAM_PAGE;
   var byTeam = {};
 
@@ -121,7 +126,8 @@
 
   function renderTeams() {
     var rows = sortRows(cap.teams, teamSort, teamGetter, TEAM_TEXT);
-    var body = rows.map(function (t) {
+    var visibleRows = leagueAll ? rows : rows.slice(0, LEAGUE_PAGE);
+    var body = visibleRows.map(function (t) {
       var info = byTeam[t.team] || { count: 0, top: null };
       var sp = t.spotrac ? t.spotrac.top51CapSpace : null;
       var flag = t.diff != null && Math.abs(t.diff) >= 5000000 ? ' <span class="cs-flag" title="Over The Cap and Spotrac differ by ' + moneyM(Math.abs(t.diff)).replace(/<[^>]+>/g, "") + '">&#9888;</span>' : "";
@@ -138,6 +144,10 @@
     }).join("");
     $("cs-teams").innerHTML = '<table class="ps-table dt-table cs-team-table"><thead><tr>' + headHtml(TEAM_COLS, teamSort, "tsort") + "</tr></thead><tbody>" + body + "</tbody></table>";
     $("cs-teams").setAttribute("aria-busy", "false");
+    var tb = $("cs-teams-more-btn");
+    tb.textContent = leagueAll ? "Show fewer teams" : "Show all " + rows.length + " teams";
+    tb.setAttribute("aria-expanded", leagueAll ? "true" : "false");
+    $("cs-teams-more").hidden = rows.length <= LEAGUE_PAGE;
   }
 
   /* ---------- team card ---------- */
@@ -148,6 +158,19 @@
       return;
     }
     var t = cap.teams.filter(function (x) { return x.team === selected; })[0];
+    if (!teamOpen) {
+      card.innerHTML = '<div class="cs-card-collapsed"><div class="cs-card-head">' + logo(t.team, 32) +
+        '<div><h3>' + esc(t.name) + '</h3><p>Projected cap space: ' + moneyM(t.capSpace) + ' · ' +
+        (byTeam[selected] || { count: 0 }).count + ' free agents</p></div></div>' +
+        '<div class="ps-more"><button type="button" id="cs-team-toggle" aria-expanded="false" aria-controls="cs-team-card">Show ' + esc(t.team) + ' details and free agents</button></div></div>';
+      $("cs-team-toggle").addEventListener("click", function () {
+        teamOpen = true;
+        renderTeamCard();
+        var hide = $("cs-team-hide");
+        if (hide) hide.focus({ preventScroll: true });
+      });
+      return;
+    }
     var list = (byTeam[selected] || { list: [] }).list;
     var counts = {};
     list.forEach(function (p) { counts[p.type] = (counts[p.type] || 0) + 1; });
@@ -186,11 +209,20 @@
       '<div class="cs-card-right">' +
       '<div class="cs-card-fa-head"><h4>2027 free agents (' + list.length + ")</h4><div class=\"cs-chips\">" + chips + "</div></div>" +
       (list.length ? '<div class="cs-card-table-wrap"><table class="ps-table dt-table cs-card-table"><thead><tr><th scope="col">Player</th><th scope="col">Pos</th><th scope="col" class="dt-num cs-card-hide">Age</th><th scope="col">Type</th><th scope="col" class="dt-num cs-card-hide">2026 cap hit</th><th scope="col" class="dt-num">APY</th></tr></thead><tbody>' + rows + "</tbody></table></div>" : '<p class="ps-state">No 2027 free agents listed.</p>') +
-      (list.length > teamShown ? '<div class="ps-more cs-card-more"><button type="button" id="cs-team-more">Show all ' + list.length + "</button></div>" : "") +
+      (list.length > TEAM_PAGE ? '<div class="ps-more cs-card-more"><button type="button" id="cs-team-more" aria-expanded="' + (list.length > teamShown ? "false" : "true") + '">' + (list.length > teamShown ? "Show all " + list.length : "Show fewer") + "</button></div>" : "") +
       '<p class="cs-card-foot">Sorted by value. <button type="button" class="cs-linkbtn" id="cs-team-filter">Filter the full free agent list to ' + esc(t.team) + "</button></p>" +
-      "</div></div>";
+      "</div></div>" +
+      (phone ? '<div class="ps-more cs-card-more"><button type="button" class="ps-more-secondary" id="cs-team-hide" aria-expanded="true" aria-controls="cs-team-card">Hide team details</button></div>' : "");
+    var hideBtn = $("cs-team-hide");
+    if (hideBtn) hideBtn.addEventListener("click", function () {
+      teamOpen = false;
+      teamShown = TEAM_PAGE;
+      renderTeamCard();
+      $("cs-team-toggle").focus({ preventScroll: true });
+      $("cs-team-card").scrollIntoView({ block: "nearest" });
+    });
     var more = $("cs-team-more");
-    if (more) more.addEventListener("click", function () { teamShown = list.length; renderTeamCard(); });
+    if (more) more.addEventListener("click", function () { teamShown = teamShown < list.length ? list.length : TEAM_PAGE; renderTeamCard(); });
     var fb = $("cs-team-filter");
     if (fb) fb.addEventListener("click", function () {
       faState.team = selected; faState.shown = PAGE;
@@ -202,6 +234,7 @@
 
   function selectTeam(t, scroll) {
     selected = t;
+    teamOpen = true;
     teamShown = TEAM_PAGE;
     $("cs-team-select").value = t;
     renderTeams();
@@ -269,7 +302,7 @@
         '<td class="dt-num cs-hide-sm">' + money(p.capHit2026) + "</td>" +
         '<td class="dt-num cs-fa-phonehide">' + money(p.apy) + "</td>" +
         '<td class="dt-num cs-hide-md">' + (mv(p) ? money(mv(p)) : "&mdash;") + "</td>" +
-        '<td class="dt-num cs-main">' + money(value(p)) + "</td>" +
+        '<td class="dt-num cs-main" title="' + (value(p) ? "$" + Math.round(value(p)).toLocaleString("en-US") : "") + '"><span class="cs-value-full">' + money(value(p)) + '</span><span class="cs-value-short">' + moneyM(value(p)) + '</span></td>' +
         "</tr>";
     }).join("");
     wrap.innerHTML = '<table class="ps-table dt-table cs-fa-table"><thead><tr>' + headHtml(FA_COLS, faSort, "fsort") + "</tr></thead><tbody>" + body + "</tbody></table>";
@@ -323,6 +356,11 @@
       if (b) selectTeam(b.getAttribute("data-team"), true);
     });
     $("cs-team-select").addEventListener("change", function () { selectTeam(this.value, true); });
+    $("cs-teams-more-btn").addEventListener("click", function () {
+      leagueAll = !leagueAll;
+      renderTeams();
+      if (!leagueAll && $("cs-teams-title").getBoundingClientRect().top < 0) $("cs-teams-title").scrollIntoView({ block: "start" });
+    });
     $("cs-fa-wrap").addEventListener("click", function (ev) {
       var s = ev.target.closest("[data-fsort]");
       if (s) {
@@ -334,7 +372,7 @@
         return;
       }
       var b = ev.target.closest("[data-team]");
-      if (b) { selectTeam(b.getAttribute("data-team"), false); $("cs-teams-title").scrollIntoView({ behavior: "smooth", block: "start" }); }
+      if (b) { selectTeam(b.getAttribute("data-team"), false); $("cs-team-card").scrollIntoView({ behavior: "smooth", block: "start" }); }
     });
     $("cs-fa-search").addEventListener("input", function () { faState.q = this.value; faState.shown = PAGE; renderFa(); });
     [["cs-fa-team", "team"], ["cs-fa-pos", "pos"], ["cs-fa-type", "type"]].forEach(function (pair) {
@@ -376,6 +414,19 @@
     var hash = (location.hash.match(/^#team-([A-Z]{2,3})$/) || [])[1];
     var top = cap.teams.slice().sort(function (a, b) { return b.capSpace - a.capSpace; })[0];
     selected = hash && byTeam[hash] ? hash : top.team;
+    if (hash && byTeam[hash]) teamOpen = true;
+
+    phoneMQ.addEventListener("change", function (ev) {
+      phone = ev.matches;
+      PAGE = phone ? 10 : 25;
+      LEAGUE_PAGE = phone ? 10 : 16;
+      faState.shown = PAGE;
+      teamOpen = !phone || !!(location.hash.match(/^#team-/));
+      teamShown = TEAM_PAGE;
+      renderTeams();
+      renderTeamCard();
+      renderFa();
+    });
     $("cs-team-select").value = selected;
     renderTeams();
     renderTeamCard();
