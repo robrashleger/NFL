@@ -26,6 +26,21 @@
     }
   }
 
+  var TEAM_SHORT = {
+    ARI: "Cardinals", ATL: "Falcons", BAL: "Ravens", BUF: "Bills", CAR: "Panthers", CHI: "Bears", CIN: "Bengals",
+    CLE: "Browns", DAL: "Cowboys", DEN: "Broncos", DET: "Lions", GB: "Packers", HOU: "Texans", IND: "Colts",
+    JAX: "Jaguars", KC: "Chiefs", LV: "Raiders", LAC: "Chargers", LAR: "Rams", MIA: "Dolphins", MIN: "Vikings",
+    NE: "Patriots", NO: "Saints", NYG: "Giants", NYJ: "Jets", PHI: "Eagles", PIT: "Steelers", SF: "49ers",
+    SEA: "Seahawks", TB: "Buccaneers", TEN: "Titans", WSH: "Commanders"
+  };
+
+  function nameCell(r, m) {
+    if (m.kind === "team" && TEAM_SHORT[r.key]) {
+      return '<span class="fx-full">' + esc(r.name) + '</span><span class="fx-short">' + esc(TEAM_SHORT[r.key]) + "</span>";
+    }
+    return esc(r.name);
+  }
+
   function pct(v) {
     if (v == null || isNaN(v)) return '<span class="fx-na" title="Not listed by this source">&ndash;</span>';
     if (v > 0 && v < 1) return "&lt;1%";
@@ -63,7 +78,7 @@
     var nameHead = m.kind === "team" ? "Team" : (m.key === "coty" ? "Coach" : "Player");
     var head = '<tr><th scope="col" class="fx-rank">#</th><th scope="col" class="fx-name">' + nameHead + "</th>" +
       '<th scope="col" class="fx-num">Kalshi</th><th scope="col" class="fx-num">Polymarket</th>' +
-      (hasBooks ? '<th scope="col" class="fx-num">Books<span class="fx-th-sub">avg implied</span></th><th scope="col" class="fx-num">Best book</th>' : "") +
+      (hasBooks ? '<th scope="col" class="fx-num">Books<span class="fx-th-sub">avg implied</span></th>' : "") +
       '<th scope="col" class="fx-num fx-cons">Consensus</th></tr>';
 
     var body = rows.map(function (r, i) {
@@ -74,15 +89,14 @@
           var detail = Object.keys(books.prices || {}).map(function (k) {
             return ((data.books[k] && data.books[k].name) || BOOK_NAMES[k] || k) + " " + odds(books.prices[k]);
           }).join(", ");
-          bookCells = '<td class="fx-num" title="' + esc(detail) + '">' + pct(books.avg_prob) + "</td>" +
-            '<td class="fx-num fx-best"><span class="fx-odds">' + esc(odds(books.best_odds)) + '</span><span class="fx-book">' +
-            esc((data.books[books.best_book] && data.books[books.best_book].name) || BOOK_NAMES[books.best_book] || books.best_book) + "</span></td>";
+          bookCells = '<td class="fx-num fx-books" title="' + esc(detail) + '"><span class="fx-avg">' + pct(books.avg_prob) + '</span><span class="fx-best"><span class="fx-odds">' + esc(odds(books.best_odds)) + '</span> <span class="fx-book">' +
+            esc((data.books[books.best_book] && data.books[books.best_book].name) || BOOK_NAMES[books.best_book] || books.best_book) + "</span></span></td>";
         } else {
-          bookCells = '<td class="fx-num">' + pct(null) + '</td><td class="fx-num">' + pct(null) + "</td>";
+          bookCells = '<td class="fx-num">' + pct(null) + "</td>";
         }
       }
       return '<tr' + (i >= top ? ' class="fx-extra" hidden' : "") + '><td class="fx-rank">' + (i + 1) + "</td>" +
-        '<th scope="row" class="fx-name">' + esc(r.name) + "</th>" +
+        '<th scope="row" class="fx-name">' + nameCell(r, m) + "</th>" +
         '<td class="fx-num">' + pct(r.kalshi ? r.kalshi.prob : null) + "</td>" +
         '<td class="fx-num">' + pct(r.polymarket ? r.polymarket.prob : null) + "</td>" +
         bookCells +
@@ -94,7 +108,7 @@
       : "";
     var note = hasBooks
       ? '<p class="fx-card-note">Book % includes the vig.</p>'
-      : '<p class="fx-card-note">Sportsbook futures not offered by our odds feed for this market.</p>';
+      : '<p class="fx-card-note">Kalshi and Polymarket only. Sportsbook futures for this market aren\'t in our odds feed.</p>';
     var stale = m.stale || {};
     var upd = m.updated || {};
     if (stale.kalshi || stale.polymarket) {
@@ -102,7 +116,7 @@
       note += '<p class="fx-card-note fx-stale">Latest ' + esc(which) + ' refresh failed; showing the last good prices.</p>';
     }
 
-    return '<article class="fx-card" aria-labelledby="fx-' + esc(m.key) + '-title">' +
+    return '<article class="fx-card' + (hasBooks ? " fx-card-books" : "") + '" aria-labelledby="fx-' + esc(m.key) + '-title">' +
       '<h3 class="fx-card-title" id="fx-' + esc(m.key) + '-title">' + esc(m.label) + "</h3>" +
       note +
       '<div class="fx-table-wrap" tabindex="0" role="region" aria-label="' + esc(m.label) + ' odds comparison">' +

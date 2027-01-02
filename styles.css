@@ -3736,8 +3736,12 @@ main > section > h2, .home-duo-col > h2 { font-size: 1.45rem; margin-bottom: 0.7
 .fx-table tbody tr:first-child th.fx-name { color: var(--accent); }
 .fx-table .fx-cons { font-weight: 700; }
 .fx-table tr[hidden] { display: none; }
-.fx-best .fx-odds { display: block; font-weight: 700; }
-.fx-best .fx-book { display: block; font-size: 0.7rem; color: var(--muted); }
+.fx-books .fx-avg { display: block; }
+.fx-books .fx-best { display: block; font-size: 0.72rem; white-space: nowrap; }
+.fx-books .fx-odds { font-weight: 700; color: var(--navy); }
+.fx-books .fx-book { color: var(--muted); }
+.fx-grid-3 .fx-card-books { grid-column: 1 / -1; }
+.fx-card-books .fx-table { max-width: 760px; }
 .fx-na { color: #8a97ab; }
 .fx-more { display: flex; justify-content: center; margin-top: 0.5rem; }
 .fx-more-btn { background: #fff; color: var(--navy); border: 1px solid var(--navy); border-radius: 6px; padding: 0.3rem 0.8rem; font: inherit; font-size: 0.82rem; cursor: pointer; }
@@ -3745,11 +3749,34 @@ main > section > h2, .home-duo-col > h2 { font-size: 1.45rem; margin-bottom: 0.7
 .fx-more-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .fx-notes-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
 .fx-disclaimer { margin-top: 1rem; }
-@media (max-width: 1100px) {
+@media (min-width: 769px) {
   .fx-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 768px) {
   .fx-grid-3, .fx-grid-2, .fx-sources, .fx-notes-grid { grid-template-columns: minmax(0, 1fr); }
   .fx-table { font-size: 0.82rem; }
   .fx-table th, .fx-table td { padding: 0.3rem 0.28rem; }
+}
+
+.fx-short { display: none; }
+@media (max-width: 480px) {
+  .fx-full { display: none; }
+  .fx-short { display: inline; }
+  .fx-card-books .fx-table { font-size: 0.8rem; }
+  .fx-card-books .fx-table th, .fx-card-books .fx-table td { padding: 0.3rem 0.22rem; }
+  .fx-card-books .fx-table .fx-rank { width: 1.2rem; }
+}
+
+@media (max-width: 480px) {
+  .fx-card-books .fx-rank, .fx-card-books .fx-cons { display: none; }
+  .fx-card-books .fx-books .fx-book { display: none; }
+  .fx-card-books .fx-table { font-size: 0.78rem; }
+}
+@media (max-width: 359px) {
+  .fx-card { padding-left: 0.45rem; padding-right: 0.45rem; }
+  .fx-card-books .fx-table th, .fx-card-books .fx-table td { padding-left: 0.15rem; padding-right: 0.15rem; }
+}
+@media (max-width: 359px) {
+  .futures-page main.container { padding-left: 0.6rem; padding-right: 0.6rem; }
+  .futures-page .ps-panel { padding-left: 0.5rem; padding-right: 0.5rem; }
 }
