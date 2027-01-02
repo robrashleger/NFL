@@ -178,6 +178,13 @@ nav a:focus-visible {
   pointer-events: none;
 }
 
+.hero .hero-dek {
+  margin: 0 0 0.85rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.hero .hero-dek[hidden] { display: none; }
+
 /* Optional hero layout that keeps the featured photo separate from the headline */
 .hero.hero-side-photo {
   background-image: linear-gradient(120deg, #071628 0%, #0b1f3a 100%) !important;

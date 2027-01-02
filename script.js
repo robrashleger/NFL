@@ -9,9 +9,9 @@ const fallbackScores = [
 // Latest News: curated from NFL stories trending on X, Saturday morning Jan 2, 2027 (Week 17).
 // Each item links to a verified article, with a different outlet for each story.
 const fallbackNews = [
+  { title: "NFLPA Accuses Steelers of Withholding About $7M From Aaron Rodgers", dek: "The union says Pittsburgh violated the collective bargaining agreement after cutting Rodgers on Nov. 25. A source told ESPN the Steelers terminated his contract for violating NFL contract policy, voiding his remaining guarantees.", date: "Jan 2, 2027", source: "ESPN", url: "https://www.espn.com/nfl/story/_/id/50944960/sources-nflpa-files-grievance-unpaid-rodgers-salary", image: "assets/hero/rodgers-steelers.jpg", imageAlt: "Aaron Rodgers in his Pittsburgh Steelers uniform during a game against the Cleveland Browns", imageCredit: "Photo: Jordan Perez/Steelers", imageLayout: "side" },
   { title: "Bengals Beat Ravens 37–30 in Overtime to Clinch AFC North", date: "Dec 31, 2026", source: "Associated Press (Sportsnet)", url: "https://www.sportsnet.ca/nfl/article/bengals-clinch-afc-north-title-with-overtime-victory-over-ravens/", image: "assets/hero/burrow-cigar.jpg", imageAlt: "Joe Burrow lights a cigar in the Bengals locker room after Cincinnati clinched the AFC North", imageCredit: "Photo: Ryan Meyer/Bengals", imageLayout: "side" },
   { title: "2026 Pro Bowl: More of a Popularity Contest", date: "Dec 31, 2026", source: "PFU Exclusive", url: "exclusives/pro-bowl-snubs-2026-hubbard-love-williams.html", image: "https://a57.foxsports.com/statics.foxsports.com/www.foxsports.com/content/uploads/2026/12/1294/728/16x9-21-1.jpg?ve=1&tl=1" },
-  { title: "NFLPA files grievance for Aaron Rodgers against Steelers", date: "Jan 2, 2027", source: "Steelers Wire (USA Today)", url: "https://steelerswire.usatoday.com/story/sports/nfl/steelers/2027/01/02/steelers-aaron-rodgers-nflpa-grievance-7-million-salary/93453709007/" },
   { title: "Prime Video Rules Analyst Terry McAulay Under Fire for Backing Tee Higgins Catch Before Replay Reversal", date: "Jan 1, 2027", source: "Pro Football Network", url: "https://www.profootballnetwork.com/nfl-world-criticizes-terry-mcaulay-tee-higgins-catch-ravens-bengals/" },
   { title: "Seattle judge holds Kalshi in contempt over betting ban, imposes $120,000-a-day fine", date: "Dec 31, 2026", source: "GeekWire", url: "https://www.geekwire.com/2026/seattle-judge-holds-kalshi-in-contempt-over-betting-ban-imposes-120000-a-day-fine/" },
   { title: "CBS’s Chiefs-49ers sets NFL Sunday regular-season viewership record", date: "Dec 31, 2026", source: "Sports Business Journal", url: "https://www.sportsbusinessjournal.com/Articles/2026/12/31/cbss-chiefs-49ers-sets-nfl-sunday-regular-season-viewership-record/" },
@@ -274,6 +274,23 @@ function renderHero(story) {
   const exclusive = story.source === "PFU Exclusive";
   const kickerEl = hero.querySelector(".hero-kicker");
   if (kickerEl) kickerEl.textContent = exclusive ? "PFU Exclusive" : "Top Story";
+
+  const content = hero.querySelector(".hero-content");
+  let dekEl = hero.querySelector(".hero-dek");
+  if (story.dek && content) {
+    if (!dekEl) {
+      dekEl = document.createElement("p");
+      dekEl.className = "hero-dek";
+      dekEl.id = "hero-dek";
+      if (metaEl) metaEl.before(dekEl);
+      else content.appendChild(dekEl);
+    }
+    dekEl.textContent = story.dek;
+    dekEl.hidden = false;
+  } else if (dekEl) {
+    dekEl.textContent = "";
+    dekEl.hidden = true;
+  }
 
   const meta = [exclusive ? "" : story.source, story.date].filter(Boolean).join(" • ");
   if (metaEl) metaEl.textContent = meta || "Latest scores, standings, and top stories — updated regularly.";
