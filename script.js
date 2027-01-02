@@ -6,16 +6,17 @@ const fallbackScores = [
   { away: "Bills", home: "Jets", awayScore: 35, homeScore: 20, status: "Final" },
 ];
 
-// Latest News: curated from NFL stories trending on X, Thursday morning Dec 31, 2026 (Week 17).
+// Latest News: curated from NFL stories trending on X, Saturday morning Jan 2, 2027 (Week 17).
 // Each item links to a verified article, with a different outlet for each story.
 const fallbackNews = [
   { title: "Bengals Beat Ravens 37–30 in Overtime to Clinch AFC North", date: "Dec 31, 2026", source: "Associated Press (Sportsnet)", url: "https://www.sportsnet.ca/nfl/article/bengals-clinch-afc-north-title-with-overtime-victory-over-ravens/", image: "assets/hero/burrow-cigar.jpg", imageAlt: "Joe Burrow lights a cigar in the Bengals locker room after Cincinnati clinched the AFC North", imageCredit: "Photo: Ryan Meyer/Bengals", imageLayout: "side" },
   { title: "2026 Pro Bowl: More of a Popularity Contest", date: "Dec 31, 2026", source: "PFU Exclusive", url: "exclusives/pro-bowl-snubs-2026-hubbard-love-williams.html", image: "https://a57.foxsports.com/statics.foxsports.com/www.foxsports.com/content/uploads/2026/12/1294/728/16x9-21-1.jpg?ve=1&tl=1" },
-  { title: "Referee Report: White Hat for Bengals’ NYE Game Is on a Heater … With the Ravens", date: "Dec 30, 2026", source: "Sports Illustrated", url: "https://www.si.com/nfl/bengals/onsi/referee-report-white-hat-for-bengals-nye-game-is-on-a-heater-with-the-ravens-01mb1kh148er" },
-  { title: "Packers' Zaire Franklin fined by NFL, not suspended for Kyle Monangai leg grab", date: "Dec 30, 2026", source: "ESPN", url: "https://www.espn.com/nfl/story/_/id/50922210/zaire-franklin-fined-not-suspended-kyle-monangai-grab" },
+  { title: "NFLPA files grievance for Aaron Rodgers against Steelers", date: "Jan 2, 2027", source: "Steelers Wire (USA Today)", url: "https://steelerswire.usatoday.com/story/sports/nfl/steelers/2027/01/02/steelers-aaron-rodgers-nflpa-grievance-7-million-salary/93453709007/" },
+  { title: "Prime Video Rules Analyst Terry McAulay Under Fire for Backing Tee Higgins Catch Before Replay Reversal", date: "Jan 1, 2027", source: "Pro Football Network", url: "https://www.profootballnetwork.com/nfl-world-criticizes-terry-mcaulay-tee-higgins-catch-ravens-bengals/" },
+  { title: "Seattle judge holds Kalshi in contempt over betting ban, imposes $120,000-a-day fine", date: "Dec 31, 2026", source: "GeekWire", url: "https://www.geekwire.com/2026/seattle-judge-holds-kalshi-in-contempt-over-betting-ban-imposes-120000-a-day-fine/" },
+  { title: "CBS’s Chiefs-49ers sets NFL Sunday regular-season viewership record", date: "Dec 31, 2026", source: "Sports Business Journal", url: "https://www.sportsbusinessjournal.com/Articles/2026/12/31/cbss-chiefs-49ers-sets-nfl-sunday-regular-season-viewership-record/" },
   { title: "Cowboys' George Pickens fined $100,000 for violating NFL's media policy, per report", date: "Dec 30, 2026", source: "CBS Sports", url: "https://www.cbssports.com/nfl/news/cowboys-george-pickens-fined-violating-media-policy-report/" },
-  { title: "Netflix sets Christmas Day NFL record with massive Bills-Broncos audience", date: "Dec 31, 2026", source: "Sports Business Journal", url: "https://www.sportsbusinessjournal.com/Articles/2026/12/30/netflix-sets-christmas-day-nfl-record-with-massive-bills-broncos-audience/" },
-  { title: "Roger Goodell praises NFL teams amid tanking push by some fans", date: "Dec 29, 2026", source: "Los Angeles Times", url: "https://sports.yahoo.com/nfl/articles/roger-goodell-praises-nfl-teams-030619601.html" },
+  { title: "Packers' Zaire Franklin fined by NFL, not suspended for Kyle Monangai leg grab", date: "Dec 30, 2026", source: "ESPN", url: "https://www.espn.com/nfl/story/_/id/50922210/zaire-franklin-fined-not-suspended-kyle-monangai-grab" },
 ];
 
 // Recent NFL posts on X, verified from X on Thursday afternoon, Dec 31, 2026 (CST).
@@ -345,12 +346,12 @@ async function fetchNews() {
   renderXPosts(recentXPosts);
 }
 
-// What's Up: recent NFL opinion, analysis, and column pieces, verified Tuesday morning Dec 29, 2026.
+// What's Up: recent NFL opinion, analysis, and column pieces, verified Saturday morning Jan 2, 2027.
 // One reputable outlet per piece.
 const whatsUpStories = [
-  { title: "Pat Bryant's fumble: NFL expert explains how referee's review could have missed key moment", author: "Sam Jane", source: "The Denver Post", date: "Dec 29, 2026", label: "Analysis", url: "https://www.denverpost.com/2026/12/29/referee-explains-pat-bryant-broncos-fumble/" },
+  { title: "Mike Florio Calls Out NFL’s ‘Mixed Message’ After George Pickens Receives $100,000 Fine", author: "Colin Witte", source: "Pro Football Network", date: "Dec 31, 2026", label: "Analysis", url: "https://www.profootballnetwork.com/mike-florio-mixed-message-george-pickens/" },
+  { title: "Is Kalshi stacked against the little guy?", author: "Connie Loizos", source: "TechCrunch", date: "Dec 30, 2026", label: "Analysis", url: "https://techcrunch.com/2026/12/30/is-kalshi-stacked-against-the-little-guy/" },
   { title: "Giants, Broncos deserved better from NFL officials. So did fans", author: "Nancy Armour", source: "USA Today", date: "Dec 30, 2026", label: "Opinion", url: "https://qconline.com/sports/professional/nfl/article_54c147a0-db4b-59b3-8984-9ab1a9c0fe50.html" },
-  { title: "Ranking worst Pro Bowl snubs from Abdul Carter to Chuba Hubbard", author: "Michael Middlehurst-Schwartz", source: "USA Today", date: "Dec 31, 2026", label: "Opinion", url: "https://www.usatoday.com/story/sports/nfl/2026/12/31/pro-bowl-snubs-abdul-carter-chuba-hubbard-rosters/93433979007/" },
   { title: "Troy Aikman still isn’t afraid to call out NFL officials", author: "Matt Yoder", source: "Awful Announcing", date: "Dec 29, 2026", label: "Analysis", url: "https://awfulannouncing.com/espn/troy-aikman-still-isnt-afraid-to-call-out-nfl-officials.html" },
   { title: "NFL Injury Reporting Draws Scrutiny as Sports Betting Grows", author: "Ian Valentino", source: "Deadspin", date: "Dec 29, 2026", label: "Analysis", url: "https://deadspin.com/legal-betting/nfl-injury-reporting-draws-scrutiny-as-sports-betting-grows/" },
   { title: "Anticlimactic Week 18 Looms for NFL", author: "Mark Maske", source: "Front Office Sports", date: "Dec 29, 2026", label: "Analysis", url: "https://frontofficesports.com/article/nfl-week-18-media-ratings-playoffs/" },
