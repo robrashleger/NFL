@@ -1,0 +1,71 @@
+name: Update ESPN data backup
+
+# Saves copies of the ESPN JSON the site loads into data/espn/. Pages always try
+# ESPN live first and only read these copies when ESPN fails (espn-fetch.js).
+# Commits only when the saved data actually changed.
+
+on:
+  schedule:
+    # Times are UTC. Central is UTC-6 (CST) in late season and UTC-5 (CDT) early
+    # in the season, so the windows below cover both.
+    # Every 10 minutes during game windows (Central time):
+    - cron: "*/10 22-23 * * 4" # Thu 4:00-5:59 PM CST / 5:00-6:59 PM CDT
+    - cron: "*/10 0-6 * * 5"   # Thu 6:00 PM-12:59 AM CST / 7:00 PM-1:59 AM CDT
+    - cron: "*/10 16-23 * * 6" # Sat 10:00 AM-5:59 PM CST / 11:00 AM-6:59 PM CDT
+    - cron: "*/10 0-6 * * 0"   # Sat 6:00 PM-12:59 AM CST / 7:00 PM-1:59 AM CDT
+    - cron: "*/10 16-23 * * 0" # Sun 10:00 AM-5:59 PM CST / 11:00 AM-6:59 PM CDT
+    - cron: "*/10 0-6 * * 1"   # Sun 6:00 PM-12:59 AM CST / 7:00 PM-1:59 AM CDT
+    - cron: "*/10 22-23 * * 1" # Mon 4:00-5:59 PM CST / 5:00-6:59 PM CDT
+    - cron: "*/10 0-6 * * 2"   # Mon 6:00 PM-12:59 AM CST / 7:00 PM-1:59 AM CDT
+    # Hourly otherwise (the :07 runs also refresh player stats, schedules and closing odds).
+    - cron: "7 * * * *"
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Also refresh player stats, team schedules and closing odds"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: espn-data-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch ESPN data
+        run: |
+          if [ "${{ github.event.schedule }}" = "7 * * * *" ] || { [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.full }}" = "true" ]; }; then
+            python scripts/fetch_espn_backup.py --full
+          else
+            python scripts/fetch_espn_backup.py
+          fi
+
+      - name: Commit if changed
+        run: |
+          git add -A -- data/espn
+          if git diff --cached --quiet; then
+            echo "No changes to ESPN backup data."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update ESPN data backup"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              exit 0
+            fi
+            git rebase --abort || true
+            sleep $((i * 5))
+          done
+          exit 1

@@ -3820,3 +3820,16 @@ main > section > h2, .home-duo-col > h2 { font-size: 1.45rem; margin-bottom: 0.7
 @media (max-width: 480px) {
   .fx-table th, .fx-table td { padding-left: 0.22rem; padding-right: 0.22rem; }
 }
+
+/* Saved-copy notice, shown only when ESPN's live feed fails (espn-fetch.js). */
+.espn-fallback-note {
+  max-width: 1200px;
+  margin: 0.5rem auto 0;
+  padding: 0.3rem 1rem;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  text-align: center;
+  color: #3b4a63;
+  background: #f1f4f9;
+  border-bottom: 1px solid #d5ddea;
+}

@@ -48,13 +48,7 @@
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), timeoutMs);
     try {
-      const res = await fetch(url, { cache: "no-store", signal: controller.signal });
-      if (!res.ok) {
-        const error = new Error("Request failed: " + res.status);
-        error.status = res.status;
-        throw error;
-      }
-      return await res.json();
+      return await PFUEspn.fetchJson(url, { cache: "no-store" });
     } finally {
       clearTimeout(timeout);
     }

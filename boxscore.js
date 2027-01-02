@@ -398,13 +398,7 @@
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 15000);
     try {
-      const res = await fetch(summaryUrl, { cache: "no-store", signal: controller.signal });
-      if (!res.ok) {
-        const error = new Error("Box score request failed: " + res.status);
-        error.status = res.status;
-        throw error;
-      }
-      const data = await res.json();
+      const data = await PFUEspn.fetchJson(summaryUrl, { cache: "no-store", errorPrefix: "Box score request failed: " });
       const comp = data?.header?.competitions?.[0];
       if (!comp || !arr(comp.competitors).length || (data.header.id != null && String(data.header.id) !== id)) {
         const error = new Error("Game not found");

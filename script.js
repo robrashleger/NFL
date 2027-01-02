@@ -153,9 +153,7 @@ async function fetchFreshScoreboardJson(url) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 15000);
   try {
-    const res = await fetch(url, { cache: "no-store", signal: controller.signal });
-    if (!res.ok) throw new Error("Scoreboard request failed: " + res.status);
-    return await res.json();
+    return await PFUEspn.fetchJson(url, { cache: "no-store", errorPrefix: "Scoreboard request failed: " });
   } finally {
     clearTimeout(timeout);
   }
@@ -479,10 +477,7 @@ const scoreboardJsonCache = new Map();
 
 function fetchScoreboardJson(url) {
   if (!scoreboardJsonCache.has(url)) {
-    const pending = fetch(url).then((res) => {
-      if (!res.ok) throw new Error("Scoreboard request failed: " + res.status);
-      return res.json();
-    }).catch((err) => {
+    const pending = PFUEspn.fetchJson(url, { errorPrefix: "Scoreboard request failed: " }).catch((err) => {
       scoreboardJsonCache.delete(url);
       throw err;
     });
@@ -933,9 +928,7 @@ async function fetchStandings() {
   const container = document.getElementById("standings-container");
   if (!container) return;
   try {
-    const res = await fetch(STANDINGS_URL);
-    if (!res.ok) throw new Error(`Standings ${res.status}`);
-    const data = await res.json();
+    const data = await PFUEspn.fetchJson(STANDINGS_URL, { errorPrefix: "Standings " });
     renderPlayoffPicture(data);
   } catch (err) {
     container.innerHTML = `<p class="data-status data-error">Playoff picture is unavailable right now. Please refresh to try again.</p>`;
@@ -987,9 +980,7 @@ async function fetchStats() {
   const container = document.getElementById("stats-container");
   if (!container) return;
   try {
-    const res = await fetch(LEADERS_URL);
-    if (!res.ok) throw new Error(`Leaders ${res.status}`);
-    const data = await res.json();
+    const data = await PFUEspn.fetchJson(LEADERS_URL, { errorPrefix: "Leaders " });
     renderLeagueLeaders(data);
   } catch (err) {
     container.innerHTML = `<p class="data-status data-error">League leaders are unavailable right now. Please refresh to try again.</p>`;

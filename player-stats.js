@@ -229,9 +229,7 @@
   }
 
   async function fetchJson(url) {
-    const res = await fetch(url, { cache: "no-cache" });
-    if (!res.ok) throw new Error("ESPN returned " + res.status);
-    return res.json();
+    return PFUEspn.fetchJson(url, { cache: "no-cache", errorPrefix: "ESPN returned " });
   }
 
   async function fetchSource(source, qualified) {
